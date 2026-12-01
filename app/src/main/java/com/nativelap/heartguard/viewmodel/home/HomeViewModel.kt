@@ -43,6 +43,7 @@ import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.launch
 import java.time.Clock
 import java.time.Duration
+import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
 import javax.inject.Inject
@@ -152,11 +153,14 @@ class HomeViewModel
         private var currentLocationWeatherJob: Job? = null
         private var currentLocationWeatherGeneration: Long? = null
         private var currentLocationWeatherRequestId = 0L
+        private var lastSuccessfulLocationWeatherRefreshAt: Instant? = null
+
+        private val homeRefreshPolicy = HomeRefreshPolicy()
 
         // 진행 중인 조회를 시작한 세션 세대다. 계정이 바뀐 뒤 남은 이전 조회 때문에 새 조회를 건너뛰지 않게 한다.
         private var loadJobGeneration: Long? = null
 
-        // 홈 조회가 끝날 때마다 늘어난다. 응답 내용이 같아도 진행 중 긴급호출 이어받기를 다시 시도하는 기준으로 쓴다.
+        // API 조회를 생략한 재진입도 포함한 홈 갱신 주기마다 늘어난다. 긴급호출 이어받기 재시도 신호로 쓴다.
         private val mutableRefreshCompletionCount = MutableStateFlow(0)
         val refreshCompletionCount: StateFlow<Int> = mutableRefreshCompletionCount.asStateFlow()
 
@@ -185,12 +189,15 @@ class HomeViewModel
             startLoad(shouldRestartRunningLoad = false)
         }
 
-        /** 권한을 승인한 경우에만 홈에서 호출해 현재 좌표 날씨를 한 번 조회한다. */
-        fun loadCurrentLocationWeather() {
+        /** 위치 권한이 허용된 경우 현재 좌표 날씨를 조회한다. */
+        fun loadCurrentLocationWeather(isForced: Boolean = false) {
             val generation = sessionManager.getSnapshot().generation
             if (currentLocationWeatherJob?.isActive == true &&
                 currentLocationWeatherGeneration == generation
             ) {
+                return
+            }
+            if (shouldSkipRefreshWithinHour(lastSuccessfulLocationWeatherRefreshAt, clock.instant(), isForced)) {
                 return
             }
             currentLocationWeatherJob?.cancel()
@@ -250,6 +257,9 @@ class HomeViewModel
                         generation != sessionManager.getSnapshot().generation
                     ) {
                         return@launch
+                    }
+                    if (result is ApiResult.Success) {
+                        lastSuccessfulLocationWeatherRefreshAt = clock.instant()
                     }
                     val returnedWeather = (result as? ApiResult.Success)?.value
                     val currentMemory = currentLocationWeather.value
@@ -335,7 +345,7 @@ class HomeViewModel
                 }
         }
 
-        fun refreshCurrentLocationWeather() = loadCurrentLocationWeather()
+        fun refreshCurrentLocationWeather() = loadCurrentLocationWeather(isForced = true)
 
         private fun nextWeatherRefreshAt(
             homeUiState: HomeUiState,
@@ -373,6 +383,7 @@ class HomeViewModel
             currentLocationWeatherJob?.cancel()
             currentLocationWeatherJob = null
             currentLocationWeatherGeneration = null
+            lastSuccessfulLocationWeatherRefreshAt = null
             currentLocationWeather.value = null
             lastLocationWeather.value = null
             currentWeatherCoordinates = null
@@ -385,6 +396,7 @@ class HomeViewModel
             currentLocationWeatherJob?.cancel()
             currentLocationWeatherJob = null
             currentLocationWeatherGeneration = null
+            lastSuccessfulLocationWeatherRefreshAt = null
             currentLocationWeather.value = null
             lastLocationWeather.value = null
             currentWeatherCoordinates = null
@@ -395,21 +407,35 @@ class HomeViewModel
         /** 자정 이후에는 전날 완료 기록을 제거한 뒤 오늘 일정과 기록을 다시 불러온다. */
         fun refreshForNewDay() {
             todayRecordTimes.value = emptyList()
+            homeRefreshPolicy.reset()
             loadTeamSiteOverview()
         }
 
-        /** 홈으로 돌아올 때(화면 재개·기록 저장 후) 호출한다. 이미 받은 값은 새 응답이 올 때까지 그대로 보여 깜빡이지 않게 하고,
+        /** 홈으로 돌아올 때 마지막 성공 조회가 1시간 지났으면 갱신한다. 이미 받은 값은 새 응답이 올 때까지 그대로 보여 깜빡이지 않게 하고,
          * 새로 받은 결과로 바꾼다. 이전 값이 있는데 새 조회만 실패하면 이전 값을 유지하고 [HomeUiState.Error]로 바꾸지 않는다.
          * 같은 세션의 조회가 이미 진행 중이면 취소하지 않고 그 결과를 기다린다. */
         fun refresh() {
-            startLoad(shouldRestartRunningLoad = false)
+            val refreshPlan = homeRefreshPolicy.plan(clock.instant())
+            if (!refreshPlan.hasRequests) {
+                completeRefreshCycle()
+                return
+            }
+            startLoad(
+                shouldRestartRunningLoad = false,
+                shouldRefreshOverview = refreshPlan.refreshOverview,
+                shouldRefreshRecords = refreshPlan.refreshRecords,
+            )
         }
 
         private fun isLoadRunningForCurrentSession(): Boolean =
             loadJob?.isActive == true &&
                 loadJobGeneration == sessionManager.getSnapshot().generation
 
-        private fun startLoad(shouldRestartRunningLoad: Boolean) {
+        private fun startLoad(
+            shouldRestartRunningLoad: Boolean,
+            shouldRefreshOverview: Boolean = true,
+            shouldRefreshRecords: Boolean = true,
+        ) {
             if (!shouldRestartRunningLoad && isLoadRunningForCurrentSession()) {
                 return
             }
@@ -420,18 +446,31 @@ class HomeViewModel
                 viewModelScope.launch {
                     val (fetchedRecordTimes, overviewResult) =
                         coroutineScope {
-                            val recordTimes = async { fetchTodayRecordTimes() }
-                            val overview = async { getTeamSiteOverviewUseCase() }
+                            val recordTimes =
+                                async {
+                                    if (shouldRefreshRecords) fetchTodayRecordTimes() else null
+                                }
+                            val overview =
+                                async {
+                                    if (shouldRefreshOverview) getTeamSiteOverviewUseCase() else null
+                                }
                             recordTimes.await() to overview.await()
                         }
                     // 조회가 진행되는 동안 계정이 바뀌었으면 이전 계정 응답을 새 계정 홈에 반영하지 않는다.
                     if (owningGeneration != sessionManager.getSnapshot().generation) {
                         return@launch
                     }
+                    val completedAt = clock.instant()
+                    if (overviewResult is ApiResult.Success) homeRefreshPolicy.recordOverviewSuccess(completedAt)
+                    if (fetchedRecordTimes != null) homeRefreshPolicy.recordRecordsSuccess(completedAt)
                     fetchedRecordTimes?.let { recordTimes -> todayRecordTimes.value = recordTimes }
                     val currentState = mutableUiState.value
                     mutableUiState.value =
                         when (overviewResult) {
+                            null -> {
+                                currentState
+                            }
+
                             is ApiResult.Success -> {
                                 val previousOverview = (currentState as? HomeUiState.Success)?.overview
                                 HomeUiState.Success(
@@ -447,8 +486,12 @@ class HomeViewModel
                                 }
                             }
                         }
-                    mutableRefreshCompletionCount.value += 1
+                    completeRefreshCycle()
                 }
+        }
+
+        private fun completeRefreshCycle() {
+            mutableRefreshCompletionCount.value += 1
         }
 
         /** 세션이 바뀌거나 메인 흐름을 벗어날 때 이전 팀의 응답과 진행 중인 요청을 제거한다. */
@@ -457,6 +500,7 @@ class HomeViewModel
             clearCurrentLocationWeather()
             loadJob = null
             loadJobGeneration = null
+            homeRefreshPolicy.reset()
             mutableUiState.value = HomeUiState.Loading
             todayRecordTimes.value = emptyList()
         }

@@ -1,11 +1,38 @@
 package com.nativelap.heartguard.view.route.home
 
+import com.nativelap.heartguard.R
+import com.nativelap.heartguard.core.network.ApiError
 import com.nativelap.heartguard.viewmodel.home.SiteStatusUiModel
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class HomeRouteWeatherFallbackTest {
+    @Test
+    fun siteNotSelectedUsesSiteSelectionMessage() {
+        assertEquals(
+            R.string.home_site_not_selected,
+            homeLoadFailureMessageResource(ApiError.SiteNotSelected),
+        )
+    }
+
+    @Test
+    fun networkFailureKeepsNetworkSpecificMessage() {
+        assertEquals(
+            R.string.home_network_failure,
+            homeLoadFailureMessageResource(ApiError.Network),
+        )
+    }
+
+    @Test
+    fun otherApiFailuresUseGenericHomeMessage() {
+        assertEquals(
+            R.string.home_load_failure,
+            homeLoadFailureMessageResource(ApiError.Http(statusCode = 500)),
+        )
+    }
+
     @Test
     fun freshTimestampWithoutVisibleWeatherDoesNotQualifyAsSiteFallback() {
         val siteStatus =
