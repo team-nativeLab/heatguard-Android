@@ -11,6 +11,7 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -30,6 +31,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nativelap.heartguard.R
+import com.nativelap.heartguard.core.network.ApiError
 import com.nativelap.heartguard.domain.site.model.CheckSchedule
 import com.nativelap.heartguard.domain.site.model.SkyStatus
 import com.nativelap.heartguard.view.component.emptyValueText
@@ -97,8 +99,6 @@ internal fun HeartGuardHomeRoute(
     val isMenuDrawerLoggingOut by menuDrawerViewModel.isLoggingOut.collectAsStateWithLifecycle()
     CollectMenuDrawerLogoutBlocked(menuDrawerViewModel)
     val unreadUiState by unreadViewModel.uiState.collectAsStateWithLifecycle()
-    val loadFailureMessage = stringResource(R.string.home_load_failure)
-
     LaunchedEffect(homeViewModel, locationPermissionLauncher) {
         if (!hasRequestedLocationPermission) {
             hasRequestedLocationPermission = true
@@ -114,7 +114,7 @@ internal fun HeartGuardHomeRoute(
         }
     }
 
-    // 기록 저장 뒤나 앱을 다시 열었을 때 날씨·체크 완료가 갱신되도록 홈이 다시 보일 때마다 새로 조회한다.
+    // 마지막 성공 갱신에서 한 시간이 지난 뒤 홈이 다시 보일 때 서버 데이터를 갱신한다.
     LifecycleResumeEffect(homeViewModel) {
         homeViewModel.refresh()
         unreadViewModel.refresh()
@@ -134,8 +134,14 @@ internal fun HeartGuardHomeRoute(
 
     // 홈 서버 조회 실패를 Toast로 알린다.
     LaunchedEffect(homeUiState) {
-        if (homeUiState is HomeUiState.Error) {
-            Toast.makeText(context, loadFailureMessage, Toast.LENGTH_SHORT).show()
+        val error = (homeUiState as? HomeUiState.Error)?.error
+        if (error != null) {
+            Toast
+                .makeText(
+                    context,
+                    homeLoadFailureMessageResource(error),
+                    Toast.LENGTH_SHORT,
+                ).show()
         }
     }
     val shouldShowLocationPermissionRationale =
@@ -214,7 +220,7 @@ internal fun HeartGuardHomeRoute(
             LocationWeatherStatus.WeatherRequestFailed,
             is LocationWeatherStatus.WeatherUnavailable,
             -> {
-                ({ homeViewModel.loadCurrentLocationWeather() })
+                ({ homeViewModel.refreshCurrentLocationWeather() })
             }
 
             else -> {
@@ -366,6 +372,14 @@ internal fun HeartGuardHomeRoute(
         }
     }
 }
+
+@StringRes
+internal fun homeLoadFailureMessageResource(error: ApiError): Int =
+    when (error) {
+        ApiError.SiteNotSelected -> R.string.home_site_not_selected
+        ApiError.Network -> R.string.home_network_failure
+        else -> R.string.home_load_failure
+    }
 
 private const val LOCATION_PERMISSION_SETTINGS_THRESHOLD = 2
 
