@@ -110,7 +110,9 @@ internal fun ApiError.toInquiryError(isTeamMemberSessionActive: Boolean): Inquir
             }
         }
 
-        ApiError.SiteNotSelected -> InquiryError.SiteNotSelected
+        ApiError.SiteNotSelected -> {
+            InquiryError.SiteNotSelected
+        }
 
         ApiError.TeamNotSelected -> {
             InquiryError.AccessDenied

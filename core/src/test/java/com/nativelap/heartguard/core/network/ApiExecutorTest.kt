@@ -7,22 +7,24 @@ import java.io.IOException
 
 class ApiExecutorTest {
     @Test
-    fun missingSelectedSiteRemainsDistinctFromNetworkFailure() = runBlocking {
-        val result =
-            ApiExecutor().execute<Unit> {
-                throw SiteNotSelectedException()
-            }
+    fun missingSelectedSiteRemainsDistinctFromNetworkFailure() =
+        runBlocking {
+            val result =
+                ApiExecutor().execute<Unit> {
+                    throw SiteNotSelectedException()
+                }
 
-        assertEquals(ApiResult.Failure(ApiError.SiteNotSelected), result)
-    }
+            assertEquals(ApiResult.Failure(ApiError.SiteNotSelected), result)
+        }
 
     @Test
-    fun ioFailureRemainsNetworkFailure() = runBlocking {
-        val result =
-            ApiExecutor().execute<Unit> {
-                throw IOException("Connection failed")
-            }
+    fun ioFailureRemainsNetworkFailure() =
+        runBlocking {
+            val result =
+                ApiExecutor().execute<Unit> {
+                    throw IOException("Connection failed")
+                }
 
-        assertEquals(ApiResult.Failure(ApiError.Network), result)
-    }
+            assertEquals(ApiResult.Failure(ApiError.Network), result)
+        }
 }

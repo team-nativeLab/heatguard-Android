@@ -112,7 +112,6 @@ internal class ClaimAppSiteLinkViewModel
                 }
             }
         }
-
     }
 
 private const val PHONE_MISMATCH_CODE = "PHONE_MISMATCH"
@@ -130,15 +129,29 @@ internal fun ApiError.toClaimAppSiteLinkFailure(): ClaimAppSiteLinkFailure =
             }
         }
 
-        ApiError.Network -> ClaimAppSiteLinkFailure.NETWORK
-        ApiError.SessionChanged -> ClaimAppSiteLinkFailure.SESSION_REQUIRED
-        ApiError.SiteNotSelected -> ClaimAppSiteLinkFailure.SITE_NOT_SELECTED
-        ApiError.TeamNotSelected -> ClaimAppSiteLinkFailure.GENERIC
+        ApiError.Network -> {
+            ClaimAppSiteLinkFailure.NETWORK
+        }
+
+        ApiError.SessionChanged -> {
+            ClaimAppSiteLinkFailure.SESSION_REQUIRED
+        }
+
+        ApiError.SiteNotSelected -> {
+            ClaimAppSiteLinkFailure.SITE_NOT_SELECTED
+        }
+
+        ApiError.TeamNotSelected -> {
+            ClaimAppSiteLinkFailure.GENERIC
+        }
+
         ApiError.Serialization,
         ApiError.Unknown,
         ApiError.LocalStorage,
         is ApiError.ServerRejected,
-        -> ClaimAppSiteLinkFailure.GENERIC
+        -> {
+            ClaimAppSiteLinkFailure.GENERIC
+        }
     }
 
 internal data class ClaimAppSiteLinkUiState(
