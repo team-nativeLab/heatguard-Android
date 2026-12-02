@@ -177,6 +177,7 @@ private fun InquiryError.messageResource(): Int =
         InquiryError.Network -> R.string.inquiry_network_error
         InquiryError.RequestRejected -> R.string.inquiry_request_rejected
         InquiryError.AccessDenied -> R.string.inquiry_access_denied
+        InquiryError.SiteNotSelected -> R.string.site_not_selected
         InquiryError.Server -> R.string.inquiry_server_error
         InquiryError.UnreadableResponse -> R.string.inquiry_response_error
         InquiryError.ListCheckRequired -> R.string.inquiry_list_check_required

@@ -163,6 +163,14 @@ class InquiryErrorStateTest {
     @Test
     fun networkHttpAndResponseErrorsRemainDistinct() {
         assertEquals(InquiryError.Network, ApiError.Network.toInquiryError(isTeamMemberSessionActive = true))
+        assertEquals(
+            InquiryError.SiteNotSelected,
+            ApiError.SiteNotSelected.toInquiryError(isTeamMemberSessionActive = true),
+        )
+        assertEquals(
+            InquiryError.AccessDenied,
+            ApiError.TeamNotSelected.toInquiryError(isTeamMemberSessionActive = true),
+        )
         assertEquals(InquiryError.RequestRejected, ApiError.Http(400).toInquiryError(isTeamMemberSessionActive = true))
         assertEquals(InquiryError.Server, ApiError.Http(503).toInquiryError(isTeamMemberSessionActive = true))
         assertEquals(

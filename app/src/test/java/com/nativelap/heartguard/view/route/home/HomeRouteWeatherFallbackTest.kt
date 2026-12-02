@@ -12,7 +12,7 @@ class HomeRouteWeatherFallbackTest {
     @Test
     fun siteNotSelectedUsesSiteSelectionMessage() {
         assertEquals(
-            R.string.home_site_not_selected,
+            R.string.site_not_selected,
             homeLoadFailureMessageResource(ApiError.SiteNotSelected),
         )
     }

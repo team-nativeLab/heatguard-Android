@@ -72,6 +72,7 @@ data class InquiryUiState(
 enum class InquiryError {
     LoginRequired,
     Network,
+    SiteNotSelected,
     RequestRejected,
     AccessDenied,
     Server,
@@ -109,9 +110,9 @@ internal fun ApiError.toInquiryError(isTeamMemberSessionActive: Boolean): Inquir
             }
         }
 
-        ApiError.SiteNotSelected,
-        ApiError.TeamNotSelected,
-        -> {
+        ApiError.SiteNotSelected -> InquiryError.SiteNotSelected
+
+        ApiError.TeamNotSelected -> {
             InquiryError.AccessDenied
         }
 
