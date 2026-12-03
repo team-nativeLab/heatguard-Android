@@ -36,10 +36,7 @@ import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.view.component.heartGuardCardShadow
 
-/**
- * 사진 추가 방법을 고르는 선택 카드 한 장이다. 왼쪽 원형 아이콘, 가운데 굵은 라벨, 오른쪽 chevron으로 구성한다.
- * 아이콘은 장식이므로 접근성 설명을 주지 않고, 라벨 텍스트가 카드의 이름이 된다.
- */
+/** 아이콘은 장식이므로 접근성 설명을 주지 않고, 라벨 텍스트가 카드의 이름이 된다. */
 @Composable
 internal fun PhotoSourceOptionCard(
     title: String,
