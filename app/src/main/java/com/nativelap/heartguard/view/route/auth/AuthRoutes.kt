@@ -164,6 +164,7 @@ internal fun HeartGuardPhoneNumberRoute(
             ClaimAppSiteLinkFailure.LINK_UNAVAILABLE -> stringResource(R.string.auth_phone_link_unavailable_error)
             ClaimAppSiteLinkFailure.RATE_LIMITED -> stringResource(R.string.auth_phone_rate_limited_error)
             ClaimAppSiteLinkFailure.NETWORK -> stringResource(R.string.auth_phone_network_error)
+            ClaimAppSiteLinkFailure.SITE_NOT_SELECTED -> stringResource(R.string.site_not_selected)
             ClaimAppSiteLinkFailure.SESSION_REQUIRED -> stringResource(R.string.auth_phone_session_required_error)
             ClaimAppSiteLinkFailure.GENERIC -> stringResource(R.string.auth_phone_generic_error)
         }

@@ -89,7 +89,7 @@ internal class ClaimAppSiteLinkViewModel
                             if (it.linkId == pendingAppLink.linkId) {
                                 it.copy(
                                     isSubmitting = false,
-                                    failure = result.error.toClaimFailure(),
+                                    failure = result.error.toClaimAppSiteLinkFailure(),
                                 )
                             } else {
                                 it
@@ -112,47 +112,45 @@ internal class ClaimAppSiteLinkViewModel
                 }
             }
         }
+    }
 
-        private fun ApiError.toClaimFailure(): ClaimAppSiteLinkFailure =
-            when (this) {
-                is ApiError.Http -> {
-                    when {
-                        errorCode == PHONE_MISMATCH_CODE -> ClaimAppSiteLinkFailure.PHONE_MISMATCH
-                        statusCode == HTTP_NOT_FOUND -> ClaimAppSiteLinkFailure.LINK_UNAVAILABLE
-                        statusCode == HTTP_TOO_MANY_REQUESTS -> ClaimAppSiteLinkFailure.RATE_LIMITED
-                        else -> ClaimAppSiteLinkFailure.GENERIC
-                    }
-                }
+private const val PHONE_MISMATCH_CODE = "PHONE_MISMATCH"
+private const val HTTP_NOT_FOUND = 404
+private const val HTTP_TOO_MANY_REQUESTS = 429
 
-                ApiError.Network -> {
-                    ClaimAppSiteLinkFailure.NETWORK
-                }
-
-                ApiError.SessionChanged -> {
-                    ClaimAppSiteLinkFailure.SESSION_REQUIRED
-                }
-
-                ApiError.SiteNotSelected -> {
-                    ClaimAppSiteLinkFailure.GENERIC
-                }
-
-                ApiError.TeamNotSelected -> {
-                    ClaimAppSiteLinkFailure.GENERIC
-                }
-
-                ApiError.Serialization,
-                ApiError.Unknown,
-                ApiError.LocalStorage,
-                is ApiError.ServerRejected,
-                -> {
-                    ClaimAppSiteLinkFailure.GENERIC
-                }
+internal fun ApiError.toClaimAppSiteLinkFailure(): ClaimAppSiteLinkFailure =
+    when (this) {
+        is ApiError.Http -> {
+            when {
+                errorCode == PHONE_MISMATCH_CODE -> ClaimAppSiteLinkFailure.PHONE_MISMATCH
+                statusCode == HTTP_NOT_FOUND -> ClaimAppSiteLinkFailure.LINK_UNAVAILABLE
+                statusCode == HTTP_TOO_MANY_REQUESTS -> ClaimAppSiteLinkFailure.RATE_LIMITED
+                else -> ClaimAppSiteLinkFailure.GENERIC
             }
+        }
 
-        private companion object {
-            const val PHONE_MISMATCH_CODE = "PHONE_MISMATCH"
-            const val HTTP_NOT_FOUND = 404
-            const val HTTP_TOO_MANY_REQUESTS = 429
+        ApiError.Network -> {
+            ClaimAppSiteLinkFailure.NETWORK
+        }
+
+        ApiError.SessionChanged -> {
+            ClaimAppSiteLinkFailure.SESSION_REQUIRED
+        }
+
+        ApiError.SiteNotSelected -> {
+            ClaimAppSiteLinkFailure.SITE_NOT_SELECTED
+        }
+
+        ApiError.TeamNotSelected -> {
+            ClaimAppSiteLinkFailure.GENERIC
+        }
+
+        ApiError.Serialization,
+        ApiError.Unknown,
+        ApiError.LocalStorage,
+        is ApiError.ServerRejected,
+        -> {
+            ClaimAppSiteLinkFailure.GENERIC
         }
     }
 
@@ -168,6 +166,7 @@ internal enum class ClaimAppSiteLinkFailure {
     LINK_UNAVAILABLE,
     RATE_LIMITED,
     NETWORK,
+    SITE_NOT_SELECTED,
     SESSION_REQUIRED,
     GENERIC,
 }
