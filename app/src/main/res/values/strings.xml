@@ -364,7 +364,6 @@
     <string name="profile_password_change_description">현재 비밀번호 확인 후 변경할 수 있어요</string>
     <!-- 비밀번호 변경 -->
     <string name="password_change_title">비밀번호 변경</string>
-    <string name="password_change_description">현재 비밀번호를 확인한 뒤\n새 비밀번호로 변경할 수 있어요</string>
     <string name="password_change_current_label">현재 비밀번호</string>
     <string name="password_change_current_placeholder">현재 비밀번호 입력</string>
     <string name="password_change_new_label">새 비밀번호</string>

@@ -64,6 +64,7 @@ fun TemperatureInputSummaryCard(
                 color = MaterialTheme.colorScheme.onSurface,
                 style =
                     MaterialTheme.typography.titleSmall.copy(
+                        fontSize = HeartGuardFontSize.RecordOptionDescription,
                         fontWeight = FontWeight.Bold,
                     ),
             )
@@ -83,7 +84,7 @@ fun TemperatureInputSummaryCard(
                         color = MaterialTheme.extraColors.secondaryText,
                         style =
                             MaterialTheme.typography.bodySmall.copy(
-                                fontSize = HeartGuardFontSize.SmallLabel,
+                                fontSize = HeartGuardFontSize.TemperatureSummaryLabel,
                             ),
                     )
                     Text(
@@ -91,7 +92,7 @@ fun TemperatureInputSummaryCard(
                         color = MaterialTheme.extraColors.strongText,
                         style =
                             MaterialTheme.typography.bodyLarge.copy(
-                                fontSize = HeartGuardFontSize.PageTitle,
+                                fontSize = HeartGuardFontSize.RecordOptionDescription,
                                 fontWeight = FontWeight.Bold,
                             ),
                     )

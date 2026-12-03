@@ -261,6 +261,9 @@ object HeartGuardFontSize {
     val RecordOptionTitle = 16.sp
     val RecordOptionDescription = 14.sp
     val SmallLabel = 13.sp
+
+    // 온도계 요약 카드의 항목 이름 글자 크기다. 기존 12sp 토큰은 날짜·결과 요약 전용이라 따로 둔다.
+    val TemperatureSummaryLabel = 12.sp
     val Badge = 10.sp
     val TemperatureDelta = 9.sp
     val TimelineLabel = 9.5.sp

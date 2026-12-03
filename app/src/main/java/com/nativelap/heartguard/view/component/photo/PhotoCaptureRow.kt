@@ -139,7 +139,7 @@ fun PhotoCaptureRow(
                     textAlign = TextAlign.Start,
                     style =
                         MaterialTheme.typography.bodyLarge.copy(
-                            fontSize = HeartGuardFontSize.RecordOptionTitle,
+                            fontSize = HeartGuardFontSize.RecordOptionDescription,
                             fontWeight = FontWeight.Bold,
                         ),
                 )
