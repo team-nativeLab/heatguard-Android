@@ -56,6 +56,9 @@ object HeartGuardSpacing {
     val MenuItemVertical = 15.dp
     val AccountContentHorizontal = 24.dp
     val BottomActionHorizontal = 28.dp
+
+    // 제목이 있는 커스텀 다이얼로그의 좌우 여백이다. 20dp에서 한 단계 넓혀 제목과 본문이 외곽선에서 충분히 떨어지게 한다.
+    val DialogHorizontal = 24.dp
     val DialogTop = 28.dp
     val DialogBottom = 20.dp
     val DialogActionGap = 12.dp
@@ -129,6 +132,7 @@ object HeartGuardIconSize {
     val RecordHistoryType = 44.dp
     val EmptyStateIllustration = 72.dp
     val ProfilePhotoSheetOption = 22.dp
+    val PhotoCaptureGlyph = 26.dp
 }
 
 object HeartGuardComponentSize {
@@ -150,6 +154,11 @@ object HeartGuardComponentSize {
     val CompactInputHeight = 40.dp
     val TouchTarget = 48.dp
 
+    // 시간 휠 한 칸의 높이, 휠 전체 높이(가운데 선택 띠 기준 5칸), 위·아래 페이드 높이다.
+    val TimeWheelItemHeight = 44.dp
+    val TimeWheelHeight = 220.dp
+    val TimeWheelFadeHeight = 60.dp
+
     val CameraAction = 64.dp
     val RecordTypeOptionHeight = 143.dp
     val PhotoSelectionHeight = 313.dp
@@ -157,6 +166,8 @@ object HeartGuardComponentSize {
     val TemperatureErrorMessageMaxWidth = 180.dp
     val PhotoSelectionTitleMaxWidth = 200.dp
     val PhotoCaptureTextMaxWidth = 220.dp
+    val PhotoCaptureChip = 52.dp
+    val PhotoPlaceholderChip = 72.dp
 
     // 온도 기록 화면의 현장 사진 선택 영역은 작업·휴식 사진 카드보다 낮은 Figma 컴포넌트다.
     val PhotoMemoMinHeight = 114.dp
@@ -210,6 +221,9 @@ object HeartGuardComponentSize {
 
 object HeartGuardOverlayBlur {
     val FigmaBackdrop = 4.dp
+
+    // 교차 창 블러를 쓸 수 없는 기기에서 블러 대신 쓰는 창 뒤 딤(scrim) 농도다(0 = 투명, 1 = 불투명).
+    const val FallbackScrimAmount = 0.5f
 }
 
 object HeartGuardBorderWidth {
@@ -221,7 +235,8 @@ object HeartGuardBorderWidth {
 }
 
 object HeartGuardElevation {
-    val HomeRecordCard = 1.dp
+    // 기본 상태 카드·입력 칸·그룹 행에 주는 그림자 높이다. 색은 HeartGuardExtraColors의 cardShadow* 토큰이다.
+    val Card = 4.dp
 }
 
 object HeartGuardFontSize {

@@ -16,6 +16,7 @@ import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
+import com.nativelap.heartguard.view.component.heartGuardCardShadow
 
 /** 제목과 본문 한 덩어리를 보여주는 기록 상세 카드다(Figma 21 메모). */
 @Composable
@@ -25,7 +26,10 @@ fun RecordDetailTextCard(
     modifier: Modifier = Modifier,
 ) {
     Surface(
-        modifier = modifier.fillMaxWidth(),
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .heartGuardCardShadow(shape = RoundedCornerShape(HeartGuardRadius.Card)),
         shape = RoundedCornerShape(HeartGuardRadius.Card),
         color = MaterialTheme.colorScheme.surface,
     ) {

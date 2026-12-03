@@ -1,6 +1,5 @@
 package com.nativelap.heartguard.view.component.feedback
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,9 +32,10 @@ import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
+import com.nativelap.heartguard.view.component.heartGuardCardShadow
 
 /** 기록 저장 결과 화면의 상태별 아이콘, 제목, 설명을 표시한다.
- *  Figma 09_저장성공/10_저장실패 스펙: 흰 배경 + cardBorder 테두리 + LargeCard 라운드 카드 위에
+ *  Figma 09_저장성공/10_저장실패 스펙: 흰 배경 + 그림자로 띄운 LargeCard 라운드 카드 위에
  *  성공/실패 색상의 원형 배지(배경 원 + 글리프 아이콘)를 겹쳐 그린다. */
 @Composable
 fun SaveResultMessage(
@@ -47,17 +47,13 @@ fun SaveResultMessage(
     Card(
         modifier =
             modifier
+                .heartGuardCardShadow(shape = RoundedCornerShape(HeartGuardRadius.LargeCard))
                 .fillMaxWidth()
                 .heightIn(min = HeartGuardComponentSize.ResultMessageHeight),
         shape = RoundedCornerShape(HeartGuardRadius.LargeCard),
         colors =
             CardDefaults.cardColors(
                 containerColor = MaterialTheme.colorScheme.surface,
-            ),
-        border =
-            BorderStroke(
-                width = HeartGuardSpacing.Hairline,
-                color = MaterialTheme.extraColors.cardBorder,
             ),
     ) {
         Column(

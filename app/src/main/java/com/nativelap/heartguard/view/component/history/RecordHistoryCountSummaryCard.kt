@@ -26,6 +26,7 @@ import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
+import com.nativelap.heartguard.view.component.heartGuardCardShadow
 import com.nativelap.heartguard.viewmodel.history.RecordHistoryCounts
 import com.nativelap.heartguard.viewmodel.history.RecordHistoryFilter
 
@@ -38,7 +39,10 @@ fun RecordHistoryCountSummaryCard(
     hasMoreRecords: Boolean = false,
 ) {
     Surface(
-        modifier = modifier.fillMaxWidth(),
+        modifier =
+            modifier
+                .heartGuardCardShadow(shape = RoundedCornerShape(HeartGuardRadius.Card))
+                .fillMaxWidth(),
         shape = RoundedCornerShape(HeartGuardRadius.Card),
         color = MaterialTheme.colorScheme.surface,
     ) {

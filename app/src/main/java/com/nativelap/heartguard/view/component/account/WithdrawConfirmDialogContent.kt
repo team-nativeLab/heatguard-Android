@@ -60,9 +60,9 @@ fun WithdrawConfirmDialogContent(
         Column(
             modifier =
                 Modifier.padding(
-                    start = HeartGuardSpacing.Section,
+                    start = HeartGuardSpacing.DialogHorizontal,
                     top = HeartGuardSpacing.DialogTop,
-                    end = HeartGuardSpacing.Section,
+                    end = HeartGuardSpacing.DialogHorizontal,
                     bottom = HeartGuardSpacing.Section,
                 ),
             horizontalAlignment = Alignment.CenterHorizontally,

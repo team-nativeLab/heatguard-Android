@@ -27,6 +27,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -34,12 +35,14 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.nativelap.heartguard.ui.theme.HeartGuardBorderWidth
 import com.nativelap.heartguard.ui.theme.HeartGuardComponentSize
 import com.nativelap.heartguard.ui.theme.HeartGuardFontSize
 import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
+import com.nativelap.heartguard.view.component.heartGuardCardShadow
 import com.nativelap.heartguard.view.component.input.keyboardInputBounds
 
 enum class AuthTextFieldStyle {
@@ -93,12 +96,8 @@ fun AuthTextField(
             remember {
                 MutableInteractionSource()
             }
-        val inputContainerColor =
-            if (style == AuthTextFieldStyle.SoftFilled) {
-                MaterialTheme.extraColors.authInputBackground
-            } else {
-                MaterialTheme.colorScheme.surface
-            }
+        // 입력 칸 면은 흰색으로 두고, 비포커스 경계는 3:1 이상 대비 토큰(inputBorder)과 그림자를 함께 쓴다.
+        val inputContainerColor = MaterialTheme.colorScheme.surface
         val textFieldColors =
             OutlinedTextFieldDefaults.colors(
                 focusedContainerColor = inputContainerColor,
@@ -108,8 +107,6 @@ fun AuthTextField(
                 focusedBorderColor =
                     if (isError) {
                         MaterialTheme.colorScheme.error
-                    } else if (style == AuthTextFieldStyle.SoftFilled) {
-                        Color.Transparent
                     } else {
                         MaterialTheme.extraColors.authPrimary
                     },
@@ -117,15 +114,24 @@ fun AuthTextField(
                     if (isError) {
                         MaterialTheme.colorScheme.error
                     } else {
-                        Color.Transparent
+                        MaterialTheme.extraColors.inputBorder
                     },
-                disabledBorderColor = Color.Transparent,
+                disabledBorderColor = MaterialTheme.colorScheme.outlineVariant,
                 errorBorderColor = MaterialTheme.colorScheme.error,
                 focusedTextColor = MaterialTheme.extraColors.authOnSurface,
                 unfocusedTextColor = MaterialTheme.extraColors.authOnSurface,
                 focusedPlaceholderColor = MaterialTheme.extraColors.authOnSurfaceVariant,
                 unfocusedPlaceholderColor = MaterialTheme.extraColors.authOnSurfaceVariant,
                 errorPlaceholderColor = MaterialTheme.extraColors.authOnSurfaceVariant,
+            )
+
+        val fieldShape =
+            RoundedCornerShape(
+                if (style == AuthTextFieldStyle.SoftFilled) {
+                    HeartGuardRadius.Button
+                } else {
+                    HeartGuardRadius.InputBox
+                },
             )
 
         BasicTextField(
@@ -137,9 +143,11 @@ fun AuthTextField(
                     .fillMaxWidth()
                     .padding(top = HeartGuardSpacing.AuthFieldLabelInput)
                     .heightIn(min = minimumHeight)
+                    .heartGuardCardShadow(shape = fieldShape)
                     .keyboardInputBounds()
                     .bringIntoViewRequester(inputViewportRequester)
                     .semantics {
+                        contentDescription = label
                         val semanticsErrorMessage = errorSemanticsMessage ?: supportingText
                         if (isError && semanticsErrorMessage != null) {
                             error(semanticsErrorMessage)
@@ -190,21 +198,9 @@ fun AuthTextField(
                             isError = isError,
                             interactionSource = textFieldInteractionSource,
                             colors = textFieldColors,
-                            shape =
-                                RoundedCornerShape(
-                                    if (style == AuthTextFieldStyle.SoftFilled) {
-                                        HeartGuardRadius.Button
-                                    } else {
-                                        HeartGuardRadius.InputBox
-                                    },
-                                ),
-                            focusedBorderThickness =
-                                if (style == AuthTextFieldStyle.SoftFilled && !isError) {
-                                    0.dp
-                                } else {
-                                    2.dp
-                                },
-                            unfocusedBorderThickness = if (isError) 1.dp else 0.dp,
+                            shape = fieldShape,
+                            focusedBorderThickness = 2.dp,
+                            unfocusedBorderThickness = HeartGuardBorderWidth.Divider,
                         )
                     },
                 )

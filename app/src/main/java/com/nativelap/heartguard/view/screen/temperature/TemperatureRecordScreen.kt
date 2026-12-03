@@ -80,7 +80,8 @@ fun TemperatureRecordScreen(
                     Modifier
                         .widthIn(max = 600.dp)
                         .fillMaxSize()
-                        .verticalScroll(rememberScrollState()),
+                        .verticalScroll(rememberScrollState())
+                        .padding(bottom = HeartGuardSpacing.Section),
                 verticalArrangement = Arrangement.spacedBy(HeartGuardSpacing.Section),
             ) {
                 HeartGuardBackHeader(

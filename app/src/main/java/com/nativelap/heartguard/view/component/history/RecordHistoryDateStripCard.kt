@@ -33,6 +33,7 @@ import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
+import com.nativelap.heartguard.view.component.heartGuardCardShadow
 import java.time.LocalDate
 
 // '오늘' 칩 글자의 줄 높이다. Figma 1864:1391에서 칩 높이 22dp가 여백 4dp와 이 줄 높이로 나온다.
@@ -59,7 +60,10 @@ fun RecordHistoryDateStripCard(
     val pickerDescription = stringResource(R.string.history_date_picker_title)
 
     Surface(
-        modifier = modifier.fillMaxWidth(),
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .heartGuardCardShadow(shape = RoundedCornerShape(HeartGuardRadius.Card)),
         shape = RoundedCornerShape(HeartGuardRadius.Card),
         color = MaterialTheme.colorScheme.surface,
     ) {

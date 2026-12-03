@@ -78,7 +78,8 @@ fun FieldPhotoScreen(
                     Modifier
                         .widthIn(max = 600.dp)
                         .fillMaxSize()
-                        .verticalScroll(rememberScrollState()),
+                        .verticalScroll(rememberScrollState())
+                        .padding(bottom = HeartGuardSpacing.Section),
                 verticalArrangement = Arrangement.spacedBy(HeartGuardSpacing.Section),
             ) {
                 HeartGuardBackHeader(
@@ -91,7 +92,7 @@ fun FieldPhotoScreen(
                 PhotoScreenIntro(
                     title = stringResource(R.string.photo_field_screen_title),
                     description = stringResource(R.string.photo_field_screen_description),
-                    modifier = Modifier.padding(horizontal = HeartGuardSpacing.RecordTitleHorizontal),
+                    modifier = Modifier.padding(horizontal = HeartGuardSpacing.RecordCardHorizontal),
                 )
 
                 if (selectedPhotoUris.isNotEmpty()) {
@@ -155,8 +156,6 @@ fun FieldPhotoScreen(
                     onClick = onCaptureClick,
                     isEnabled = selectedPhotoUris.size < MAX_RECORD_PHOTO_COUNT,
                     modifier = Modifier.padding(horizontal = HeartGuardSpacing.RecordCardHorizontal),
-                    labelHorizontalOffset =
-                        HeartGuardSpacing.RecordTitleHorizontal - HeartGuardSpacing.RecordCardHorizontal,
                 )
             }
         }

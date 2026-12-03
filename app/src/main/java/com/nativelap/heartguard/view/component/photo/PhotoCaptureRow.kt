@@ -1,16 +1,21 @@
 package com.nativelap.heartguard.view.component.photo
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.ChevronRight
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -27,7 +32,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.nativelap.heartguard.R
-import com.nativelap.heartguard.ui.theme.HeartGuardBorderWidth
 import com.nativelap.heartguard.ui.theme.HeartGuardComponentSize
 import com.nativelap.heartguard.ui.theme.HeartGuardFontSize
 import com.nativelap.heartguard.ui.theme.HeartGuardIconSize
@@ -35,6 +39,7 @@ import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
+import com.nativelap.heartguard.view.component.heartGuardCardShadow
 
 /** Figma 06/14/15의 "현장 사진"·"다시하기" 영역처럼 굵은 라벨과 카메라 아이콘·두 줄 안내가 있는 촬영 진입 카드다.
  * [isEnabled]가 false면(사진 2장을 이미 골랐거나 온도계 미설치로 사진이 필요 없을 때) 회색으로 바뀌고 누를 수 없다.
@@ -52,7 +57,13 @@ fun PhotoCaptureRow(
 ) {
     val contentColor =
         if (isEnabled) {
-            MaterialTheme.extraColors.homeMutedText
+            MaterialTheme.extraColors.strongText
+        } else {
+            MaterialTheme.extraColors.disabledContent
+        }
+    val accentColor =
+        if (isEnabled) {
+            MaterialTheme.colorScheme.primary
         } else {
             MaterialTheme.extraColors.disabledContent
         }
@@ -77,6 +88,7 @@ fun PhotoCaptureRow(
         Surface(
             modifier =
                 Modifier
+                    .heartGuardCardShadow(shape = RoundedCornerShape(HeartGuardRadius.PrimaryAction))
                     .fillMaxWidth()
                     .heightIn(min = HeartGuardComponentSize.FieldPhotoCaptureRowHeight)
                     .clickable(
@@ -86,7 +98,6 @@ fun PhotoCaptureRow(
                     ),
             shape = RoundedCornerShape(HeartGuardRadius.PrimaryAction),
             color = MaterialTheme.colorScheme.surface,
-            border = BorderStroke(HeartGuardBorderWidth.Divider, MaterialTheme.extraColors.cardBorder),
         ) {
             Row(
                 modifier =
@@ -97,30 +108,46 @@ fun PhotoCaptureRow(
                             vertical = HeartGuardSpacing.Item,
                         ),
                 verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(HeartGuardSpacing.Item),
             ) {
-                Image(
-                    painter = cameraPainter,
-                    contentDescription = cameraContentDescription,
-                    modifier = Modifier.size(HeartGuardIconSize.CameraAction),
-                    colorFilter =
-                        ColorFilter.tint(
-                            if (isEnabled) {
-                                MaterialTheme.colorScheme.primary
-                            } else {
-                                MaterialTheme.extraColors.disabledContent
-                            },
-                        ),
-                )
+                Box(
+                    modifier =
+                        Modifier
+                            .size(HeartGuardComponentSize.PhotoCaptureChip)
+                            .background(
+                                color =
+                                    if (isEnabled) {
+                                        MaterialTheme.colorScheme.primaryContainer
+                                    } else {
+                                        MaterialTheme.colorScheme.surfaceVariant
+                                    },
+                                shape = CircleShape,
+                            ),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Image(
+                        painter = cameraPainter,
+                        contentDescription = cameraContentDescription,
+                        modifier = Modifier.size(HeartGuardIconSize.PhotoCaptureGlyph),
+                        colorFilter = ColorFilter.tint(accentColor),
+                    )
+                }
                 Text(
                     text = instructionText,
                     modifier = Modifier.weight(1f),
                     color = contentColor,
-                    textAlign = TextAlign.Center,
+                    textAlign = TextAlign.Start,
                     style =
-                        MaterialTheme.typography.bodyMedium.copy(
-                            fontSize = HeartGuardFontSize.SmallLabel,
-                            fontWeight = FontWeight.SemiBold,
+                        MaterialTheme.typography.bodyLarge.copy(
+                            fontSize = HeartGuardFontSize.RecordOptionTitle,
+                            fontWeight = FontWeight.Bold,
                         ),
+                )
+                Icon(
+                    imageVector = Icons.Outlined.ChevronRight,
+                    contentDescription = null,
+                    modifier = Modifier.size(HeartGuardIconSize.Navigation),
+                    tint = accentColor,
                 )
             }
         }

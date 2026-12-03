@@ -31,6 +31,7 @@ import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
+import com.nativelap.heartguard.view.component.heartGuardCardShadow
 
 /** 관리자 전화와 긴급 전화를 Figma의 두 행 연락처 카드로 제공한다. */
 @Composable
@@ -44,7 +45,10 @@ fun HomeContactCard(
     modifier: Modifier = Modifier,
 ) {
     Surface(
-        modifier = modifier.fillMaxWidth(),
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .heartGuardCardShadow(shape = RoundedCornerShape(HeartGuardRadius.HomeAction)),
         shape = RoundedCornerShape(HeartGuardRadius.HomeAction),
         color = MaterialTheme.colorScheme.surface,
     ) {

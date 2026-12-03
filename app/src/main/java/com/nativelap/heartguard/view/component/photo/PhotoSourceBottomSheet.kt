@@ -19,6 +19,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.nativelap.heartguard.R
+import com.nativelap.heartguard.core.component.overlay.ApplyDialogWindowBackgroundBlur
+import com.nativelap.heartguard.ui.theme.HeartGuardOverlayBlur
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 
 /** 시스템 카메라와 시스템 사진 선택기 진입을 제공한다. */
@@ -36,6 +38,10 @@ internal fun PhotoSourceBottomSheet(
         containerColor = MaterialTheme.colorScheme.surface,
         tonalElevation = 0.dp,
     ) {
+        ApplyDialogWindowBackgroundBlur(
+            blurRadius = HeartGuardOverlayBlur.FigmaBackdrop,
+        )
+
         Column(
             modifier =
                 Modifier

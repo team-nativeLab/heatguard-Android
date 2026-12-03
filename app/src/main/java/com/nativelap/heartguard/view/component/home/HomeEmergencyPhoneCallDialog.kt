@@ -41,7 +41,13 @@ fun HomeEmergencyPhoneCallDialog(
         color = MaterialTheme.colorScheme.background,
     ) {
         Column(
-            modifier = Modifier.padding(HeartGuardSpacing.Section),
+            modifier =
+                Modifier.padding(
+                    start = HeartGuardSpacing.DialogHorizontal,
+                    top = HeartGuardSpacing.DialogTop,
+                    end = HeartGuardSpacing.DialogHorizontal,
+                    bottom = HeartGuardSpacing.DialogBottom,
+                ),
             verticalArrangement = Arrangement.spacedBy(HeartGuardSpacing.Item),
         ) {
             Text(

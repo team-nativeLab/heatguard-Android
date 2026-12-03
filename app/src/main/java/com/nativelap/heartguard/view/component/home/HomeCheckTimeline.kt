@@ -53,6 +53,7 @@ import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
+import com.nativelap.heartguard.view.component.heartGuardCardShadow
 
 private val HOME_TIMELINE_ITEM_MIN_WIDTH = 48.dp
 private const val HOME_TIMELINE_LABEL_SEPARATOR = "\u0000"
@@ -86,6 +87,7 @@ fun HomeCheckTimeline(
             modifier
                 .fillMaxWidth()
                 .heightIn(min = HeartGuardComponentSize.HomeTimelineMinHeight)
+                .heartGuardCardShadow(shape = RoundedCornerShape(HeartGuardRadius.Card))
                 .clickable(
                     onClickLabel = accessibilityActionLabel,
                     role = Role.Button,
@@ -95,6 +97,8 @@ fun HomeCheckTimeline(
                 },
         shape = RoundedCornerShape(HeartGuardRadius.Card),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        // 그림자는 heartGuardCardShadow 토큰으로만 준다. filled Card 기본 elevation은 0dp지만, 기본값이 바뀌어도 이중 그림자가 생기지 않도록 명시한다.
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
         Column(
             modifier =
@@ -350,7 +354,7 @@ private fun timelineLabelColor(timelineItem: CheckTimelineItem): Color =
     when {
         timelineItem.isCurrent -> MaterialTheme.extraColors.homeTimelineActive
         timelineItem.isCompleted -> MaterialTheme.extraColors.homeMutedText
-        else -> MaterialTheme.extraColors.homeTimelineInactive
+        else -> MaterialTheme.extraColors.captionText
     }
 
 @Preview(showBackground = true, widthDp = 402)

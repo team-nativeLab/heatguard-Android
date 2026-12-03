@@ -59,10 +59,12 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nativelap.heartguard.R
+import com.nativelap.heartguard.ui.theme.HeartGuardBorderWidth
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
 import com.nativelap.heartguard.view.component.auth.AuthTitleBlock
+import com.nativelap.heartguard.view.component.heartGuardCardShadow
 import com.nativelap.heartguard.view.component.heartGuardResponsivePage
 import com.nativelap.heartguard.view.component.input.keyboardInputBounds
 
@@ -104,7 +106,8 @@ internal fun AuthPhoneNumberScreen(
                     .padding(innerPadding)
                     .consumeWindowInsets(innerPadding)
                     .padding(horizontal = PHONE_SCREEN_HORIZONTAL_PADDING)
-                    .verticalScroll(rememberScrollState()),
+                    .verticalScroll(rememberScrollState())
+                    .padding(bottom = HeartGuardSpacing.Section),
         ) {
             Spacer(modifier = Modifier.height(HeartGuardSpacing.AuthTop - innerPadding.calculateTopPadding()))
             AuthTitleBlock(
@@ -173,19 +176,20 @@ private fun PhoneNumberInput(
                 .fillMaxWidth()
                 .heightIn(min = PHONE_INPUT_HEIGHT)
                 .onFocusChanged { focusState -> isFocused = focusState.hasFocus }
+                .heartGuardCardShadow(shape = RoundedCornerShape(PHONE_INPUT_RADIUS))
                 .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(PHONE_INPUT_RADIUS))
                 .border(
                     width =
                         if (isFocused) {
                             PHONE_INPUT_BORDER_WIDTH
                         } else {
-                            PHONE_INPUT_UNFOCUSED_BORDER_WIDTH
+                            HeartGuardBorderWidth.Divider
                         },
                     color =
                         if (isFocused) {
                             MaterialTheme.extraColors.authPrimary
                         } else {
-                            MaterialTheme.colorScheme.outline
+                            MaterialTheme.extraColors.inputBorder
                         },
                     shape = RoundedCornerShape(PHONE_INPUT_RADIUS),
                 ).padding(horizontal = PHONE_INPUT_HORIZONTAL_PADDING),
@@ -386,7 +390,6 @@ private val PHONE_SCREEN_BOTTOM_PADDING = 16.dp
 private val PHONE_INPUT_HEIGHT = 58.dp
 private val PHONE_INPUT_RADIUS = 16.dp
 private val PHONE_INPUT_BORDER_WIDTH = 2.dp
-private val PHONE_INPUT_UNFOCUSED_BORDER_WIDTH = 1.dp
 private val PHONE_INPUT_HORIZONTAL_PADDING = 18.dp
 private val PHONE_INPUT_COUNTRY_GAP = 12.dp
 private val PHONE_INPUT_FIELD_GAP = 12.dp

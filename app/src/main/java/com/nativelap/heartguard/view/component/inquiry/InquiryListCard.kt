@@ -1,5 +1,6 @@
 package com.nativelap.heartguard.view.component.inquiry
 
+import android.content.res.Configuration
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -26,6 +27,7 @@ import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
+import com.nativelap.heartguard.view.component.heartGuardCardShadow
 import com.nativelap.heartguard.view.component.valueOrEmptyText
 import java.time.OffsetDateTime
 import java.time.ZoneId
@@ -47,15 +49,23 @@ fun InquiryListCard(
             Locale.KOREAN,
         )
 
+    val groupShape =
+        RoundedCornerShape(
+            topStart = if (isFirst) HeartGuardRadius.Card else 0.dp,
+            topEnd = if (isFirst) HeartGuardRadius.Card else 0.dp,
+            bottomStart = if (isLast) HeartGuardRadius.Card else 0.dp,
+            bottomEnd = if (isLast) HeartGuardRadius.Card else 0.dp,
+        )
+    // 가운데 행에 그림자를 주면 위아래 행 사이에 어두운 띠가 생기므로 그림자는 첫 행과 마지막 행에만 준다.
+    val rowModifier =
+        if (isFirst || isLast) {
+            modifier.heartGuardCardShadow(shape = groupShape)
+        } else {
+            modifier
+        }
     Surface(
-        modifier = modifier.fillMaxWidth(),
-        shape =
-            RoundedCornerShape(
-                topStart = if (isFirst) HeartGuardRadius.Card else 0.dp,
-                topEnd = if (isFirst) HeartGuardRadius.Card else 0.dp,
-                bottomStart = if (isLast) HeartGuardRadius.Card else 0.dp,
-                bottomEnd = if (isLast) HeartGuardRadius.Card else 0.dp,
-            ),
+        modifier = rowModifier.fillMaxWidth(),
+        shape = groupShape,
         color = MaterialTheme.colorScheme.surface,
     ) {
         Column {
@@ -106,7 +116,14 @@ fun InquiryListCard(
 // 서버는 UTC로 등록 시각을 준다. 날짜 경계가 어긋나지 않도록 명세 기준 시간대(Asia/Seoul)로 바꿔 표시한다.
 private val KOREA_ZONE: ZoneId = ZoneId.of("Asia/Seoul")
 
-@Preview(showBackground = true, widthDp = 360)
+@Preview(name = "Light", showBackground = true, widthDp = 360)
+@Preview(
+    name = "Dark",
+    showBackground = true,
+    widthDp = 360,
+    uiMode = Configuration.UI_MODE_NIGHT_YES,
+)
+@Preview(name = "Font scale 2x", showBackground = true, widthDp = 360, fontScale = 2f)
 @Composable
 private fun InquiryListCardPreview() {
     HeartGuardTheme {

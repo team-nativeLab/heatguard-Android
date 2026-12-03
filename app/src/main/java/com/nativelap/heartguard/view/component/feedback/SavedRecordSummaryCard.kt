@@ -1,6 +1,5 @@
 package com.nativelap.heartguard.view.component.feedback
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -30,6 +29,7 @@ import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
+import com.nativelap.heartguard.view.component.heartGuardCardShadow
 
 @Immutable
 data class SavedRecordSummaryItem(
@@ -49,14 +49,12 @@ fun SavedRecordSummaryCard(
     onDetailsClick: (() -> Unit)? = null,
 ) {
     Card(
-        modifier = modifier.fillMaxWidth(),
+        modifier =
+            modifier
+                .heartGuardCardShadow(shape = RoundedCornerShape(HeartGuardRadius.LargeCard))
+                .fillMaxWidth(),
         shape = RoundedCornerShape(HeartGuardRadius.LargeCard),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border =
-            BorderStroke(
-                width = HeartGuardSpacing.Hairline,
-                color = MaterialTheme.extraColors.cardBorder,
-            ),
     ) {
         Column(
             modifier =

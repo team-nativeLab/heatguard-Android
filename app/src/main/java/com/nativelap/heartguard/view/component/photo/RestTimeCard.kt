@@ -1,6 +1,5 @@
 package com.nativelap.heartguard.view.component.photo
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,6 +22,7 @@ import com.nativelap.heartguard.ui.theme.HeartGuardComponentSize
 import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
+import com.nativelap.heartguard.view.component.heartGuardCardShadow
 
 /** 휴식 사진 기록에서 휴식 시간을 보여주는 라벨과 값 박스다. [onClick]이 null이면 선택할 수 없는 표시 전용이다. */
 @Composable
@@ -46,6 +46,7 @@ fun RestTimeCard(
                 Modifier
                     .padding(top = HeartGuardSpacing.Compact)
                     .padding(horizontal = contentHorizontalPadding)
+                    .heartGuardCardShadow(shape = RoundedCornerShape(HeartGuardRadius.Card))
                     .fillMaxWidth()
                     .heightIn(min = HeartGuardComponentSize.TouchTarget)
                     .clickable(
@@ -57,7 +58,6 @@ fun RestTimeCard(
                     ),
             shape = RoundedCornerShape(HeartGuardRadius.Card),
             color = MaterialTheme.colorScheme.surface,
-            border = BorderStroke(HeartGuardSpacing.Hairline, MaterialTheme.colorScheme.outlineVariant),
         ) {
             Box(
                 modifier =

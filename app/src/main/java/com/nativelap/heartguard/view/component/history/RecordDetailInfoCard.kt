@@ -26,6 +26,7 @@ import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
+import com.nativelap.heartguard.view.component.heartGuardCardShadow
 
 /** 사진 기록 정보 카드다(Figma 22). 유형·촬영 시간·위치를 구분선으로 나눠 보여주고, 휴식 사진이면 휴식 시간 행을 더한다. */
 @Composable
@@ -37,7 +38,10 @@ fun RecordDetailInfoCard(
     modifier: Modifier = Modifier,
 ) {
     Surface(
-        modifier = modifier.fillMaxWidth(),
+        modifier =
+            modifier
+                .heartGuardCardShadow(shape = RoundedCornerShape(HeartGuardRadius.Card))
+                .fillMaxWidth(),
         shape = RoundedCornerShape(HeartGuardRadius.Card),
         color = MaterialTheme.colorScheme.surface,
     ) {

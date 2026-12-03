@@ -165,7 +165,7 @@ internal fun ChecklistRoundDetailScreen(
                             start = HeartGuardSpacing.HeaderHorizontal,
                             top = HeartGuardSpacing.PageContentTop,
                             end = HeartGuardSpacing.HeaderHorizontal,
-                            bottom = HeartGuardSpacing.Compact,
+                            bottom = HeartGuardSpacing.Section,
                         ),
                     verticalArrangement = Arrangement.spacedBy(HeartGuardSpacing.ChecklistSectionGap),
                 ) {
@@ -439,7 +439,7 @@ private fun ChecklistRoundStatusChip(
         when (periodStatus) {
             ChecklistPeriodStatus.COMPLETED,
             ChecklistPeriodStatus.UPCOMING,
-            -> MaterialTheme.colorScheme.surface
+            -> MaterialTheme.colorScheme.secondaryContainer
 
             ChecklistPeriodStatus.WARNING -> MaterialTheme.extraColors.alertContainer
 
@@ -473,7 +473,7 @@ private fun ChecklistRoundStatusChip(
             }
 
             else -> {
-                BorderStroke(HeartGuardSpacing.Hairline, MaterialTheme.extraColors.subtleDivider)
+                null
             }
         }
     Surface(

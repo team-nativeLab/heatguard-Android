@@ -1,6 +1,5 @@
 package com.nativelap.heartguard.view.component.temperature
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -16,10 +15,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
+import com.nativelap.heartguard.ui.theme.HeartGuardFontSize
 import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
+import com.nativelap.heartguard.view.component.heartGuardCardShadow
 
 /** 현장 사진 화면에서 저장된 온도계 값을 Figma의 세로 요약 행으로 보여준다. */
 @Composable
@@ -41,16 +42,14 @@ fun TemperatureInputSummaryCard(
         )
 
     Card(
-        modifier = modifier.fillMaxWidth(),
+        modifier =
+            modifier
+                .heartGuardCardShadow(shape = RoundedCornerShape(HeartGuardRadius.Card))
+                .fillMaxWidth(),
         shape = RoundedCornerShape(HeartGuardRadius.Card),
         colors =
             CardDefaults.cardColors(
                 containerColor = MaterialTheme.colorScheme.surface,
-            ),
-        border =
-            BorderStroke(
-                width = HeartGuardSpacing.Hairline,
-                color = MaterialTheme.extraColors.cardBorder,
             ),
     ) {
         Column(
@@ -81,13 +80,20 @@ fun TemperatureInputSummaryCard(
                 ) {
                     Text(
                         text = summaryRow.label,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.extraColors.secondaryText,
+                        style =
+                            MaterialTheme.typography.bodySmall.copy(
+                                fontSize = HeartGuardFontSize.SmallLabel,
+                            ),
                     )
                     Text(
                         text = summaryRow.value,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.extraColors.strongText,
+                        style =
+                            MaterialTheme.typography.bodyLarge.copy(
+                                fontSize = HeartGuardFontSize.PageTitle,
+                                fontWeight = FontWeight.Bold,
+                            ),
                     )
                 }
             }
