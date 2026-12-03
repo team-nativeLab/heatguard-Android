@@ -376,7 +376,7 @@ internal fun HeartGuardHomeRoute(
 @StringRes
 internal fun homeLoadFailureMessageResource(error: ApiError): Int =
     when (error) {
-        ApiError.SiteNotSelected -> R.string.home_site_not_selected
+        ApiError.SiteNotSelected -> R.string.site_not_selected
         ApiError.Network -> R.string.home_network_failure
         else -> R.string.home_load_failure
     }

@@ -204,12 +204,15 @@ private fun ApiError.toDisplayMessage(): String =
             stringResource(R.string.save_error_network)
         }
 
+        ApiError.SiteNotSelected -> {
+            stringResource(R.string.site_not_selected)
+        }
+
         ApiError.Serialization -> {
             stringResource(R.string.save_error_serialization)
         }
 
         ApiError.SessionChanged,
-        ApiError.SiteNotSelected,
         ApiError.TeamNotSelected,
         ApiError.Unknown,
         -> {
