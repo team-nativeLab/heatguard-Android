@@ -1,5 +1,6 @@
 package com.nativelap.heartguard.viewmodel.home
 
+import android.os.Trace
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -46,6 +47,7 @@ import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
+import java.util.concurrent.atomic.AtomicInteger
 import javax.inject.Inject
 
 /** 작업자 홈(GET /api/v1/team) 정보를 불러와 홈과 기록·긴급 화면에 함께 제공한다.
@@ -206,22 +208,29 @@ class HomeViewModel
             val requestId = ++currentLocationWeatherRequestId
             currentLocationWeatherJob =
                 viewModelScope.launch {
-                    var coordinates =
-                        currentLocationProvider
-                            .getCurrentLocation()
-                            ?.takeIf { currentCoordinates -> currentCoordinates.isValid }
-                    if (coordinates == null) {
-                        delay(LOCATION_RETRY_DELAY_MILLIS)
-                        ensureActive()
-                        if (requestId != currentLocationWeatherRequestId ||
-                            generation != sessionManager.getSnapshot().generation
-                        ) {
-                            return@launch
-                        }
+                    var coordinates: CurrentCoordinates? = null
+                    val locationTraceCookie = nextWeatherTraceCookie()
+                    Trace.beginAsyncSection(TRACE_WEATHER_LOCATION, locationTraceCookie)
+                    try {
                         coordinates =
                             currentLocationProvider
                                 .getCurrentLocation()
                                 ?.takeIf { currentCoordinates -> currentCoordinates.isValid }
+                        if (coordinates == null) {
+                            delay(LOCATION_RETRY_DELAY_MILLIS)
+                            ensureActive()
+                            if (requestId != currentLocationWeatherRequestId ||
+                                generation != sessionManager.getSnapshot().generation
+                            ) {
+                                return@launch
+                            }
+                            coordinates =
+                                currentLocationProvider
+                                    .getCurrentLocation()
+                                    ?.takeIf { currentCoordinates -> currentCoordinates.isValid }
+                        }
+                    } finally {
+                        Trace.endAsyncSection(TRACE_WEATHER_LOCATION, locationTraceCookie)
                     }
                     if (coordinates == null) {
                         val cachedWeather = getLastCachedCurrentLocationWeatherUseCase()
@@ -248,11 +257,17 @@ class HomeViewModel
                     }
                     lastLocationWeather.value = null
                     mutableLocationWeatherStatus.value = LocationWeatherStatus.RequestingWeather
+                    val weatherPipelineTraceCookie = nextWeatherTraceCookie()
+                    Trace.beginAsyncSection(TRACE_WEATHER_PIPELINE, weatherPipelineTraceCookie)
                     val result =
-                        getCurrentLocationWeatherUseCase(
-                            coordinates.latitude,
-                            coordinates.longitude,
-                        )
+                        try {
+                            getCurrentLocationWeatherUseCase(
+                                coordinates.latitude,
+                                coordinates.longitude,
+                            )
+                        } finally {
+                            Trace.endAsyncSection(TRACE_WEATHER_PIPELINE, weatherPipelineTraceCookie)
+                        }
                     if (requestId != currentLocationWeatherRequestId ||
                         generation != sessionManager.getSnapshot().generation
                     ) {
@@ -528,6 +543,12 @@ class HomeViewModel
             const val STOP_TIMEOUT_MILLIS = 5_000L
             const val TIME_TICK_MILLIS = 60_000L
             const val LOCATION_RETRY_DELAY_MILLIS = 1_000L
+            const val TRACE_WEATHER_LOCATION = "home_weather_location"
+            const val TRACE_WEATHER_PIPELINE = "home_weather_pipeline"
+
+            val weatherTraceCookieSequence = AtomicInteger()
+
+            fun nextWeatherTraceCookie(): Int = weatherTraceCookieSequence.incrementAndGet()
         }
     }
 
