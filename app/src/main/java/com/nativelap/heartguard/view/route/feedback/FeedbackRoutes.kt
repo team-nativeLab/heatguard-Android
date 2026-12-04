@@ -21,6 +21,9 @@ import com.nativelap.heartguard.viewmodel.toDisplayNumber
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
+private const val HTTP_FORBIDDEN = 403
+private const val FORBIDDEN_ERROR_CODE = "FORBIDDEN"
+
 /** 저장 성공 화면이다. 방금 저장한 기록 종류의 요약과 서버가 기록한 저장 시각만 보여준다.
  * 서버에 보내지 않은 값은 표시하지 않으며, 응답에 없는 값(체감온도·저장 시각 등)은 "--"로 둔다. */
 @Composable
@@ -165,10 +168,49 @@ internal fun HeartGuardSaveFailureRoute(
             } else {
                 listOf(error?.toDisplayMessage() ?: stringResource(R.string.save_error_unknown))
             },
+        failureDescriptionResource = error.saveFailureDescriptionResource(),
         onRetryClick = if (isResultUnknown) onCheckHistoryClick else onRetryClick,
         onSaveDraftAndExitClick = if (isResultUnknown) onUnknownExitClick else onSaveDraftAndExitClick,
     )
 }
+
+internal fun ApiError?.saveFailureDescriptionResource(): Int =
+    when (this) {
+        ApiError.SiteNotSelected -> {
+            R.string.site_not_selected
+        }
+
+        ApiError.SiteSelectionChanged -> {
+            R.string.save_error_site_selection_changed
+        }
+
+        is ApiError.Http -> {
+            if (statusCode == HTTP_FORBIDDEN) {
+                R.string.save_error_forbidden_description
+            } else {
+                R.string.save_failure_description
+            }
+        }
+
+        is ApiError.ServerRejected -> {
+            if (errorCode == FORBIDDEN_ERROR_CODE) {
+                R.string.save_error_forbidden_description
+            } else {
+                R.string.save_failure_description
+            }
+        }
+
+        else -> {
+            R.string.save_failure_description
+        }
+    }
+
+internal fun ApiError.saveFailureDetailResource(): Int? =
+    when (this) {
+        ApiError.SiteNotSelected -> R.string.save_error_site_not_selected_detail
+        ApiError.SiteSelectionChanged -> R.string.save_error_site_selection_changed_detail
+        else -> null
+    }
 
 // 명세에 정의된 기록·업로드 오류 코드는 작업자가 할 수 있는 조치를 알려 주고, 그 밖의 HTTP 오류는 상태 코드를 보여준다.
 @Composable
@@ -205,7 +247,11 @@ private fun ApiError.toDisplayMessage(): String =
         }
 
         ApiError.SiteNotSelected -> {
-            stringResource(R.string.site_not_selected)
+            stringResource(saveFailureDetailResource() ?: R.string.save_error_unknown)
+        }
+
+        ApiError.SiteSelectionChanged -> {
+            stringResource(saveFailureDetailResource() ?: R.string.save_error_unknown)
         }
 
         ApiError.Serialization -> {

@@ -19,5 +19,6 @@ interface RecordRemoteDataSource {
     suspend fun submitRecord(
         request: RecordRequestDto,
         expectedSessionGeneration: Long,
+        expectedSelectedSiteId: String,
     ): ApiResult<RecordResponseDto>
 }

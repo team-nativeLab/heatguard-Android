@@ -375,6 +375,17 @@ class RecordDraftViewModel
             defaultTemperature: Double?,
             defaultHumidity: Double?,
         ): RecordSubmitResult {
+            val photoUris = state.photoUrisFor(recordType)
+            val expectedSelectedSiteId =
+                sessionManager.getSelectedSiteId()?.takeIf(String::isNotBlank)
+                    ?: run {
+                        discardUploadedPhotoKeysForSiteSelectionFailure(
+                            error = ApiError.SiteNotSelected,
+                            photoUris = photoUris,
+                            uploadedPhotoKeys = uploadedPhotoKeysByUri,
+                        )
+                        return RecordSubmitResult.NotSaved(ApiError.SiteNotSelected)
+                    }
             if (hasPreviousAttempt) {
                 when (val pending = getPendingRecordSubmissionsUseCase()) {
                     is ApiResult.Failure -> {
@@ -394,24 +405,38 @@ class RecordDraftViewModel
             if (owningGeneration != sessionManager.getSnapshot().generation || owningDraft != draftGeneration) {
                 return RecordSubmitResult.NotSaved(ApiError.SessionChanged)
             }
-            val photoUris = state.photoUrisFor(recordType)
             val uploadResult =
-                uploadFieldPhotosUseCase(
-                    photoUris = photoUris,
-                    alreadyUploadedPhotoKeys = uploadedPhotoKeysByUri.toMap(),
-                    onPhotoUploaded = { photoUri, objectKey ->
-                        if (owningGeneration == sessionManager.getSnapshot().generation &&
-                            owningDraft == draftGeneration &&
-                            photoUri in mutableUiState.value.photoUrisFor(recordType)
-                        ) {
-                            uploadedPhotoKeysByUri[photoUri] = objectKey
-                        }
-                    },
-                )
+                uploadRecordPhotosForSelectedSite(
+                    expectedSelectedSiteId = expectedSelectedSiteId,
+                    currentSelectedSiteId = sessionManager.getSelectedSiteId(),
+                ) {
+                    uploadFieldPhotosUseCase(
+                        photoUris = photoUris,
+                        alreadyUploadedPhotoKeys = uploadedPhotoKeysByUri.toMap(),
+                        onPhotoUploaded = { photoUri, objectKey ->
+                            if (owningGeneration == sessionManager.getSnapshot().generation &&
+                                owningDraft == draftGeneration &&
+                                photoUri in mutableUiState.value.photoUrisFor(recordType)
+                            ) {
+                                uploadedPhotoKeysByUri[photoUri] = objectKey
+                            }
+                        },
+                    )
+                }
             val photoKeys =
                 when (uploadResult) {
-                    is ApiResult.Success -> uploadResult.value
-                    is ApiResult.Failure -> return RecordSubmitResult.NotSaved(uploadResult.error)
+                    is ApiResult.Success -> {
+                        uploadResult.value
+                    }
+
+                    is ApiResult.Failure -> {
+                        discardUploadedPhotoKeysForSiteSelectionFailure(
+                            error = uploadResult.error,
+                            photoUris = photoUris,
+                            uploadedPhotoKeys = uploadedPhotoKeysByUri,
+                        )
+                        return RecordSubmitResult.NotSaved(uploadResult.error)
+                    }
                 }
             // 업로드 중 계정이 바뀌었으면 이전 계정의 사진·메모가 새 계정 기록으로 저장되지 않게 멈춘다.
             if (owningGeneration != sessionManager.getSnapshot().generation) {
@@ -423,6 +448,7 @@ class RecordDraftViewModel
                 submitFieldRecordUseCase(
                     submissionId = intentionId,
                     expectedSessionGeneration = owningGeneration,
+                    expectedSelectedSiteId = expectedSelectedSiteId,
                     type = recordType.toFieldRecordType(),
                     photoKeys = photoKeys,
                     measuredAt = intentionMeasuredAt,
@@ -444,9 +470,16 @@ class RecordDraftViewModel
                 )
             // 이미 사용된 키는 저장 결과 불명으로 보관하고 재업로드하지 않는다.
             if (owningDraft == draftGeneration && owningGeneration == sessionManager.getSnapshot().generation &&
-                submitResult is RecordSubmitResult.NotSaved && submitResult.error.isStaleUploadKey()
+                submitResult is RecordSubmitResult.NotSaved
             ) {
-                photoUris.forEach(uploadedPhotoKeysByUri::remove)
+                if (submitResult.error.isStaleUploadKey()) {
+                    photoUris.forEach(uploadedPhotoKeysByUri::remove)
+                }
+                discardUploadedPhotoKeysForSiteSelectionFailure(
+                    error = submitResult.error,
+                    photoUris = photoUris,
+                    uploadedPhotoKeys = uploadedPhotoKeysByUri,
+                )
             }
             return submitResult
         }
@@ -623,3 +656,27 @@ class RecordDraftViewModel
             val REST_ZONE: ZoneId = ZoneId.of("Asia/Seoul")
         }
     }
+
+internal suspend fun <Value> uploadRecordPhotosForSelectedSite(
+    expectedSelectedSiteId: String?,
+    currentSelectedSiteId: String?,
+    uploadPhotos: suspend () -> ApiResult<Value>,
+): ApiResult<Value> {
+    if (expectedSelectedSiteId.isNullOrBlank() || currentSelectedSiteId.isNullOrBlank()) {
+        return ApiResult.Failure(ApiError.SiteNotSelected)
+    }
+    if (expectedSelectedSiteId != currentSelectedSiteId) {
+        return ApiResult.Failure(ApiError.SiteSelectionChanged)
+    }
+    return uploadPhotos()
+}
+
+internal fun <PhotoUri> discardUploadedPhotoKeysForSiteSelectionFailure(
+    error: ApiError,
+    photoUris: Collection<PhotoUri>,
+    uploadedPhotoKeys: MutableMap<PhotoUri, String>,
+) {
+    if (error == ApiError.SiteNotSelected || error == ApiError.SiteSelectionChanged) {
+        photoUris.forEach(uploadedPhotoKeys::remove)
+    }
+}

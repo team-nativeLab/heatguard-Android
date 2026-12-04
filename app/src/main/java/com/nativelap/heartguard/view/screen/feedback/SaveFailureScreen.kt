@@ -30,6 +30,7 @@ fun SaveFailureScreen(
     onSaveDraftAndExitClick: () -> Unit,
     modifier: Modifier = Modifier,
     isResultUnknown: Boolean = false,
+    failureDescriptionResource: Int = R.string.save_failure_description,
 ) {
     HeartGuardSheetSurface(modifier = modifier) {
         Column(
@@ -53,7 +54,7 @@ fun SaveFailureScreen(
                     ),
                 description =
                     stringResource(
-                        if (isResultUnknown) R.string.save_unknown_description else R.string.save_failure_description,
+                        if (isResultUnknown) R.string.save_unknown_description else failureDescriptionResource,
                     ),
                 isSuccess = false,
             )

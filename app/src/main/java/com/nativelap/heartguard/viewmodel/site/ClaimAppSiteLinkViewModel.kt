@@ -141,6 +141,10 @@ internal fun ApiError.toClaimAppSiteLinkFailure(): ClaimAppSiteLinkFailure =
             ClaimAppSiteLinkFailure.SITE_NOT_SELECTED
         }
 
+        ApiError.SiteSelectionChanged -> {
+            ClaimAppSiteLinkFailure.GENERIC
+        }
+
         ApiError.TeamNotSelected -> {
             ClaimAppSiteLinkFailure.GENERIC
         }

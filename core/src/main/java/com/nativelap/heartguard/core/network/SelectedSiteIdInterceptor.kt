@@ -22,13 +22,18 @@ class SelectedSiteIdInterceptor(
         val selectedSiteId =
             sessionManager.getSelectedSiteId()?.takeIf(String::isNotBlank)
                 ?: throw SiteNotSelectedException()
+        val expectedSiteId = request.tag(RequestSelectedSiteId::class.java)?.siteId
+        if (expectedSiteId != null && selectedSiteId != expectedSiteId) {
+            throw SiteSelectionChangedException()
+        }
         if (sessionManager.getSnapshot() != requestSnapshot) {
             throw SessionChangedException()
         }
+        val requestSiteId = expectedSiteId ?: selectedSiteId
         val selectedRequest =
             request
                 .newBuilder()
-                .header(SITE_ID_HEADER, selectedSiteId)
+                .header(SITE_ID_HEADER, requestSiteId)
                 .build()
         return chain.proceed(selectedRequest)
     }
@@ -39,3 +44,5 @@ class SelectedSiteIdInterceptor(
 }
 
 class SiteNotSelectedException : IOException("An active site must be selected before this request")
+
+class SiteSelectionChangedException : IOException("The selected site changed before the request was sent")

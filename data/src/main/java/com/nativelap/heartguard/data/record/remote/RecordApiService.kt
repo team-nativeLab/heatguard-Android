@@ -1,6 +1,7 @@
 package com.nativelap.heartguard.data.record.remote
 
 import com.nativelap.heartguard.core.network.ApiEnvelope
+import com.nativelap.heartguard.core.network.RequestSelectedSiteId
 import com.nativelap.heartguard.core.network.RequestSessionGeneration
 import com.nativelap.heartguard.data.record.dto.RecordRequestDto
 import com.nativelap.heartguard.data.record.dto.RecordResponseDto
@@ -13,5 +14,6 @@ interface RecordApiService {
     suspend fun submitRecord(
         @Body request: RecordRequestDto,
         @Tag owningSession: RequestSessionGeneration? = null,
+        @Tag expectedSelectedSiteId: RequestSelectedSiteId? = null,
     ): ApiEnvelope<RecordResponseDto>
 }

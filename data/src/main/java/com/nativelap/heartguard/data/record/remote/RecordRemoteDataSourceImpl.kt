@@ -3,6 +3,7 @@ package com.nativelap.heartguard.data.record.remote
 import com.nativelap.heartguard.core.network.ApiError
 import com.nativelap.heartguard.core.network.ApiExecutor
 import com.nativelap.heartguard.core.network.ApiResult
+import com.nativelap.heartguard.core.network.RequestSelectedSiteId
 import com.nativelap.heartguard.core.network.RequestSessionGeneration
 import com.nativelap.heartguard.core.network.map
 import com.nativelap.heartguard.core.network.requireSuccessData
@@ -69,10 +70,15 @@ class RecordRemoteDataSourceImpl
         override suspend fun submitRecord(
             request: RecordRequestDto,
             expectedSessionGeneration: Long,
+            expectedSelectedSiteId: String,
         ): ApiResult<RecordResponseDto> =
             apiExecutor
                 .execute {
-                    recordApiService.submitRecord(request, RequestSessionGeneration(expectedSessionGeneration))
+                    recordApiService.submitRecord(
+                        request = request,
+                        owningSession = RequestSessionGeneration(expectedSessionGeneration),
+                        expectedSelectedSiteId = RequestSelectedSiteId(expectedSelectedSiteId),
+                    )
                 }.requireSuccessData { recordResponse -> recordResponse.recordId.isNotBlank() }
 
         private companion object {
