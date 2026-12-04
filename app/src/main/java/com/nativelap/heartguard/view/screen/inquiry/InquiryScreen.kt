@@ -22,7 +22,6 @@ import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
@@ -33,6 +32,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.nativelap.heartguard.R
+import com.nativelap.heartguard.ui.theme.HeartGuardBorderWidth
 import com.nativelap.heartguard.ui.theme.HeartGuardComponentSize
 import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
@@ -41,6 +41,7 @@ import com.nativelap.heartguard.ui.theme.extraColors
 import com.nativelap.heartguard.view.component.BottomActionBar
 import com.nativelap.heartguard.view.component.ResponsivePageContent
 import com.nativelap.heartguard.view.component.account.WithdrawTopBar
+import com.nativelap.heartguard.view.component.heartGuardCardShadow
 import com.nativelap.heartguard.view.component.input.keyboardInputBounds
 import com.nativelap.heartguard.view.component.temperature.RecordSaveButton
 import com.nativelap.heartguard.viewmodel.inquiry.InquiryError
@@ -209,8 +210,10 @@ private fun InquiryInputField(
         val fieldBorderColor =
             if (isFocused) {
                 MaterialTheme.extraColors.authPrimary
+            } else if (enabled) {
+                MaterialTheme.extraColors.inputBorder
             } else {
-                Color.Transparent
+                MaterialTheme.colorScheme.outlineVariant
             }
         val fieldColors =
             TextFieldDefaults.colors(
@@ -231,9 +234,15 @@ private fun InquiryInputField(
                     Modifier
                         .fillMaxWidth()
                         .padding(top = HeartGuardSpacing.Compact)
+                        .heartGuardCardShadow(shape = fieldShape)
                         .background(MaterialTheme.colorScheme.surface, fieldShape)
                         .border(
-                            width = if (isFocused) 2.dp else 0.dp,
+                            width =
+                                if (isFocused) {
+                                    2.dp
+                                } else {
+                                    HeartGuardBorderWidth.Divider
+                                },
                             color = fieldBorderColor,
                             shape = fieldShape,
                         ).semantics { contentDescription = label }
@@ -253,9 +262,15 @@ private fun InquiryInputField(
                         .fillMaxWidth()
                         .padding(top = HeartGuardSpacing.Compact)
                         .heightIn(min = minHeight, max = minHeight)
+                        .heartGuardCardShadow(shape = fieldShape)
                         .background(MaterialTheme.colorScheme.surface, fieldShape)
                         .border(
-                            width = if (isFocused) 2.dp else 0.dp,
+                            width =
+                                if (isFocused) {
+                                    2.dp
+                                } else {
+                                    HeartGuardBorderWidth.Divider
+                                },
                             color = fieldBorderColor,
                             shape = fieldShape,
                         ),

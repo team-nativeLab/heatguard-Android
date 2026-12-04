@@ -1,5 +1,6 @@
 package com.nativelap.heartguard.view.screen.notification
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -17,7 +18,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -27,7 +27,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.outlined.NotificationsNone
 import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -68,12 +67,12 @@ import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
 import com.nativelap.heartguard.view.component.ResponsivePageContent
 import com.nativelap.heartguard.view.component.account.WithdrawTopBar
+import com.nativelap.heartguard.view.component.heartGuardCardShadow
 import com.nativelap.heartguard.view.component.history.koreanDateFormatter
 import com.nativelap.heartguard.view.component.list.LoadMoreWhenNearEnd
 import com.nativelap.heartguard.view.component.list.pagedListFooter
 import com.nativelap.heartguard.viewmodel.notification.TeamNotificationScreenEvent
 import com.nativelap.heartguard.viewmodel.notification.TeamNotificationUiState
-import kotlinx.coroutines.flow.collect
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -312,21 +311,28 @@ private fun NotificationFilterChip(
                 selected = isSelected
             },
         shape = RoundedCornerShape(18.dp),
-        color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface,
+        color =
+            if (isSelected) {
+                MaterialTheme.extraColors.selectedChipContainer
+            } else {
+                MaterialTheme.colorScheme.secondaryContainer
+            },
         border =
             if (isSelected) {
                 null
             } else {
-                androidx.compose.foundation.BorderStroke(
-                    HeartGuardBorderWidth.Divider,
-                    MaterialTheme.extraColors.notificationBorder,
-                )
+                BorderStroke(HeartGuardBorderWidth.Divider, MaterialTheme.extraColors.inputBorder)
             },
     ) {
         Text(
             text = title,
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp),
-            color = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.extraColors.notificationBody,
+            color =
+                if (isSelected) {
+                    MaterialTheme.colorScheme.onPrimary
+                } else {
+                    MaterialTheme.extraColors.notificationBody
+                },
             style =
                 MaterialTheme.typography.labelLarge.copy(
                     fontSize = 13.sp,
@@ -346,6 +352,7 @@ private fun NotificationGroupCard(
         modifier =
             Modifier
                 .fillMaxWidth()
+                .heartGuardCardShadow(shape = RoundedCornerShape(HeartGuardRadius.Card))
                 .clip(RoundedCornerShape(HeartGuardRadius.Card))
                 .background(MaterialTheme.colorScheme.surface),
     ) {

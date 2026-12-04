@@ -38,7 +38,6 @@ data class HeartGuardExtraColors(
     val homeMutedText: Color,
     val homeTimelineTrack: Color,
     val homeTimelineActive: Color,
-    val homeTimelineInactive: Color,
     val homeTimelineDotBorder: Color,
     val homeTimelineCurrentRing: Color,
     val homeContactAlertContainer: Color,
@@ -59,6 +58,8 @@ data class HeartGuardExtraColors(
     val onTemperatureDeltaNonPositiveContainer: Color,
     val strongText: Color,
     val secondaryText: Color,
+    // 입력 칸 비포커스 경계 전용 색이다. 글자용 secondaryText와 분리해, 글자 대비를 올려도 경계 색(3:1 이상)은 그대로 둔다.
+    val inputBorder: Color,
     val tertiaryText: Color,
     val subtleDivider: Color,
     val overlayScrim: Color,
@@ -87,6 +88,12 @@ data class HeartGuardExtraColors(
     val sheetOptionDivider: Color,
     val sheetCancelContainer: Color,
     val sheetDestructiveText: Color,
+    val cardShadowAmbient: Color,
+    val cardShadowSpot: Color,
+    // 선택된 필터 칩의 면 색이다. 흰 글자와 4.5:1 이상이며, 주 버튼 색(primary)과 분리해 쓴다.
+    val selectedChipContainer: Color,
+    // 현재 기간 상태 칩(체크리스트)의 면 색이다. 선택 상태가 아니라 상태 표시이며, 흰 글자 대비 6.09:1(#FFFFFF 기준)이다.
+    val currentPeriodChipContainer: Color,
 )
 
 val LocalHeartGuardExtraColors =
@@ -147,12 +154,13 @@ private val onColdWaveWarningContainerColor = Color(0xFF199EF7)
 private val authBackgroundColor = Color(0xFFFFFFFF)
 private val authPrimaryColor = Color(0xFF467EE5)
 private val authOnSurfaceColor = Color(0xFF202632)
-private val authOnSurfaceVariantColor = Color(0xFF7A8292)
+
+// 플레이스홀더·보조 글자 색이다. 흰 면에서 5.34:1, #F1F1F1 칩 면에서 4.73:1이다.
+private val authOnSurfaceVariantColor = Color(0xFF646B7B)
 private val homeMetricContainerColor = Color(0xFFEBF0FB)
 private val homeMutedTextColor = Color(0xFF54596B)
 private val homeTimelineTrackColor = Color(0xFFE8EBF2)
 private val homeTimelineActiveColor = Color(0xFF4470ED)
-private val homeTimelineInactiveColor = Color(0xFFA6A8B2)
 private val homeTimelineDotBorderColor = Color(0xFFBFC2CC)
 
 // 현재 체크 시점 링은 활성 파랑(#4470ED)의 16% 투명도다.
@@ -162,8 +170,8 @@ private val checklistCompleteColor = Color(0xFF1F9D55)
 private val checklistCompletedTextColor = Color(0xFF9CA3AF)
 private val checklistDividerColor = Color(0xFFE8EBF5)
 
-// 흰 카드가 배경과 구분되도록 Figma 홈 리디자인·회원탈퇴 화면에서 쓰는 옅은 회청색 페이지 배경이다.
-private val pageBackgroundColor = Color(0xFFF6F9FC)
+// 페이지·시트·상하단 바 배경은 순백(#FFFFFF)이다. 카드와 배경의 경계는 색이 아니라 heartGuardCardShadow 그림자가 맡는다.
+private val pageBackgroundColor = Color(0xFFFFFFFF)
 private val siteSelectedContainerColor = Color(0xFFEAF2FF)
 private val siteSelectedBorderColor = Color(0xFF2E80ED)
 private val siteSelectedLabelColor = Color(0xFF1454A6)
@@ -178,7 +186,13 @@ private val onTemperatureDeltaNonPositiveContainerColor = Color(0xFF7E61FF)
 
 // 메뉴 드로어·회원탈퇴 화면에서 공통으로 쓰는 본문 강조/보조/3차 텍스트 색이다.
 private val strongTextColor = Color(0xFF1F2633)
-private val secondaryTextColor = Color(0xFF788294)
+
+// 보조 글자 색이다. 흰 면과 페이지 배경(#FFFFFF)에서 5.34:1, #F1F1F1 칩 면에서 4.73:1이다(WCAG 4.5:1 이상).
+private val secondaryTextColor = Color(0xFF646B7B)
+
+// 입력 칸 비포커스 경계 색이다. 흰 면(페이지 배경 #FFFFFF 포함)에서 3.04:1로 WCAG 1.4.11(비텍스트 3:1 이상)의 최소선을 넘는다.
+// 이전 #788294(3.88:1)보다 연하게 바꿨다. 이보다 연해지면 3:1 미만이 되므로 더 내리지 않는다. 포커스(authPrimary 2dp)와 오류 색은 따로 쓴다.
+private val inputBorderColor = Color(0xFF929498)
 private val tertiaryTextColor = Color(0xFFAEB3C4)
 private val subtleDividerColor = Color(0xFFE5EBF2)
 
@@ -219,6 +233,17 @@ private val captionTextColor = Color(0xFF6B7280)
 private val sheetOptionDividerColor = Color(0xFFEEF1F5)
 private val sheetCancelContainerColor = Color(0xFFEEF1F5)
 private val sheetDestructiveTextColor = Color(0xFFE5484D)
+
+// 흰 페이지 위 카드·입력 칸·그룹 행을 띄우는 그림자의 주변광과 점광 색이다. 날씨 카드의 Surface 기본 그림자와 같은 검정 불투명 값이다.
+// 이전 알파 10%·16%는 흰 배경에서 카드 경계가 거의 보이지 않았다.
+private val cardShadowAmbientColor = Color(0xFF000000)
+private val cardShadowSpotColor = Color(0xFF000000)
+
+// 선택 칩 면 색이다. 흰 글자 대비 6.09:1(#FFFFFF 기준)이며, 주 버튼 #2879EA(흰 글자 4.19:1)는 바꾸지 않는다.
+private val selectedChipContainerColor = Color(0xFF1F5FBF)
+
+// 현재 기간 상태 칩 면 색이다. 값은 선택 칩과 같지만 용도가 달라 별도 토큰으로 둔다(흰 글자 대비 6.09:1). 주 버튼 #2879EA는 바꾸지 않는다.
+private val currentPeriodChipContainerColor = Color(0xFF1F5FBF)
 
 private val HeartGuardColorScheme =
     lightColorScheme(
@@ -277,7 +302,6 @@ private val heartGuardExtraColors =
         homeMutedText = homeMutedTextColor,
         homeTimelineTrack = homeTimelineTrackColor,
         homeTimelineActive = homeTimelineActiveColor,
-        homeTimelineInactive = homeTimelineInactiveColor,
         homeTimelineDotBorder = homeTimelineDotBorderColor,
         homeTimelineCurrentRing = homeTimelineCurrentRingColor,
         homeContactAlertContainer = homeContactAlertContainerColor,
@@ -298,6 +322,7 @@ private val heartGuardExtraColors =
         onTemperatureDeltaNonPositiveContainer = onTemperatureDeltaNonPositiveContainerColor,
         strongText = strongTextColor,
         secondaryText = secondaryTextColor,
+        inputBorder = inputBorderColor,
         tertiaryText = tertiaryTextColor,
         subtleDivider = subtleDividerColor,
         overlayScrim = overlayScrimColor,
@@ -326,6 +351,10 @@ private val heartGuardExtraColors =
         sheetOptionDivider = sheetOptionDividerColor,
         sheetCancelContainer = sheetCancelContainerColor,
         sheetDestructiveText = sheetDestructiveTextColor,
+        cardShadowAmbient = cardShadowAmbientColor,
+        cardShadowSpot = cardShadowSpotColor,
+        selectedChipContainer = selectedChipContainerColor,
+        currentPeriodChipContainer = currentPeriodChipContainerColor,
     )
 
 /**

@@ -1,6 +1,7 @@
 package com.nativelap.heartguard.view.component.photo
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Cancel
@@ -33,6 +35,7 @@ import com.nativelap.heartguard.ui.theme.HeartGuardIconSize
 import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.extraColors
+import com.nativelap.heartguard.view.component.heartGuardCardShadow
 
 /** 현장 사진 화면에서 촬영 전 빈 상태와 온도계 미저장 상태를 공통으로 보여준다. */
 @Composable
@@ -53,6 +56,7 @@ fun PhotoPreviewPlaceholder(
             modifier
                 .fillMaxWidth()
                 .height(HeartGuardComponentSize.PhotoPreviewHeight)
+                .heartGuardCardShadow(shape = RoundedCornerShape(HeartGuardRadius.LargeCard))
                 .then(clickModifier),
         shape = RoundedCornerShape(HeartGuardRadius.LargeCard),
         color = MaterialTheme.extraColors.photoContainer,
@@ -91,16 +95,52 @@ fun PhotoPreviewPlaceholder(
                 )
             }
         } else {
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center,
+            Column(
+                modifier =
+                    Modifier
+                        .fillMaxSize()
+                        .padding(HeartGuardSpacing.Section),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement =
+                    Arrangement.spacedBy(
+                        space = HeartGuardSpacing.Item,
+                        alignment = Alignment.CenterVertically,
+                    ),
             ) {
-                Image(
-                    painter = painterResource(R.drawable.record_camera),
-                    contentDescription = stringResource(R.string.photo_capture),
-                    modifier = Modifier.size(HeartGuardIconSize.CameraAction),
-                    colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.primary),
-                )
+                Box(
+                    modifier =
+                        Modifier
+                            .size(HeartGuardComponentSize.PhotoPlaceholderChip)
+                            .background(color = MaterialTheme.colorScheme.surface, shape = CircleShape),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Image(
+                        painter = painterResource(R.drawable.record_camera),
+                        contentDescription = stringResource(R.string.photo_capture),
+                        modifier = Modifier.size(HeartGuardIconSize.CameraAction),
+                        colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.primary),
+                    )
+                }
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(HeartGuardSpacing.Tight),
+                ) {
+                    Text(
+                        text = stringResource(R.string.photo_field_placeholder_title),
+                        color = MaterialTheme.colorScheme.onSurface,
+                        textAlign = TextAlign.Center,
+                        style =
+                            MaterialTheme.typography.titleLarge.copy(
+                                fontWeight = FontWeight.Bold,
+                            ),
+                    )
+                    Text(
+                        text = stringResource(R.string.photo_field_placeholder_description),
+                        color = MaterialTheme.extraColors.secondaryText,
+                        textAlign = TextAlign.Center,
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
             }
         }
     }

@@ -1,11 +1,11 @@
 package com.nativelap.heartguard.view.component.temperature
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Info
@@ -26,12 +26,12 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import com.nativelap.heartguard.R
-import com.nativelap.heartguard.ui.theme.HeartGuardBorderWidth
 import com.nativelap.heartguard.ui.theme.HeartGuardFontSize
+import com.nativelap.heartguard.ui.theme.HeartGuardIconSize
 import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
-import com.nativelap.heartguard.ui.theme.extraColors
+import com.nativelap.heartguard.view.component.heartGuardCardShadow
 
 /** 온도계 데이터 직접 입력 Switch와 세 개의 입력 박스를 Figma 카드 구조로 제공한다. */
 @Composable
@@ -57,6 +57,7 @@ fun TemperatureRecordCard(
     Card(
         modifier =
             modifier
+                .heartGuardCardShadow(shape = RoundedCornerShape(HeartGuardRadius.Card))
                 .fillMaxWidth()
                 .alpha(
                     if (isCardEnabled) {
@@ -67,11 +68,6 @@ fun TemperatureRecordCard(
                 ),
         shape = RoundedCornerShape(HeartGuardRadius.Card),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border =
-            BorderStroke(
-                width = HeartGuardBorderWidth.Divider,
-                color = MaterialTheme.extraColors.cardBorder,
-            ),
     ) {
         Column(
             modifier =
@@ -154,6 +150,7 @@ fun TemperatureRecordCard(
                 Icon(
                     imageVector = Icons.Outlined.Info,
                     contentDescription = null,
+                    modifier = Modifier.size(HeartGuardIconSize.Small),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Text(

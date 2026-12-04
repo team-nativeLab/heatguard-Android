@@ -21,6 +21,7 @@ import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
+import com.nativelap.heartguard.view.component.heartGuardCardShadow
 
 /** 내 정보 수정 화면의 "비밀번호 변경 ›" 행이다(Figma 24). 누르면 비밀번호 변경 화면으로 이동한다. */
 @Composable
@@ -30,7 +31,10 @@ fun ProfilePasswordChangeRow(
 ) {
     Surface(
         onClick = onClick,
-        modifier = modifier.fillMaxWidth(),
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .heartGuardCardShadow(shape = RoundedCornerShape(HeartGuardRadius.Card)),
         shape = RoundedCornerShape(HeartGuardRadius.Card),
         color = MaterialTheme.colorScheme.surface,
     ) {

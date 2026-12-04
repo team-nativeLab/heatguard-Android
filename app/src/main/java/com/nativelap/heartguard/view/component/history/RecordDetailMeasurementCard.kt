@@ -23,6 +23,7 @@ import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
+import com.nativelap.heartguard.view.component.heartGuardCardShadow
 import com.nativelap.heartguard.view.component.heatLevelLabelText
 import com.nativelap.heartguard.view.component.home.HeatRiskBadge
 import com.nativelap.heartguard.view.component.humidityValueText
@@ -40,7 +41,10 @@ fun RecordDetailMeasurementCard(
     modifier: Modifier = Modifier,
 ) {
     Surface(
-        modifier = modifier.fillMaxWidth(),
+        modifier =
+            modifier
+                .heartGuardCardShadow(shape = RoundedCornerShape(HeartGuardRadius.Card))
+                .fillMaxWidth(),
         shape = RoundedCornerShape(HeartGuardRadius.Card),
         color = MaterialTheme.colorScheme.surface,
     ) {

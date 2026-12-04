@@ -57,9 +57,9 @@ internal fun RecordCancelConfirmDialogContent(
         Column(
             modifier =
                 Modifier.padding(
-                    start = HeartGuardSpacing.Section,
+                    start = HeartGuardSpacing.DialogHorizontal,
                     top = HeartGuardSpacing.DialogTop,
-                    end = HeartGuardSpacing.Section,
+                    end = HeartGuardSpacing.DialogHorizontal,
                     bottom = HeartGuardSpacing.DialogBottom,
                 ),
             horizontalAlignment = Alignment.CenterHorizontally,

@@ -23,9 +23,11 @@ import androidx.navigation3.scene.DialogSceneStrategy
 import androidx.navigation3.scene.SceneStrategy
 import androidx.navigation3.scene.SinglePaneSceneStrategy
 import androidx.navigation3.ui.NavDisplay
+import com.nativelap.heartguard.core.component.overlay.ApplyDialogWindowBackgroundBlur
 import com.nativelap.heartguard.core.session.SessionRole
 import com.nativelap.heartguard.core.session.SessionState
 import com.nativelap.heartguard.domain.emergency.model.EmergencyCallUpdateStatus
+import com.nativelap.heartguard.ui.theme.HeartGuardOverlayBlur
 import com.nativelap.heartguard.view.component.RecordType
 import com.nativelap.heartguard.view.route.account.HeartGuardWithdrawConfirmRoute
 import com.nativelap.heartguard.view.route.account.HeartGuardWithdrawDoneRoute
@@ -596,6 +598,9 @@ private fun HeartGuardMainNavDisplay(
                             DialogProperties(usePlatformDefaultWidth = false),
                         ),
                 ) { destination ->
+                    ApplyDialogWindowBackgroundBlur(
+                        blurRadius = HeartGuardOverlayBlur.FigmaBackdrop,
+                    )
                     SiteUnlinkConfirmationRoute(
                         teamId = destination.teamId,
                         siteId = destination.siteId,
@@ -980,6 +985,9 @@ private fun HeartGuardMainNavDisplay(
                             DialogProperties(usePlatformDefaultWidth = false),
                         ),
                 ) {
+                    ApplyDialogWindowBackgroundBlur(
+                        blurRadius = HeartGuardOverlayBlur.FigmaBackdrop,
+                    )
                     HeartGuardWithdrawConfirmRoute(
                         withdrawViewModel = withdrawViewModel,
                         onDismiss = ::goBack,
@@ -991,6 +999,9 @@ private fun HeartGuardMainNavDisplay(
                             DialogProperties(usePlatformDefaultWidth = false),
                         ),
                 ) {
+                    ApplyDialogWindowBackgroundBlur(
+                        blurRadius = HeartGuardOverlayBlur.FigmaBackdrop,
+                    )
                     RecordCancelConfirmRoute(
                         recordDraftViewModel = recordDraftViewModel,
                         onContinueClick = ::goBack,

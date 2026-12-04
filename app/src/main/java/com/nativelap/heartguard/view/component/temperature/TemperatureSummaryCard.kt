@@ -1,6 +1,5 @@
 package com.nativelap.heartguard.view.component.temperature
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -22,13 +21,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import com.nativelap.heartguard.R
-import com.nativelap.heartguard.ui.theme.HeartGuardBorderWidth
 import com.nativelap.heartguard.ui.theme.HeartGuardFontSize
 import com.nativelap.heartguard.ui.theme.HeartGuardIconSize
 import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
+import com.nativelap.heartguard.view.component.heartGuardCardShadow
 
 /** 온도 기록 화면 상단의 현재 온도·습도·체감온도를 카드형 Hero로 보여준다. */
 @Composable
@@ -44,14 +43,12 @@ fun TemperatureSummaryCard(
     thermometerPainter: Painter? = null,
 ) {
     Card(
-        modifier = modifier.fillMaxWidth(),
+        modifier =
+            modifier
+                .heartGuardCardShadow(shape = RoundedCornerShape(HeartGuardRadius.LargeCard))
+                .fillMaxWidth(),
         shape = RoundedCornerShape(HeartGuardRadius.LargeCard),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border =
-            BorderStroke(
-                width = HeartGuardBorderWidth.Divider,
-                color = MaterialTheme.extraColors.cardBorder,
-            ),
     ) {
         BoxWithConstraints(
             modifier =

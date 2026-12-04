@@ -34,8 +34,10 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nativelap.heartguard.R
+import com.nativelap.heartguard.core.component.overlay.ApplyDialogWindowBackgroundBlur
 import com.nativelap.heartguard.core.util.createPhotoCaptureTarget
 import com.nativelap.heartguard.core.util.deleteCaptureFile
+import com.nativelap.heartguard.ui.theme.HeartGuardOverlayBlur
 import kotlinx.coroutines.delay
 
 /** 시스템 카메라 촬영 한 번의 결과다. 취소·실패·빈 파일은 임시 파일을 이미 지운 뒤 알린다. */
@@ -233,6 +235,9 @@ internal fun rememberPhotoCameraCapture(
             onDismissRequest = {},
             confirmButton = {},
             title = {
+                ApplyDialogWindowBackgroundBlur(
+                    blurRadius = HeartGuardOverlayBlur.FigmaBackdrop,
+                )
                 Text(
                     stringResource(
                         if (isRecoveringCaptureState.value) {
@@ -258,7 +263,12 @@ internal fun rememberPhotoCameraCapture(
         val canRecoverPhoto = captureUri != null && context.hasNonEmptyCapture(captureUri)
         AlertDialog(
             onDismissRequest = {},
-            title = { Text(stringResource(R.string.photo_capture_recovery_title)) },
+            title = {
+                ApplyDialogWindowBackgroundBlur(
+                    blurRadius = HeartGuardOverlayBlur.FigmaBackdrop,
+                )
+                Text(stringResource(R.string.photo_capture_recovery_title))
+            },
             text = {
                 Text(
                     stringResource(

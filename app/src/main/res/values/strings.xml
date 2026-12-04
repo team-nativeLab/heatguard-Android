@@ -282,6 +282,8 @@
     <string name="photo_field_screen_title">현장 사진</string>
     <string name="photo_field_screen_description">온도계 데이터를 입력하고 현장 사진을 촬영해 주세요.</string>
     <string name="photo_field_retry">추가하기</string>
+    <string name="photo_field_placeholder_title">현장 사진을 추가해 주세요</string>
+    <string name="photo_field_placeholder_description">사진 촬영 또는 앨범에서 선택</string>
     <string name="photo_temperature_not_saved">사진 추가가 안됐어요</string>
     <string name="photo_selected_count">%1$d장 선택됨</string>
     <string name="photo_source_title">사진을 추가할 방법을 선택하세요</string>
@@ -362,7 +364,6 @@
     <string name="profile_password_change_description">현재 비밀번호 확인 후 변경할 수 있어요</string>
     <!-- 비밀번호 변경 -->
     <string name="password_change_title">비밀번호 변경</string>
-    <string name="password_change_description">현재 비밀번호를 확인한 뒤\n새 비밀번호로 변경할 수 있어요</string>
     <string name="password_change_current_label">현재 비밀번호</string>
     <string name="password_change_current_placeholder">현재 비밀번호 입력</string>
     <string name="password_change_new_label">새 비밀번호</string>

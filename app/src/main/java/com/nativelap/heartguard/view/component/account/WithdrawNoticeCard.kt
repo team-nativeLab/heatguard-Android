@@ -27,6 +27,7 @@ import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
+import com.nativelap.heartguard.view.component.heartGuardCardShadow
 
 /** 탈퇴 전 알아야 할 유의사항을 경고 아이콘 제목과 점 목록으로 보여주는 흰 카드다. */
 @Composable
@@ -36,7 +37,10 @@ fun WithdrawNoticeCard(
     modifier: Modifier = Modifier,
 ) {
     Surface(
-        modifier = modifier.fillMaxWidth(),
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .heartGuardCardShadow(shape = RoundedCornerShape(HeartGuardRadius.NoticeCard)),
         shape = RoundedCornerShape(HeartGuardRadius.NoticeCard),
         color = MaterialTheme.colorScheme.surface,
     ) {

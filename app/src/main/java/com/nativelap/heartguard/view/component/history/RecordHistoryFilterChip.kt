@@ -38,18 +38,15 @@ fun RecordHistoryFilterChip(
         shape = RoundedCornerShape(HeartGuardRadius.Pill),
         color =
             if (isSelected) {
-                MaterialTheme.colorScheme.primary
+                MaterialTheme.extraColors.selectedChipContainer
             } else {
-                MaterialTheme.colorScheme.surface
+                MaterialTheme.colorScheme.secondaryContainer
             },
         border =
             if (isSelected) {
                 null
             } else {
-                BorderStroke(
-                    width = HeartGuardBorderWidth.Divider,
-                    color = MaterialTheme.extraColors.cardBorder,
-                )
+                BorderStroke(HeartGuardBorderWidth.Divider, MaterialTheme.extraColors.inputBorder)
             },
     ) {
         Text(
@@ -63,7 +60,7 @@ fun RecordHistoryFilterChip(
                 if (isSelected) {
                     MaterialTheme.colorScheme.onPrimary
                 } else {
-                    MaterialTheme.extraColors.secondaryText
+                    MaterialTheme.extraColors.homeMutedText
                 },
             style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
         )

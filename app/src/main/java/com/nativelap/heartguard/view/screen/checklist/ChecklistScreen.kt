@@ -40,6 +40,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.nativelap.heartguard.R
+import com.nativelap.heartguard.ui.theme.HeartGuardBorderWidth
 import com.nativelap.heartguard.ui.theme.HeartGuardComponentSize
 import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
@@ -48,6 +49,7 @@ import com.nativelap.heartguard.ui.theme.extraColors
 import com.nativelap.heartguard.view.component.BottomActionBar
 import com.nativelap.heartguard.view.component.checklist.ChecklistCompleteButton
 import com.nativelap.heartguard.view.component.checklist.ChecklistItemRow
+import com.nativelap.heartguard.view.component.heartGuardCardShadow
 import com.nativelap.heartguard.view.component.heartGuardResponsivePage
 import com.nativelap.heartguard.viewmodel.checklist.ChecklistItemUiModel
 import com.nativelap.heartguard.viewmodel.checklist.ChecklistPeriodStatus
@@ -144,13 +146,16 @@ internal fun ChecklistScreen(
                     start = HeartGuardSpacing.HeaderHorizontal,
                     top = CHECKLIST_DETAIL_CONTENT_TOP_PADDING,
                     end = HeartGuardSpacing.HeaderHorizontal,
-                    bottom = HeartGuardSpacing.Compact,
+                    bottom = HeartGuardSpacing.Section,
                 ),
         ) {
             item(key = "checklist-content") {
                 Column(verticalArrangement = Arrangement.spacedBy(HeartGuardSpacing.ChecklistSectionGap)) {
                     Surface(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .heartGuardCardShadow(shape = RoundedCornerShape(CHECKLIST_DETAIL_CARD_RADIUS)),
                         shape = RoundedCornerShape(CHECKLIST_DETAIL_CARD_RADIUS),
                         color = MaterialTheme.colorScheme.surface,
                     ) {
@@ -396,18 +401,18 @@ private fun ChecklistPeriodChip(
         when (status) {
             ChecklistPeriodStatus.COMPLETED,
             ChecklistPeriodStatus.UPCOMING,
-            -> MaterialTheme.colorScheme.surface
+            -> MaterialTheme.colorScheme.secondaryContainer
 
             ChecklistPeriodStatus.WARNING -> MaterialTheme.extraColors.alertContainer
 
-            ChecklistPeriodStatus.CURRENT -> MaterialTheme.colorScheme.primary
+            ChecklistPeriodStatus.CURRENT -> MaterialTheme.extraColors.currentPeriodChipContainer
         }
     val contentColor =
         when (status) {
             ChecklistPeriodStatus.COMPLETED -> MaterialTheme.colorScheme.primary
             ChecklistPeriodStatus.WARNING -> MaterialTheme.colorScheme.error
             ChecklistPeriodStatus.CURRENT -> MaterialTheme.colorScheme.onPrimary
-            ChecklistPeriodStatus.UPCOMING -> MaterialTheme.extraColors.tertiaryText
+            ChecklistPeriodStatus.UPCOMING -> MaterialTheme.extraColors.homeMutedText
         }
     val icon =
         when (status) {
@@ -449,15 +454,17 @@ private fun ChecklistPeriodChip(
                     )
                 }
 
-                ChecklistPeriodStatus.CURRENT -> {
-                    null
+                ChecklistPeriodStatus.COMPLETED,
+                ChecklistPeriodStatus.UPCOMING,
+                -> {
+                    BorderStroke(
+                        HeartGuardBorderWidth.Divider,
+                        MaterialTheme.extraColors.inputBorder,
+                    )
                 }
 
-                else -> {
-                    BorderStroke(
-                        HeartGuardSpacing.Hairline,
-                        MaterialTheme.extraColors.subtleDivider,
-                    )
+                ChecklistPeriodStatus.CURRENT -> {
+                    null
                 }
             },
     ) {
@@ -504,7 +511,10 @@ private fun ChecklistItemsCard(
     onItemToggled: (String, Boolean) -> Unit,
 ) {
     Surface(
-        modifier = Modifier.fillMaxWidth(),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .heartGuardCardShadow(shape = RoundedCornerShape(CHECKLIST_DETAIL_CARD_RADIUS)),
         shape = RoundedCornerShape(CHECKLIST_DETAIL_CARD_RADIUS),
         color = MaterialTheme.colorScheme.surface,
     ) {

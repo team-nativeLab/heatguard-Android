@@ -1,6 +1,5 @@
 package com.nativelap.heartguard.view.component.site
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -20,9 +19,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nativelap.heartguard.R
-import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
+import com.nativelap.heartguard.view.component.heartGuardCardShadow
 
 /** 선택되지 않은 현장 행을 표시한다. 현장 전환 API가 연결되기 전에는 상호작용하지 않는다. */
 @Composable
@@ -33,15 +32,11 @@ fun UnselectedTeamSiteCard(
     Surface(
         modifier =
             modifier
+                .heartGuardCardShadow(shape = RoundedCornerShape(UNSELECTED_TEAM_SITE_CARD_RADIUS))
                 .fillMaxWidth()
                 .height(UNSELECTED_TEAM_SITE_CARD_HEIGHT),
         shape = RoundedCornerShape(UNSELECTED_TEAM_SITE_CARD_RADIUS),
         color = MaterialTheme.extraColors.disabledInputBackground,
-        border =
-            BorderStroke(
-                UNSELECTED_TEAM_SITE_CARD_BORDER_WIDTH,
-                MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = UNSELECTED_TEAM_SITE_BORDER_ALPHA),
-            ),
     ) {
         Row(
             modifier =
@@ -94,11 +89,9 @@ private fun UnselectedTeamSiteCardPreview() {
 
 private val UNSELECTED_TEAM_SITE_CARD_HEIGHT = 92.dp
 private val UNSELECTED_TEAM_SITE_CARD_RADIUS = 14.dp
-private val UNSELECTED_TEAM_SITE_CARD_BORDER_WIDTH = HeartGuardSpacing.Hairline
 private val UNSELECTED_TEAM_SITE_CONTENT_START = 36.dp
 private val UNSELECTED_TEAM_SITE_CONTENT_END = 56.dp
 private val UNSELECTED_TEAM_SITE_TITLE_SIZE = 16.sp
 private val UNSELECTED_TEAM_SITE_TITLE_LINE_HEIGHT = 26.sp
 private val UNSELECTED_TEAM_SITE_BADGE_SIZE = 12.sp
 private val UNSELECTED_TEAM_SITE_BADGE_LINE_HEIGHT = 18.sp
-private const val UNSELECTED_TEAM_SITE_BORDER_ALPHA = 0.68f

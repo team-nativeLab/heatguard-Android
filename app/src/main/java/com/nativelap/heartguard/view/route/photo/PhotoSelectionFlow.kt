@@ -43,6 +43,12 @@ internal fun PhotoSelectionFlow(
         mutableStateOf<Int?>(null)
     }
 
+    fun closePhotoSourceSheet() {
+        // 닫을 때 지워야 다음 열기에 이전 실패 문구가 남지 않는다. 카메라 요청 실패 경로에서는 시트를 닫은 뒤 메시지와 시트를 다시 설정한다.
+        isSourceSheetVisible = false
+        errorMessageResourceId = null
+    }
+
     val photoCapture =
         rememberPhotoCameraCapture(
             captureOwnerKey = captureOwnerKey,
@@ -126,22 +132,20 @@ internal fun PhotoSelectionFlow(
 
     if (isSourceSheetVisible) {
         PhotoSourceBottomSheet(
-            onDismissRequest = { isSourceSheetVisible = false },
+            onDismissRequest = { closePhotoSourceSheet() },
             onCameraClick = {
                 if (photoCapture.hasPendingCapture) {
                     return@PhotoSourceBottomSheet
                 }
 
-                isSourceSheetVisible = false
-                if (photoCapture.requestCapture()) {
-                    errorMessageResourceId = null
-                } else {
+                closePhotoSourceSheet()
+                if (!photoCapture.requestCapture()) {
                     errorMessageResourceId = R.string.photo_camera_file_unavailable
                     isSourceSheetVisible = true
                 }
             },
             onGalleryClick = {
-                isSourceSheetVisible = false
+                closePhotoSourceSheet()
                 pickPhotoLauncher.launch(
                     PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
                 )

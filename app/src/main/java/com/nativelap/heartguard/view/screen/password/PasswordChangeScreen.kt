@@ -74,12 +74,6 @@ fun PasswordChangeScreen(
                         .padding(top = HeartGuardSpacing.Item, bottom = HeartGuardSpacing.Section),
                 verticalArrangement = Arrangement.spacedBy(HeartGuardSpacing.Section),
             ) {
-                Text(
-                    text = stringResource(R.string.password_change_description),
-                    color = MaterialTheme.extraColors.secondaryText,
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-
                 Column {
                     PasswordInputField(
                         label = stringResource(R.string.password_change_current_label),
@@ -100,73 +94,78 @@ fun PasswordChangeScreen(
                     }
                 }
 
-                Column {
-                    PasswordInputField(
-                        label = stringResource(R.string.password_change_new_label),
-                        password = uiState.newPassword,
-                        placeholder = stringResource(R.string.password_change_new_placeholder),
-                        isPasswordVisible = uiState.isNewPasswordVisible,
-                        onPasswordChange = { changedPassword ->
-                            onEvent(PasswordChangeScreenEvent.NewPasswordChanged(changedPassword))
-                        },
-                        onVisibilityClick = { onEvent(PasswordChangeScreenEvent.NewPasswordVisibilityClicked) },
-                        isError = uiState.submitError == PasswordChangeError.INVALID_NEW_PASSWORD,
-                    )
-                    PasswordGuideText(
-                        guideText =
-                            when {
-                                uiState.submitError == PasswordChangeError.INVALID_NEW_PASSWORD -> {
-                                    stringResource(R.string.password_change_invalid_new)
-                                }
-
-                                uiState.isNewPasswordValid -> {
-                                    stringResource(R.string.password_change_rule_satisfied)
-                                }
-
-                                else -> {
-                                    stringResource(R.string.password_change_rule)
-                                }
+                Column(
+                    modifier = Modifier.padding(top = HeartGuardSpacing.LargeSection),
+                    verticalArrangement = Arrangement.spacedBy(HeartGuardSpacing.Compact),
+                ) {
+                    Column {
+                        PasswordInputField(
+                            label = stringResource(R.string.password_change_new_label),
+                            password = uiState.newPassword,
+                            placeholder = stringResource(R.string.password_change_new_placeholder),
+                            isPasswordVisible = uiState.isNewPasswordVisible,
+                            onPasswordChange = { changedPassword ->
+                                onEvent(PasswordChangeScreenEvent.NewPasswordChanged(changedPassword))
                             },
-                        guideState =
-                            when {
-                                uiState.submitError == PasswordChangeError.INVALID_NEW_PASSWORD -> {
-                                    PasswordGuideState.ERROR
-                                }
+                            onVisibilityClick = { onEvent(PasswordChangeScreenEvent.NewPasswordVisibilityClicked) },
+                            isError = uiState.submitError == PasswordChangeError.INVALID_NEW_PASSWORD,
+                        )
+                        PasswordGuideText(
+                            guideText =
+                                when {
+                                    uiState.submitError == PasswordChangeError.INVALID_NEW_PASSWORD -> {
+                                        stringResource(R.string.password_change_invalid_new)
+                                    }
 
-                                uiState.isNewPasswordValid -> {
-                                    PasswordGuideState.SATISFIED
-                                }
+                                    uiState.isNewPasswordValid -> {
+                                        stringResource(R.string.password_change_rule_satisfied)
+                                    }
 
-                                else -> {
-                                    PasswordGuideState.NEUTRAL
-                                }
+                                    else -> {
+                                        stringResource(R.string.password_change_rule)
+                                    }
+                                },
+                            guideState =
+                                when {
+                                    uiState.submitError == PasswordChangeError.INVALID_NEW_PASSWORD -> {
+                                        PasswordGuideState.ERROR
+                                    }
+
+                                    uiState.isNewPasswordValid -> {
+                                        PasswordGuideState.SATISFIED
+                                    }
+
+                                    else -> {
+                                        PasswordGuideState.NEUTRAL
+                                    }
+                                },
+                        )
+                    }
+
+                    Column {
+                        PasswordInputField(
+                            label = stringResource(R.string.password_change_confirm_label),
+                            password = uiState.confirmPassword,
+                            placeholder = stringResource(R.string.password_change_confirm_placeholder),
+                            isPasswordVisible = uiState.isConfirmPasswordVisible,
+                            onPasswordChange = { changedPassword ->
+                                onEvent(PasswordChangeScreenEvent.ConfirmPasswordChanged(changedPassword))
                             },
-                    )
-                }
-
-                Column {
-                    PasswordInputField(
-                        label = stringResource(R.string.password_change_confirm_label),
-                        password = uiState.confirmPassword,
-                        placeholder = stringResource(R.string.password_change_confirm_placeholder),
-                        isPasswordVisible = uiState.isConfirmPasswordVisible,
-                        onPasswordChange = { changedPassword ->
-                            onEvent(PasswordChangeScreenEvent.ConfirmPasswordChanged(changedPassword))
-                        },
-                        onVisibilityClick = { onEvent(PasswordChangeScreenEvent.ConfirmPasswordVisibilityClicked) },
-                        isError = uiState.isConfirmMismatched,
-                        imeAction = ImeAction.Done,
-                    )
-                    if (uiState.isConfirmMismatched) {
-                        PasswordGuideText(
-                            guideText = stringResource(R.string.password_change_confirm_mismatch),
-                            guideState = PasswordGuideState.ERROR,
+                            onVisibilityClick = { onEvent(PasswordChangeScreenEvent.ConfirmPasswordVisibilityClicked) },
+                            isError = uiState.isConfirmMismatched,
+                            imeAction = ImeAction.Done,
                         )
-                    } else if (uiState.isConfirmMatched) {
-                        PasswordGuideText(
-                            guideText = stringResource(R.string.password_change_confirm_match),
-                            guideState = PasswordGuideState.SATISFIED,
-                        )
+                        if (uiState.isConfirmMismatched) {
+                            PasswordGuideText(
+                                guideText = stringResource(R.string.password_change_confirm_mismatch),
+                                guideState = PasswordGuideState.ERROR,
+                            )
+                        } else if (uiState.isConfirmMatched) {
+                            PasswordGuideText(
+                                guideText = stringResource(R.string.password_change_confirm_match),
+                                guideState = PasswordGuideState.SATISFIED,
+                            )
+                        }
                     }
                 }
 

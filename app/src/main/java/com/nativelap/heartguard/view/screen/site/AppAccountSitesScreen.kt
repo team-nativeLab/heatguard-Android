@@ -1,7 +1,6 @@
 package com.nativelap.heartguard.view.screen.site
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -46,6 +45,7 @@ import com.nativelap.heartguard.R
 import com.nativelap.heartguard.domain.site.model.AppLinkedSite
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.extraColors
+import com.nativelap.heartguard.view.component.heartGuardCardShadow
 import com.nativelap.heartguard.viewmodel.site.AppAccountSitesUiState
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -269,6 +269,7 @@ private fun SiteSelectionCard(
     Surface(
         modifier =
             Modifier
+                .heartGuardCardShadow(shape = RoundedCornerShape(SITE_SELECTION_CARD_RADIUS))
                 .fillMaxWidth()
                 .heightIn(min = SITE_SELECTION_CARD_HEIGHT)
                 .semantics(mergeDescendants = true) {
@@ -282,10 +283,11 @@ private fun SiteSelectionCard(
         shape = RoundedCornerShape(SITE_SELECTION_CARD_RADIUS),
         color = cardColor,
         border =
-            BorderStroke(
-                if (isSelected) SITE_SELECTION_SELECTED_BORDER_WIDTH else SITE_SELECTION_BORDER_WIDTH,
-                borderColor,
-            ),
+            if (isSelected) {
+                BorderStroke(SITE_SELECTION_SELECTED_BORDER_WIDTH, borderColor)
+            } else {
+                null
+            },
     ) {
         Row(
             modifier = Modifier.fillMaxSize().padding(horizontal = SITE_SELECTION_CARD_HORIZONTAL_PADDING),
@@ -350,4 +352,3 @@ private val SITE_SELECTION_CARD_HORIZONTAL_PADDING = 16.dp
 private val SITE_SELECTION_CARD_CONTENT_GAP = 12.dp
 private val SITE_SELECTION_SELECTED_ICON_SIZE = 32.dp
 private val SITE_SELECTION_SELECTED_BORDER_WIDTH = 1.5.dp
-private val SITE_SELECTION_BORDER_WIDTH = 1.dp

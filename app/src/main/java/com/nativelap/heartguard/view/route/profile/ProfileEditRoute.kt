@@ -25,7 +25,9 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.nativelap.heartguard.R
+import com.nativelap.heartguard.core.component.overlay.ApplyDialogWindowBackgroundBlur
 import com.nativelap.heartguard.core.util.deleteCaptureFile
+import com.nativelap.heartguard.ui.theme.HeartGuardOverlayBlur
 import com.nativelap.heartguard.view.component.profile.ProfilePhotoSheet
 import com.nativelap.heartguard.view.route.photo.PhotoCameraCaptureResult
 import com.nativelap.heartguard.view.route.photo.findActivity
@@ -249,7 +251,12 @@ internal fun HeartGuardProfileEditRoute(
     if (isPhotoDeleteConfirmationVisible) {
         AlertDialog(
             onDismissRequest = { isPhotoDeleteConfirmationVisible = false },
-            title = { Text(photoDeleteTitle) },
+            title = {
+                ApplyDialogWindowBackgroundBlur(
+                    blurRadius = HeartGuardOverlayBlur.FigmaBackdrop,
+                )
+                Text(photoDeleteTitle)
+            },
             text = { Text(photoDeleteMessage) },
             confirmButton = {
                 TextButton(

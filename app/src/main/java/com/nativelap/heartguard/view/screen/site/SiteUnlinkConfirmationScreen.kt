@@ -43,7 +43,13 @@ internal fun SiteUnlinkConfirmationScreen(
         color = MaterialTheme.colorScheme.surface,
     ) {
         Column(
-            modifier = Modifier.padding(HeartGuardSpacing.Section),
+            modifier =
+                Modifier.padding(
+                    start = HeartGuardSpacing.DialogHorizontal,
+                    top = HeartGuardSpacing.DialogTop,
+                    end = HeartGuardSpacing.DialogHorizontal,
+                    bottom = HeartGuardSpacing.DialogBottom,
+                ),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(HeartGuardSpacing.Item),
         ) {

@@ -29,6 +29,7 @@ import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
+import com.nativelap.heartguard.view.component.heartGuardCardShadow
 import com.nativelap.heartguard.viewmodel.account.labelResId
 
 /** 탈퇴 사유를 하나만 고르는 라디오 목록 카드다. 선택은 필수가 아니어서 제목 옆에 "(선택)"을 표시한다.
@@ -40,7 +41,10 @@ fun WithdrawReasonCard(
     modifier: Modifier = Modifier,
 ) {
     Surface(
-        modifier = modifier.fillMaxWidth(),
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .heartGuardCardShadow(shape = RoundedCornerShape(HeartGuardRadius.NoticeCard)),
         shape = RoundedCornerShape(HeartGuardRadius.NoticeCard),
         color = MaterialTheme.colorScheme.surface,
     ) {

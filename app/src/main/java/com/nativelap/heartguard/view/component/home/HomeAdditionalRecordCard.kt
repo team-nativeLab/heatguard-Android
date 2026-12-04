@@ -24,12 +24,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import com.nativelap.heartguard.R
 import com.nativelap.heartguard.ui.theme.HeartGuardComponentSize
-import com.nativelap.heartguard.ui.theme.HeartGuardElevation
 import com.nativelap.heartguard.ui.theme.HeartGuardIconSize
 import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
+import com.nativelap.heartguard.view.component.heartGuardCardShadow
 
 /** 현장 사진·기록 내역처럼 추가 기록으로 이동하는 한 줄 카드를 표현한다. */
 @Composable
@@ -44,11 +44,11 @@ fun HomeAdditionalRecordCard(
         modifier =
             modifier
                 .fillMaxWidth()
+                .heartGuardCardShadow(shape = RoundedCornerShape(HeartGuardRadius.HomeAction))
                 .heightIn(min = HeartGuardComponentSize.HomeAdditionalRecordHeight)
                 .clickable(role = Role.Button, onClick = onClick),
         shape = RoundedCornerShape(HeartGuardRadius.HomeAction),
         color = MaterialTheme.colorScheme.surface,
-        shadowElevation = HeartGuardElevation.HomeRecordCard,
     ) {
         Row(
             modifier =

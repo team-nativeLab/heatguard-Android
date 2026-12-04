@@ -111,10 +111,6 @@ private data class HeartGuardBottomSheetScene(
             }
         }
 
-        ApplyDialogWindowBackgroundBlur(
-            blurRadius = HeartGuardOverlayBlur.FigmaBackdrop,
-        )
-
         // 시트의 모양·배경·여백은 각 목적지의 Sheet 컴포넌트가 그리므로, 여기서는 Material 기본 배경(라벤더)·
         // 드래그 핸들·모서리·그림자·inset을 모두 비워 두 겹으로 겹쳐 보이지 않게 한다.
         ModalBottomSheet(
@@ -138,6 +134,11 @@ private data class HeartGuardBottomSheetScene(
                 WindowInsets(0)
             },
         ) {
+            // 블러는 시트 Window 안에서 불러야 적용된다(DialogWindowProvider는 이 위치에서만 찾을 수 있다).
+            ApplyDialogWindowBackgroundBlur(
+                blurRadius = HeartGuardOverlayBlur.FigmaBackdrop,
+            )
+
             // inset을 비워 둔 투명 시트라, 큰 글꼴·작은 화면에서 내용이 길면 상태 표시줄 밑까지 올라간다.
             // 위쪽 패딩 대신 최대 높이를 상태 표시줄 아래로 제한해 스크림 없는 띠 없이 제목이 가려지지 않게 한다.
             val statusBarTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()

@@ -34,8 +34,10 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.nativelap.heartguard.R
+import com.nativelap.heartguard.ui.theme.HeartGuardBorderWidth
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
+import com.nativelap.heartguard.view.component.heartGuardCardShadow
 import com.nativelap.heartguard.view.component.input.keyboardInputBounds
 
 @Composable
@@ -86,16 +88,24 @@ internal fun AuthVerificationCodeInput(
                                 Modifier
                                     .width(cellWidth)
                                     .height(CODE_CELL_HEIGHT)
+                                    .heartGuardCardShadow(shape = RoundedCornerShape(CODE_CELL_CORNER_RADIUS))
                                     .background(
                                         color = MaterialTheme.colorScheme.surface,
                                         shape = RoundedCornerShape(CODE_CELL_CORNER_RADIUS),
                                     ).border(
-                                        width = if (errorDescription != null || isCurrentCell) 2.dp else 0.dp,
+                                        width =
+                                            if (errorDescription != null ||
+                                                isCurrentCell
+                                            ) {
+                                                2.dp
+                                            } else {
+                                                HeartGuardBorderWidth.Divider
+                                            },
                                         color =
                                             when {
                                                 errorDescription != null -> MaterialTheme.colorScheme.error
                                                 isCurrentCell -> MaterialTheme.extraColors.authPrimary
-                                                else -> androidx.compose.ui.graphics.Color.Transparent
+                                                else -> MaterialTheme.extraColors.inputBorder
                                             },
                                         shape = RoundedCornerShape(CODE_CELL_CORNER_RADIUS),
                                     ).padding(horizontal = 4.dp),
