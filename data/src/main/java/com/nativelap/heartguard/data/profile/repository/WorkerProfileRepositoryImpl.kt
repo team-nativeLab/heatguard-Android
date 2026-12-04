@@ -234,6 +234,7 @@ class WorkerProfileRepositoryImpl
                 ApiError.Network,
                 ApiError.SessionChanged,
                 ApiError.SiteNotSelected,
+                ApiError.SiteSelectionChanged,
                 ApiError.TeamNotSelected,
                 ApiError.Serialization,
                 ApiError.Unknown,

@@ -28,6 +28,8 @@ class ApiExecutor
                 ApiResult.Failure(ApiError.SessionChanged)
             } catch (_: SiteNotSelectedException) {
                 ApiResult.Failure(ApiError.SiteNotSelected)
+            } catch (_: SiteSelectionChangedException) {
+                ApiResult.Failure(ApiError.SiteSelectionChanged)
             } catch (_: TeamNotSelectedException) {
                 ApiResult.Failure(ApiError.TeamNotSelected)
             } catch (_: IOException) {

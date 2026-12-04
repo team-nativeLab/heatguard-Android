@@ -76,10 +76,19 @@ abstract class RecordDataModule {
         @Provides
         @Singleton
         fun provideRecordApiService(apiRetrofitFactory: ApiRetrofitFactory): RecordApiService =
-            apiRetrofitFactory.createService(
+            createRecordApiService(
+                apiRetrofitFactory = apiRetrofitFactory,
                 baseUrl = BuildConfig.BASE_URL,
+            )
+
+        internal fun createRecordApiService(
+            apiRetrofitFactory: ApiRetrofitFactory,
+            baseUrl: String,
+        ): RecordApiService =
+            apiRetrofitFactory.createService(
+                baseUrl = baseUrl,
                 serviceClass = RecordApiService::class.java,
-                authentication = ApiAuthentication.BEARER,
+                authentication = ApiAuthentication.TEAM_SITE_BEARER,
                 allowRequestReplay = false,
             )
     }

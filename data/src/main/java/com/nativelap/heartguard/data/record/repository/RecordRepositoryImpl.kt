@@ -108,6 +108,7 @@ class RecordRepositoryImpl
 
         override suspend fun submitFieldRecord(
             expectedSessionGeneration: Long,
+            expectedSelectedSiteId: String,
             type: FieldRecordType,
             photoKeys: List<String>,
             measuredAt: OffsetDateTime,
@@ -137,6 +138,7 @@ class RecordRepositoryImpl
                 .submitRecord(
                     request,
                     expectedSessionGeneration,
+                    expectedSelectedSiteId,
                 ).map { recordResponse -> recordResponse.toDomain() }
         }
 

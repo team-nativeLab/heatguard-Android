@@ -114,6 +114,10 @@ internal fun ApiError.toInquiryError(isTeamMemberSessionActive: Boolean): Inquir
             InquiryError.SiteNotSelected
         }
 
+        ApiError.SiteSelectionChanged -> {
+            InquiryError.Unknown
+        }
+
         ApiError.TeamNotSelected -> {
             InquiryError.AccessDenied
         }
@@ -146,6 +150,7 @@ internal fun ApiError.requiresInquiryListCheck(): Boolean =
 
         ApiError.SessionChanged,
         ApiError.SiteNotSelected,
+        ApiError.SiteSelectionChanged,
         ApiError.TeamNotSelected,
         ApiError.LocalStorage,
         -> false

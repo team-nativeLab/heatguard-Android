@@ -28,6 +28,7 @@ class SubmitFieldRecordUseCase
         suspend operator fun invoke(
             submissionId: String,
             expectedSessionGeneration: Long = sessionManager.getSnapshot().generation,
+            expectedSelectedSiteId: String,
             type: FieldRecordType,
             photoKeys: List<String>,
             measuredAt: OffsetDateTime,
@@ -78,6 +79,7 @@ class SubmitFieldRecordUseCase
                 } else {
                     recordRepository.submitFieldRecord(
                         expectedSessionGeneration = owningGeneration,
+                        expectedSelectedSiteId = expectedSelectedSiteId,
                         type = type,
                         photoKeys = photoKeys,
                         measuredAt = measuredAt,
@@ -99,7 +101,7 @@ class SubmitFieldRecordUseCase
                     }
 
                     is ApiResult.Failure -> {
-                        if (submitResult.error.isDefinitiveRejection()) {
+                        if (submitResult.error.isDefinitiveRecordSubmissionRejection()) {
                             RecordSubmitResult.NotSaved(submitResult.error)
                         } else {
                             RecordSubmitResult.Unknown(submitResult.error)
@@ -127,29 +129,27 @@ class SubmitFieldRecordUseCase
             }
             return outcome
         }
-
-        private fun ApiError.isDefinitiveRejection(): Boolean {
-            if (this == ApiError.SessionChanged) {
-                return true
-            }
-            val rejectionCode =
-                when (this) {
-                    is ApiError.Http -> if (statusCode in 400..499) errorCode else null
-                    is ApiError.ServerRejected -> errorCode
-                    else -> null
-                }
-            return rejectionCode in DEFINITIVE_REJECTIONS
-        }
-
-        private companion object {
-            val DEFINITIVE_REJECTIONS =
-                setOf(
-                    "VALIDATION_ERROR",
-                    "UNAUTHORIZED",
-                    "FORBIDDEN",
-                    "UPLOAD_NOT_FOUND",
-                    "WEATHER_BASELINE_REQUIRED",
-                    "RATE_LIMITED",
-                )
-        }
     }
+
+private val DEFINITIVE_REJECTIONS =
+    setOf(
+        "VALIDATION_ERROR",
+        "UNAUTHORIZED",
+        "FORBIDDEN",
+        "UPLOAD_NOT_FOUND",
+        "WEATHER_BASELINE_REQUIRED",
+        "RATE_LIMITED",
+    )
+
+internal fun ApiError.isDefinitiveRecordSubmissionRejection(): Boolean {
+    if (this == ApiError.SessionChanged || this == ApiError.SiteNotSelected || this == ApiError.SiteSelectionChanged) {
+        return true
+    }
+    val rejectionCode =
+        when (this) {
+            is ApiError.Http -> if (statusCode in 400..499) errorCode else null
+            is ApiError.ServerRejected -> errorCode
+            else -> null
+        }
+    return rejectionCode in DEFINITIVE_REJECTIONS
+}

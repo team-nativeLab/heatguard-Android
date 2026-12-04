@@ -16,6 +16,7 @@ interface RecordRepository {
 
     suspend fun submitFieldRecord(
         expectedSessionGeneration: Long,
+        expectedSelectedSiteId: String,
         type: FieldRecordType,
         photoKeys: List<String>,
         measuredAt: OffsetDateTime,
