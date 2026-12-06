@@ -1,5 +1,7 @@
 package com.nativelap.heartguard.view.component.feedback
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -24,12 +26,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.nativelap.heartguard.ui.theme.HeartGuardBorderWidth
 import com.nativelap.heartguard.ui.theme.HeartGuardFontSize
 import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
-import com.nativelap.heartguard.view.component.heartGuardCardShadow
 
 @Immutable
 data class SavedRecordSummaryItem(
@@ -51,9 +54,20 @@ fun SavedRecordSummaryCard(
     Card(
         modifier =
             modifier
-                .heartGuardCardShadow(shape = RoundedCornerShape(HeartGuardRadius.LargeCard))
-                .fillMaxWidth(),
+                .border(
+                    BorderStroke(HeartGuardBorderWidth.Divider, MaterialTheme.extraColors.cardBorder),
+                    RoundedCornerShape(HeartGuardRadius.LargeCard),
+                ).fillMaxWidth(),
         shape = RoundedCornerShape(HeartGuardRadius.LargeCard),
+        elevation =
+            CardDefaults.cardElevation(
+                defaultElevation = 0.dp,
+                pressedElevation = 0.dp,
+                focusedElevation = 0.dp,
+                hoveredElevation = 0.dp,
+                draggedElevation = 0.dp,
+                disabledElevation = 0.dp,
+            ),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
     ) {
         Column(

@@ -1,5 +1,6 @@
 package com.nativelap.heartguard.view.component.history
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -17,11 +18,10 @@ import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
 import com.nativelap.heartguard.view.component.RecordType
-import com.nativelap.heartguard.view.component.heartGuardCardShadow
 import java.time.OffsetDateTime
 
 /**
- * 같은 날 기록 한 행을 그린다(Figma 20). 묶음의 첫 행과 마지막 행만 그림자를 주고, 가운데 행은 면만 그린다.
+ * 같은 날 기록 묶음의 한 행을 그린다(Figma 20). 첫 행과 마지막 행에만 바깥쪽 둥근 모서리를 적용한다.
  * 행은 LazyColumn 항목 하나씩이므로 목록 항목 수를 바꾸지 않아 끝 근처 추가 로딩 판정이 그대로 유지된다.
  */
 @Composable
@@ -42,16 +42,14 @@ fun RecordHistoryDayCard(
             bottomStart = if (isLast) HeartGuardRadius.Card else 0.dp,
             bottomEnd = if (isLast) HeartGuardRadius.Card else 0.dp,
         )
-    // 가운데 행에 그림자를 주면 위아래 행 사이에 어두운 띠가 생기므로 그림자는 첫 행과 마지막 행에만 준다.
-    val rowModifier =
-        if (isFirst || isLast) {
-            modifier.heartGuardCardShadow(shape = groupShape)
-        } else {
-            modifier
-        }
     Surface(
-        modifier = rowModifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         shape = groupShape,
+        border =
+            BorderStroke(
+                HeartGuardBorderWidth.Divider,
+                MaterialTheme.extraColors.cardBorder,
+            ),
         color = MaterialTheme.colorScheme.surface,
     ) {
         Column {

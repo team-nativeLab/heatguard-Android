@@ -1,5 +1,6 @@
 package com.nativelap.heartguard.view.component.photo
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -32,6 +33,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.nativelap.heartguard.R
+import com.nativelap.heartguard.ui.theme.HeartGuardBorderWidth
 import com.nativelap.heartguard.ui.theme.HeartGuardComponentSize
 import com.nativelap.heartguard.ui.theme.HeartGuardFontSize
 import com.nativelap.heartguard.ui.theme.HeartGuardIconSize
@@ -39,7 +41,6 @@ import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
-import com.nativelap.heartguard.view.component.heartGuardCardShadow
 
 /** Figma 06/14/15의 "현장 사진"·"다시하기" 영역처럼 굵은 라벨과 카메라 아이콘·두 줄 안내가 있는 촬영 진입 카드다.
  * [isEnabled]가 false면(사진 2장을 이미 골랐거나 온도계 미설치로 사진이 필요 없을 때) 회색으로 바뀌고 누를 수 없다.
@@ -88,7 +89,6 @@ fun PhotoCaptureRow(
         Surface(
             modifier =
                 Modifier
-                    .heartGuardCardShadow(shape = RoundedCornerShape(HeartGuardRadius.PrimaryAction))
                     .fillMaxWidth()
                     .heightIn(min = HeartGuardComponentSize.FieldPhotoCaptureRowHeight)
                     .clickable(
@@ -97,6 +97,11 @@ fun PhotoCaptureRow(
                         onClick = onClick,
                     ),
             shape = RoundedCornerShape(HeartGuardRadius.PrimaryAction),
+            border =
+                BorderStroke(
+                    HeartGuardBorderWidth.Divider,
+                    MaterialTheme.extraColors.cardBorder,
+                ),
             color = MaterialTheme.colorScheme.surface,
         ) {
             Row(

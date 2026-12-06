@@ -161,15 +161,12 @@ object HeartGuardComponentSize {
 
     val CameraAction = 64.dp
     val RecordTypeOptionHeight = 143.dp
-    val PhotoSelectionHeight = 313.dp
     val PhotoPreviewHeight = 290.dp
     val TemperatureErrorMessageMaxWidth = 180.dp
-    val PhotoSelectionTitleMaxWidth = 200.dp
     val PhotoCaptureTextMaxWidth = 220.dp
     val PhotoCaptureChip = 52.dp
     val PhotoPlaceholderChip = 72.dp
 
-    // 온도 기록 화면의 현장 사진 선택 영역은 작업·휴식 사진 카드보다 낮은 Figma 컴포넌트다.
     val PhotoMemoMinHeight = 114.dp
     val FieldPhotoCaptureRowHeight = 79.dp
     val EmergencyAlertHeight = 73.dp
@@ -232,11 +229,6 @@ object HeartGuardBorderWidth {
     val TimelineRail = 2.dp
     val TimelineDot = 1.5.dp
     val Divider = 1.dp
-}
-
-object HeartGuardElevation {
-    // 기본 상태 카드·입력 칸·그룹 행에 주는 그림자 높이다. 색은 HeartGuardExtraColors의 cardShadow* 토큰이다.
-    val Card = 4.dp
 }
 
 object HeartGuardFontSize {

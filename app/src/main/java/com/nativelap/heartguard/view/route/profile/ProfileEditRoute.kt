@@ -19,6 +19,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -251,6 +252,7 @@ internal fun HeartGuardProfileEditRoute(
     if (isPhotoDeleteConfirmationVisible) {
         AlertDialog(
             onDismissRequest = { isPhotoDeleteConfirmationVisible = false },
+            tonalElevation = 0.dp,
             title = {
                 ApplyDialogWindowBackgroundBlur(
                     blurRadius = HeartGuardOverlayBlur.FigmaBackdrop,

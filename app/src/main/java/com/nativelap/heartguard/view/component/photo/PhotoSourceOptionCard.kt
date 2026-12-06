@@ -1,5 +1,6 @@
 package com.nativelap.heartguard.view.component.photo
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -28,13 +29,14 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import com.nativelap.heartguard.R
+import com.nativelap.heartguard.ui.theme.HeartGuardBorderWidth
 import com.nativelap.heartguard.ui.theme.HeartGuardComponentSize
 import com.nativelap.heartguard.ui.theme.HeartGuardFontSize
 import com.nativelap.heartguard.ui.theme.HeartGuardIconSize
 import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
-import com.nativelap.heartguard.view.component.heartGuardCardShadow
+import com.nativelap.heartguard.ui.theme.extraColors
 
 /** 아이콘은 장식이므로 접근성 설명을 주지 않고, 라벨 텍스트가 카드의 이름이 된다. */
 @Composable
@@ -47,7 +49,6 @@ internal fun PhotoSourceOptionCard(
     Surface(
         modifier =
             modifier
-                .heartGuardCardShadow(shape = RoundedCornerShape(HeartGuardRadius.LargeCard))
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(HeartGuardRadius.LargeCard))
                 .clickable(
@@ -55,6 +56,11 @@ internal fun PhotoSourceOptionCard(
                     onClick = onClick,
                 ),
         shape = RoundedCornerShape(HeartGuardRadius.LargeCard),
+        border =
+            BorderStroke(
+                HeartGuardBorderWidth.Divider,
+                MaterialTheme.extraColors.cardBorder,
+            ),
         color = MaterialTheme.colorScheme.surface,
     ) {
         Row(

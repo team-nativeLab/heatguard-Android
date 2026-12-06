@@ -1,5 +1,6 @@
 package com.nativelap.heartguard.view.component.account
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -21,13 +22,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
+import com.nativelap.heartguard.ui.theme.HeartGuardBorderWidth
 import com.nativelap.heartguard.ui.theme.HeartGuardFontSize
 import com.nativelap.heartguard.ui.theme.HeartGuardIconSize
 import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
-import com.nativelap.heartguard.view.component.heartGuardCardShadow
 
 /** 탈퇴 전 알아야 할 유의사항을 경고 아이콘 제목과 점 목록으로 보여주는 흰 카드다. */
 @Composable
@@ -39,9 +40,13 @@ fun WithdrawNoticeCard(
     Surface(
         modifier =
             modifier
-                .fillMaxWidth()
-                .heartGuardCardShadow(shape = RoundedCornerShape(HeartGuardRadius.NoticeCard)),
+                .fillMaxWidth(),
         shape = RoundedCornerShape(HeartGuardRadius.NoticeCard),
+        border =
+            BorderStroke(
+                HeartGuardBorderWidth.Divider,
+                MaterialTheme.extraColors.cardBorder,
+            ),
         color = MaterialTheme.colorScheme.surface,
     ) {
         Column(

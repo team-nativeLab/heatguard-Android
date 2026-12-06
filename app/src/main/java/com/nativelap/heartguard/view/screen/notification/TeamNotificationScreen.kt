@@ -3,6 +3,7 @@ package com.nativelap.heartguard.view.screen.notification
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -67,7 +68,6 @@ import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
 import com.nativelap.heartguard.view.component.ResponsivePageContent
 import com.nativelap.heartguard.view.component.account.WithdrawTopBar
-import com.nativelap.heartguard.view.component.heartGuardCardShadow
 import com.nativelap.heartguard.view.component.history.koreanDateFormatter
 import com.nativelap.heartguard.view.component.list.LoadMoreWhenNearEnd
 import com.nativelap.heartguard.view.component.list.pagedListFooter
@@ -352,9 +352,12 @@ private fun NotificationGroupCard(
         modifier =
             Modifier
                 .fillMaxWidth()
-                .heartGuardCardShadow(shape = RoundedCornerShape(HeartGuardRadius.Card))
                 .clip(RoundedCornerShape(HeartGuardRadius.Card))
-                .background(MaterialTheme.colorScheme.surface),
+                .background(MaterialTheme.colorScheme.surface)
+                .border(
+                    BorderStroke(HeartGuardBorderWidth.Divider, MaterialTheme.extraColors.cardBorder),
+                    RoundedCornerShape(HeartGuardRadius.Card),
+                ),
     ) {
         notifications.forEach { notification ->
             HorizontalDivider(

@@ -1,5 +1,6 @@
 package com.nativelap.heartguard.view.component.history
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -26,11 +27,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import coil3.compose.SubcomposeAsyncImage
 import com.nativelap.heartguard.R
+import com.nativelap.heartguard.ui.theme.HeartGuardBorderWidth
 import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
-import com.nativelap.heartguard.view.component.heartGuardCardShadow
 
 /** 기록 사진 카드다(Figma 21 현장 사진·22 상단 사진). [photoUrls]는 상세 응답의 짧게 유효한 서명 URL이다.
  * 불러오는 동안 진행 표시를, 실패하거나 URL이 없으면 "사진을 불러올 수 없어요"를 보여준다. [title]이 null이면 제목 없이 사진만 둔다. */
@@ -43,9 +44,13 @@ fun RecordDetailPhotoCard(
     Surface(
         modifier =
             modifier
-                .fillMaxWidth()
-                .heartGuardCardShadow(shape = RoundedCornerShape(HeartGuardRadius.Card)),
+                .fillMaxWidth(),
         shape = RoundedCornerShape(HeartGuardRadius.Card),
+        border =
+            BorderStroke(
+                HeartGuardBorderWidth.Divider,
+                MaterialTheme.extraColors.cardBorder,
+            ),
         color = MaterialTheme.colorScheme.surface,
     ) {
         Column(

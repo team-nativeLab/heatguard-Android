@@ -1,5 +1,6 @@
 package com.nativelap.heartguard.view.component.history
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -23,7 +24,6 @@ import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
-import com.nativelap.heartguard.view.component.heartGuardCardShadow
 import com.nativelap.heartguard.view.component.heatLevelLabelText
 import com.nativelap.heartguard.view.component.home.HeatRiskBadge
 import com.nativelap.heartguard.view.component.humidityValueText
@@ -43,9 +43,13 @@ fun RecordDetailMeasurementCard(
     Surface(
         modifier =
             modifier
-                .heartGuardCardShadow(shape = RoundedCornerShape(HeartGuardRadius.Card))
                 .fillMaxWidth(),
         shape = RoundedCornerShape(HeartGuardRadius.Card),
+        border =
+            BorderStroke(
+                HeartGuardBorderWidth.Divider,
+                MaterialTheme.extraColors.cardBorder,
+            ),
         color = MaterialTheme.colorScheme.surface,
     ) {
         Column(

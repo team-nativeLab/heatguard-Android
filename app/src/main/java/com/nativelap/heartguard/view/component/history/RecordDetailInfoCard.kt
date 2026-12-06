@@ -1,5 +1,6 @@
 package com.nativelap.heartguard.view.component.history
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -26,7 +27,6 @@ import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
-import com.nativelap.heartguard.view.component.heartGuardCardShadow
 
 /** 사진 기록 정보 카드다(Figma 22). 유형·촬영 시간·위치를 구분선으로 나눠 보여주고, 휴식 사진이면 휴식 시간 행을 더한다. */
 @Composable
@@ -40,9 +40,13 @@ fun RecordDetailInfoCard(
     Surface(
         modifier =
             modifier
-                .heartGuardCardShadow(shape = RoundedCornerShape(HeartGuardRadius.Card))
                 .fillMaxWidth(),
         shape = RoundedCornerShape(HeartGuardRadius.Card),
+        border =
+            BorderStroke(
+                HeartGuardBorderWidth.Divider,
+                MaterialTheme.extraColors.cardBorder,
+            ),
         color = MaterialTheme.colorScheme.surface,
     ) {
         Column(

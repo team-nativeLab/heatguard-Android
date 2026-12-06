@@ -52,7 +52,6 @@ fun RecordTypeOptionCard(
     Surface(
         modifier =
             modifier
-                .heartGuardCardShadow(shape = RoundedCornerShape(HeartGuardRadius.LargeCard))
                 .fillMaxWidth()
                 .heightIn(min = HeartGuardComponentSize.RecordTypeOptionHeight)
                 .clip(RoundedCornerShape(HeartGuardRadius.LargeCard))
@@ -75,7 +74,10 @@ fun RecordTypeOptionCard(
                     color = MaterialTheme.colorScheme.primary,
                 )
             } else {
-                null
+                BorderStroke(
+                    width = HeartGuardBorderWidth.Divider,
+                    color = MaterialTheme.extraColors.cardBorder,
+                )
             },
     ) {
         Row(

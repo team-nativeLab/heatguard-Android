@@ -37,7 +37,6 @@ import com.nativelap.heartguard.R
 import com.nativelap.heartguard.ui.theme.HeartGuardBorderWidth
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
-import com.nativelap.heartguard.view.component.heartGuardCardShadow
 import com.nativelap.heartguard.view.component.input.keyboardInputBounds
 
 @Composable
@@ -88,7 +87,6 @@ internal fun AuthVerificationCodeInput(
                                 Modifier
                                     .width(cellWidth)
                                     .height(CODE_CELL_HEIGHT)
-                                    .heartGuardCardShadow(shape = RoundedCornerShape(CODE_CELL_CORNER_RADIUS))
                                     .background(
                                         color = MaterialTheme.colorScheme.surface,
                                         shape = RoundedCornerShape(CODE_CELL_CORNER_RADIUS),

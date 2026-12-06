@@ -233,6 +233,7 @@ internal fun rememberPhotoCameraCapture(
     if (isSavingCaptureState.value || (isRecoveringCaptureState.value && !isRecoveryPromptVisibleState.value)) {
         AlertDialog(
             onDismissRequest = {},
+            tonalElevation = 0.dp,
             confirmButton = {},
             title = {
                 ApplyDialogWindowBackgroundBlur(
@@ -263,6 +264,7 @@ internal fun rememberPhotoCameraCapture(
         val canRecoverPhoto = captureUri != null && context.hasNonEmptyCapture(captureUri)
         AlertDialog(
             onDismissRequest = {},
+            tonalElevation = 0.dp,
             title = {
                 ApplyDialogWindowBackgroundBlur(
                     blurRadius = HeartGuardOverlayBlur.FigmaBackdrop,

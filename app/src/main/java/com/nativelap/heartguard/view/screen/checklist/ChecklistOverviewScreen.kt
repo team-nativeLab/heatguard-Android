@@ -48,7 +48,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -459,7 +458,6 @@ private fun OverviewPeriodCard(
                     modifier =
                         Modifier
                             .size(CHECKLIST_TIMELINE_DOT_SIZE)
-                            .shadow(CHECKLIST_TIMELINE_DOT_ELEVATION, RoundedCornerShape(50))
                             .clip(RoundedCornerShape(50))
                             .background(statusColor(period.status)),
                     contentAlignment = Alignment.Center,
@@ -515,15 +513,7 @@ private fun OverviewPeriodCard(
                 Modifier
                     .weight(1f)
                     .heightIn(min = CHECKLIST_TIMELINE_MIN_ROW_HEIGHT)
-                    .shadow(
-                        elevation =
-                            if (period.status == PeriodStatus.CURRENT) {
-                                CHECKLIST_CURRENT_CARD_ELEVATION
-                            } else {
-                                CHECKLIST_ROUND_CARD_ELEVATION
-                            },
-                        shape = RoundedCornerShape(CHECKLIST_ROUND_CARD_RADIUS),
-                    ).clickable(
+                    .clickable(
                         enabled = period.serverRound != null || period.status == PeriodStatus.CURRENT,
                         onClickLabel = stringResource(R.string.checklist_overview_open_detail),
                         role = Role.Button,
@@ -724,7 +714,6 @@ private fun ChecklistOverviewSummary(
             Modifier
                 .fillMaxWidth()
                 .heightIn(min = CHECKLIST_OVERVIEW_CARD_HEIGHT)
-                .shadow(CHECKLIST_OVERVIEW_CARD_ELEVATION, RoundedCornerShape(CHECKLIST_OVERVIEW_RADIUS))
                 .clip(RoundedCornerShape(CHECKLIST_OVERVIEW_RADIUS))
                 .drawBehind {
                     val angleRadians = Math.toRadians(CHECKLIST_OVERVIEW_GRADIENT_ANGLE_DEGREES)
@@ -1073,7 +1062,6 @@ private val CHECKLIST_TIMELINE_LINE_WIDTH = 2.dp
 private val CHECKLIST_TIMELINE_CENTER_SIZE = 6.dp
 private val CHECKLIST_TIMELINE_ICON_SIZE = 14.dp
 private val CHECKLIST_TIMELINE_WARNING_SIZE = 12.sp
-private val CHECKLIST_TIMELINE_DOT_ELEVATION = 1.dp
 private val CHECKLIST_CURRENT_BORDER_WIDTH = 1.dp
 private val CHECKLIST_PERIOD_VERTICAL_PADDING = 12.dp
 private val CHECKLIST_TIMELINE_MIN_ROW_HEIGHT = 58.dp
@@ -1083,8 +1071,6 @@ private val CHECKLIST_OVERVIEW_HEADING_TOP_PADDING = 9.dp
 private val CHECKLIST_ROUND_TEXT_GAP = 2.dp
 private val CHECKLIST_TIMELINE_CARD_GAP = 12.dp
 private val CHECKLIST_ROUND_CARD_RADIUS = 14.dp
-private val CHECKLIST_ROUND_CARD_ELEVATION = 2.dp
-private val CHECKLIST_CURRENT_CARD_ELEVATION = 6.dp
 private val CHECKLIST_ROUND_CARD_START_PADDING = 16.dp
 private val CHECKLIST_ROUND_CARD_END_PADDING = 12.dp
 private val CHECKLIST_ROUND_CARD_CONTENT_GAP = 10.dp
@@ -1093,7 +1079,6 @@ private val CHECKLIST_STATUS_BADGE_VERTICAL = 3.dp
 private val CHECKLIST_STATUS_BADGE_SIZE = 11.sp
 private val CHECKLIST_ROUND_TITLE_SIZE = 15.sp
 private val CHECKLIST_ROUND_TITLE_LINE_HEIGHT = 18.sp
-private val CHECKLIST_OVERVIEW_CARD_ELEVATION = 10.dp
 private val CHECKLIST_OVERVIEW_RADIUS = 22.dp
 private val CHECKLIST_OVERVIEW_CARD_HEIGHT = 168.dp
 private val CHECKLIST_OVERVIEW_CONTENT_HORIZONTAL_PADDING = 22.dp

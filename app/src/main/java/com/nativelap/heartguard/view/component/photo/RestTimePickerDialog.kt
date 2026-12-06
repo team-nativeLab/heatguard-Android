@@ -30,7 +30,6 @@ import com.nativelap.heartguard.ui.theme.HeartGuardOverlayBlur
 import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.view.component.HeartGuardTimeWheelPicker
-import com.nativelap.heartguard.view.component.heartGuardCardShadow
 import java.time.LocalTime
 import java.time.ZoneId
 
@@ -49,13 +48,12 @@ fun RestTimePickerDialog(
         ApplyDialogWindowBackgroundBlur(
             blurRadius = HeartGuardOverlayBlur.FigmaBackdrop,
         )
-        // 그림자가 Dialog 창 가장자리에서 잘리지 않도록 바깥에 여백을 둔다.
+        // 대화상자 표면이 창 가장자리에 붙지 않도록 여백을 유지한다.
         Box(modifier = Modifier.padding(HeartGuardSpacing.Compact)) {
             Surface(
                 modifier =
                     Modifier
-                        .widthIn(max = 360.dp)
-                        .heartGuardCardShadow(shape = RoundedCornerShape(HeartGuardRadius.Dialog)),
+                        .widthIn(max = 360.dp),
                 shape = RoundedCornerShape(HeartGuardRadius.Dialog),
                 color = MaterialTheme.colorScheme.surface,
             ) {

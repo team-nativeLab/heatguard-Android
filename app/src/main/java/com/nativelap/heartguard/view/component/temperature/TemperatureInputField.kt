@@ -23,7 +23,6 @@ import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
-import com.nativelap.heartguard.view.component.heartGuardCardShadow
 import com.nativelap.heartguard.view.component.input.keyboardInputBounds
 
 /** 온도 카드 안에서 숫자와 자동 계산값을 동일한 입력 박스 스타일로 보여준다. */
@@ -71,7 +70,6 @@ fun TemperatureInputField(
                     .fillMaxWidth()
                     .padding(top = HeartGuardSpacing.Tight)
                     .height(HeartGuardComponentSize.TextFieldHeight)
-                    .heartGuardCardShadow(shape = fieldShape)
                     .keyboardInputBounds(),
             textStyle = MaterialTheme.typography.bodySmall.copy(color = textColor),
             singleLine = true,

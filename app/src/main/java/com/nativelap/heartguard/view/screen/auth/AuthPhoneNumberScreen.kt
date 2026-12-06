@@ -39,7 +39,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -64,7 +63,6 @@ import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
 import com.nativelap.heartguard.view.component.auth.AuthTitleBlock
-import com.nativelap.heartguard.view.component.heartGuardCardShadow
 import com.nativelap.heartguard.view.component.heartGuardResponsivePage
 import com.nativelap.heartguard.view.component.input.keyboardInputBounds
 
@@ -176,7 +174,6 @@ private fun PhoneNumberInput(
                 .fillMaxWidth()
                 .heightIn(min = PHONE_INPUT_HEIGHT)
                 .onFocusChanged { focusState -> isFocused = focusState.hasFocus }
-                .heartGuardCardShadow(shape = RoundedCornerShape(PHONE_INPUT_RADIUS))
                 .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(PHONE_INPUT_RADIUS))
                 .border(
                     width =
@@ -346,11 +343,7 @@ private fun PhoneLinkButton(
             Modifier
                 .fillMaxWidth()
                 .height(PHONE_LINK_BUTTON_HEIGHT)
-                .shadow(
-                    PHONE_LINK_BUTTON_ELEVATION,
-                    RoundedCornerShape(PHONE_LINK_BUTTON_RADIUS),
-                    spotColor = PHONE_LINK_BUTTON_SHADOW,
-                ).background(
+                .background(
                     Brush.linearGradient(PHONE_LINK_BUTTON_GRADIENT),
                     RoundedCornerShape(PHONE_LINK_BUTTON_RADIUS),
                 ).clickable(
@@ -406,8 +399,6 @@ private val PHONE_CLEAR_TEXT_SIZE = 12.sp
 private val PHONE_SECURITY_ICON_SIZE = 14.dp
 private val PHONE_LINK_BUTTON_HEIGHT = 54.dp
 private val PHONE_LINK_BUTTON_RADIUS = 16.dp
-private val PHONE_LINK_BUTTON_ELEVATION = 8.dp
-private val PHONE_LINK_BUTTON_SHADOW = Color(0x472E80ED)
 private val PHONE_LINK_BUTTON_GRADIENT = listOf(Color(0xFF3B8CF5), Color(0xFF1F6FE0))
 private const val PHONE_NUMBER_AREA_CODE_LENGTH = 3
 private const val PHONE_NUMBER_FIRST_PART_END = 7
