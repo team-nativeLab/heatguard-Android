@@ -45,7 +45,6 @@ import com.nativelap.heartguard.R
 import com.nativelap.heartguard.domain.site.model.AppLinkedSite
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.extraColors
-import com.nativelap.heartguard.view.component.heartGuardCardShadow
 import com.nativelap.heartguard.viewmodel.site.AppAccountSitesUiState
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -269,7 +268,6 @@ private fun SiteSelectionCard(
     Surface(
         modifier =
             Modifier
-                .heartGuardCardShadow(shape = RoundedCornerShape(SITE_SELECTION_CARD_RADIUS))
                 .fillMaxWidth()
                 .heightIn(min = SITE_SELECTION_CARD_HEIGHT)
                 .semantics(mergeDescendants = true) {

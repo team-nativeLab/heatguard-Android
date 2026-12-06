@@ -1,5 +1,6 @@
 package com.nativelap.heartguard.view.component.history
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -27,13 +28,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
 import com.nativelap.heartguard.R
+import com.nativelap.heartguard.ui.theme.HeartGuardBorderWidth
 import com.nativelap.heartguard.ui.theme.HeartGuardComponentSize
 import com.nativelap.heartguard.ui.theme.HeartGuardFontSize
 import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
-import com.nativelap.heartguard.view.component.heartGuardCardShadow
 import java.time.LocalDate
 
 // '오늘' 칩 글자의 줄 높이다. Figma 1864:1391에서 칩 높이 22dp가 여백 4dp와 이 줄 높이로 나온다.
@@ -62,9 +63,13 @@ fun RecordHistoryDateStripCard(
     Surface(
         modifier =
             modifier
-                .fillMaxWidth()
-                .heartGuardCardShadow(shape = RoundedCornerShape(HeartGuardRadius.Card)),
+                .fillMaxWidth(),
         shape = RoundedCornerShape(HeartGuardRadius.Card),
+        border =
+            BorderStroke(
+                HeartGuardBorderWidth.Divider,
+                MaterialTheme.extraColors.cardBorder,
+            ),
         color = MaterialTheme.colorScheme.surface,
     ) {
         Column(

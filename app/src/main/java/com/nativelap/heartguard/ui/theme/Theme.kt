@@ -88,8 +88,6 @@ data class HeartGuardExtraColors(
     val sheetOptionDivider: Color,
     val sheetCancelContainer: Color,
     val sheetDestructiveText: Color,
-    val cardShadowAmbient: Color,
-    val cardShadowSpot: Color,
     // 선택된 필터 칩의 면 색이다. 흰 글자와 4.5:1 이상이며, 주 버튼 색(primary)과 분리해 쓴다.
     val selectedChipContainer: Color,
     // 현재 기간 상태 칩(체크리스트)의 면 색이다. 선택 상태가 아니라 상태 표시이며, 흰 글자 대비 6.09:1(#FFFFFF 기준)이다.
@@ -170,7 +168,7 @@ private val checklistCompleteColor = Color(0xFF1F9D55)
 private val checklistCompletedTextColor = Color(0xFF9CA3AF)
 private val checklistDividerColor = Color(0xFFE8EBF5)
 
-// 페이지·시트·상하단 바 배경은 순백(#FFFFFF)이다. 카드와 배경의 경계는 색이 아니라 heartGuardCardShadow 그림자가 맡는다.
+// 페이지·시트·상하단 바 배경은 순백(#FFFFFF)이다. 카드와 배경은 면 색상·구분선·여백으로 구분한다.
 private val pageBackgroundColor = Color(0xFFFFFFFF)
 private val siteSelectedContainerColor = Color(0xFFEAF2FF)
 private val siteSelectedBorderColor = Color(0xFF2E80ED)
@@ -233,11 +231,6 @@ private val captionTextColor = Color(0xFF6B7280)
 private val sheetOptionDividerColor = Color(0xFFEEF1F5)
 private val sheetCancelContainerColor = Color(0xFFEEF1F5)
 private val sheetDestructiveTextColor = Color(0xFFE5484D)
-
-// 흰 페이지 위 카드·입력 칸·그룹 행을 띄우는 그림자의 주변광과 점광 색이다. 날씨 카드의 Surface 기본 그림자와 같은 검정 불투명 값이다.
-// 이전 알파 10%·16%는 흰 배경에서 카드 경계가 거의 보이지 않았다.
-private val cardShadowAmbientColor = Color(0xFF000000)
-private val cardShadowSpotColor = Color(0xFF000000)
 
 // 선택 칩 면 색이다. 흰 글자 대비 6.09:1(#FFFFFF 기준)이며, 주 버튼 #2879EA(흰 글자 4.19:1)는 바꾸지 않는다.
 private val selectedChipContainerColor = Color(0xFF1F5FBF)
@@ -351,8 +344,6 @@ private val heartGuardExtraColors =
         sheetOptionDivider = sheetOptionDividerColor,
         sheetCancelContainer = sheetCancelContainerColor,
         sheetDestructiveText = sheetDestructiveTextColor,
-        cardShadowAmbient = cardShadowAmbientColor,
-        cardShadowSpot = cardShadowSpotColor,
         selectedChipContainer = selectedChipContainerColor,
         currentPeriodChipContainer = currentPeriodChipContainerColor,
     )

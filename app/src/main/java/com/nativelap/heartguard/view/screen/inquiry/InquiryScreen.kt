@@ -41,7 +41,6 @@ import com.nativelap.heartguard.ui.theme.extraColors
 import com.nativelap.heartguard.view.component.BottomActionBar
 import com.nativelap.heartguard.view.component.ResponsivePageContent
 import com.nativelap.heartguard.view.component.account.WithdrawTopBar
-import com.nativelap.heartguard.view.component.heartGuardCardShadow
 import com.nativelap.heartguard.view.component.input.keyboardInputBounds
 import com.nativelap.heartguard.view.component.temperature.RecordSaveButton
 import com.nativelap.heartguard.viewmodel.inquiry.InquiryError
@@ -234,7 +233,6 @@ private fun InquiryInputField(
                     Modifier
                         .fillMaxWidth()
                         .padding(top = HeartGuardSpacing.Compact)
-                        .heartGuardCardShadow(shape = fieldShape)
                         .background(MaterialTheme.colorScheme.surface, fieldShape)
                         .border(
                             width =
@@ -262,7 +260,6 @@ private fun InquiryInputField(
                         .fillMaxWidth()
                         .padding(top = HeartGuardSpacing.Compact)
                         .heightIn(min = minHeight, max = minHeight)
-                        .heartGuardCardShadow(shape = fieldShape)
                         .background(MaterialTheme.colorScheme.surface, fieldShape)
                         .border(
                             width =

@@ -42,7 +42,6 @@ import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
-import com.nativelap.heartguard.view.component.heartGuardCardShadow
 import com.nativelap.heartguard.view.component.input.keyboardInputBounds
 
 enum class AuthTextFieldStyle {
@@ -96,7 +95,7 @@ fun AuthTextField(
             remember {
                 MutableInteractionSource()
             }
-        // 입력 칸 면은 흰색으로 두고, 비포커스 경계는 3:1 이상 대비 토큰(inputBorder)과 그림자를 함께 쓴다.
+        // 입력 칸 면은 흰색으로 두고, 비포커스 경계는 3:1 이상 대비 토큰(inputBorder)으로 표시한다.
         val inputContainerColor = MaterialTheme.colorScheme.surface
         val textFieldColors =
             OutlinedTextFieldDefaults.colors(
@@ -143,7 +142,6 @@ fun AuthTextField(
                     .fillMaxWidth()
                     .padding(top = HeartGuardSpacing.AuthFieldLabelInput)
                     .heightIn(min = minimumHeight)
-                    .heartGuardCardShadow(shape = fieldShape)
                     .keyboardInputBounds()
                     .bringIntoViewRequester(inputViewportRequester)
                     .semantics {

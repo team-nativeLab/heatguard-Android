@@ -21,7 +21,6 @@ import androidx.compose.ui.unit.sp
 import com.nativelap.heartguard.R
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
-import com.nativelap.heartguard.view.component.heartGuardCardShadow
 
 /** 선택되지 않은 현장 행을 표시한다. 현장 전환 API가 연결되기 전에는 상호작용하지 않는다. */
 @Composable
@@ -32,7 +31,6 @@ fun UnselectedTeamSiteCard(
     Surface(
         modifier =
             modifier
-                .heartGuardCardShadow(shape = RoundedCornerShape(UNSELECTED_TEAM_SITE_CARD_RADIUS))
                 .fillMaxWidth()
                 .height(UNSELECTED_TEAM_SITE_CARD_HEIGHT),
         shape = RoundedCornerShape(UNSELECTED_TEAM_SITE_CARD_RADIUS),

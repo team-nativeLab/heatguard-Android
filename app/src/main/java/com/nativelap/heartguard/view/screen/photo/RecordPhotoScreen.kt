@@ -25,9 +25,9 @@ import com.nativelap.heartguard.ui.theme.extraColors
 import com.nativelap.heartguard.view.component.BottomActionBar
 import com.nativelap.heartguard.view.component.HeartGuardBackHeader
 import com.nativelap.heartguard.view.component.photo.PhotoMemoField
+import com.nativelap.heartguard.view.component.photo.PhotoPreviewPlaceholder
 import com.nativelap.heartguard.view.component.photo.PhotoRetakeButton
 import com.nativelap.heartguard.view.component.photo.PhotoScreenIntro
-import com.nativelap.heartguard.view.component.photo.PhotoSelectionCard
 import com.nativelap.heartguard.view.component.photo.SelectedPhotoGrid
 import com.nativelap.heartguard.view.component.temperature.RecordSaveButton
 
@@ -98,16 +98,14 @@ internal fun RecordPhotoScreen(
                         modifier = Modifier.padding(horizontal = HeartGuardSpacing.RecordTitleHorizontal),
                     )
 
-                    PhotoSelectionCard(
-                        title = stringResource(R.string.photo_selection_action_title),
+                    PhotoPreviewPlaceholder(
                         description =
                             if (selectedPhotoCount == 0) {
                                 stringResource(R.string.photo_selection_empty)
                             } else {
                                 stringResource(R.string.photo_selected_count, selectedPhotoCount)
                             },
-                        cameraPainter = painterResource(R.drawable.record_camera),
-                        cameraContentDescription = stringResource(R.string.photo_capture),
+                        title = stringResource(R.string.photo_selection_action_title),
                         onClick = onCaptureClick,
                         isEnabled = selectedPhotoCount < MAX_RECORD_PHOTO_COUNT,
                         modifier = Modifier.padding(horizontal = HeartGuardSpacing.RecordPhotoCardHorizontal),

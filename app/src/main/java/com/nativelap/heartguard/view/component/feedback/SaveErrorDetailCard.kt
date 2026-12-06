@@ -1,5 +1,6 @@
 package com.nativelap.heartguard.view.component.feedback
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -13,16 +14,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
+import com.nativelap.heartguard.ui.theme.HeartGuardBorderWidth
 import com.nativelap.heartguard.ui.theme.HeartGuardComponentSize
 import com.nativelap.heartguard.ui.theme.HeartGuardFontSize
 import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
-import com.nativelap.heartguard.view.component.heartGuardCardShadow
 
 /** 저장 실패 화면에서 사용자가 재시도할 수 있도록 원인 안내를 강조한다.
- *  Figma 10_저장실패 스펙: 흰 배경 + 그림자로 띄운 카드를 사용한다(강조 배경색 아님). */
+ *  Figma 10_저장실패 스펙: 강조 배경색 대신 흰색 카드를 사용한다. */
 @Composable
 fun SaveErrorDetailCard(
     title: String,
@@ -32,10 +33,14 @@ fun SaveErrorDetailCard(
     Surface(
         modifier =
             modifier
-                .heartGuardCardShadow(shape = RoundedCornerShape(HeartGuardRadius.LargeCard))
                 .fillMaxWidth()
                 .heightIn(min = HeartGuardComponentSize.ResultErrorDetailHeight),
         shape = RoundedCornerShape(HeartGuardRadius.LargeCard),
+        border =
+            BorderStroke(
+                HeartGuardBorderWidth.Divider,
+                MaterialTheme.extraColors.cardBorder,
+            ),
         color = MaterialTheme.colorScheme.surface,
     ) {
         // 서버 오류 문구가 길어도 잘리지 않도록 높이는 Figma 값을 최소로만 두고 내용에 맞춰 늘어난다.

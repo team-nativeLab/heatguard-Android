@@ -1,5 +1,6 @@
 package com.nativelap.heartguard.view.component.home
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -25,13 +26,13 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import com.nativelap.heartguard.R
+import com.nativelap.heartguard.ui.theme.HeartGuardBorderWidth
 import com.nativelap.heartguard.ui.theme.HeartGuardComponentSize
 import com.nativelap.heartguard.ui.theme.HeartGuardIconSize
 import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
-import com.nativelap.heartguard.view.component.heartGuardCardShadow
 
 /** 관리자 전화와 긴급 전화를 Figma의 두 행 연락처 카드로 제공한다. */
 @Composable
@@ -47,9 +48,13 @@ fun HomeContactCard(
     Surface(
         modifier =
             modifier
-                .fillMaxWidth()
-                .heartGuardCardShadow(shape = RoundedCornerShape(HeartGuardRadius.HomeAction)),
+                .fillMaxWidth(),
         shape = RoundedCornerShape(HeartGuardRadius.HomeAction),
+        border =
+            BorderStroke(
+                HeartGuardBorderWidth.Divider,
+                MaterialTheme.extraColors.cardBorder,
+            ),
         color = MaterialTheme.colorScheme.surface,
     ) {
         Column {

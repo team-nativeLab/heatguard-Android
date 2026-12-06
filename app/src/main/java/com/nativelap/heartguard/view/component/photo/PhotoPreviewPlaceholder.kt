@@ -35,20 +35,26 @@ import com.nativelap.heartguard.ui.theme.HeartGuardIconSize
 import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.extraColors
-import com.nativelap.heartguard.view.component.heartGuardCardShadow
 
-/** 현장 사진 화면에서 촬영 전 빈 상태와 온도계 미저장 상태를 공통으로 보여준다. */
+/** 현장·작업·휴식 사진 화면의 촬영 진입 영역과 현장 사진 저장 오류 상태를 보여준다. */
 @Composable
 fun PhotoPreviewPlaceholder(
     message: String? = null,
     onClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
+    title: String? = null,
+    description: String? = null,
+    isEnabled: Boolean = true,
 ) {
     val clickModifier =
         if (onClick == null) {
             Modifier
         } else {
-            Modifier.clickable(role = Role.Button, onClick = onClick)
+            Modifier.clickable(
+                enabled = isEnabled,
+                role = Role.Button,
+                onClick = onClick,
+            )
         }
 
     Surface(
@@ -56,10 +62,14 @@ fun PhotoPreviewPlaceholder(
             modifier
                 .fillMaxWidth()
                 .height(HeartGuardComponentSize.PhotoPreviewHeight)
-                .heartGuardCardShadow(shape = RoundedCornerShape(HeartGuardRadius.LargeCard))
                 .then(clickModifier),
         shape = RoundedCornerShape(HeartGuardRadius.LargeCard),
-        color = MaterialTheme.extraColors.photoContainer,
+        color =
+            if (isEnabled) {
+                MaterialTheme.extraColors.photoContainer
+            } else {
+                MaterialTheme.colorScheme.surfaceVariant
+            },
     ) {
         if (message != null) {
             Column(
@@ -118,7 +128,14 @@ fun PhotoPreviewPlaceholder(
                         painter = painterResource(R.drawable.record_camera),
                         contentDescription = stringResource(R.string.photo_capture),
                         modifier = Modifier.size(HeartGuardIconSize.CameraAction),
-                        colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.primary),
+                        colorFilter =
+                            ColorFilter.tint(
+                                if (isEnabled) {
+                                    MaterialTheme.colorScheme.primary
+                                } else {
+                                    MaterialTheme.extraColors.disabledContent
+                                },
+                            ),
                     )
                 }
                 Column(
@@ -126,8 +143,13 @@ fun PhotoPreviewPlaceholder(
                     verticalArrangement = Arrangement.spacedBy(HeartGuardSpacing.Tight),
                 ) {
                     Text(
-                        text = stringResource(R.string.photo_field_placeholder_title),
-                        color = MaterialTheme.colorScheme.onSurface,
+                        text = title ?: stringResource(R.string.photo_field_placeholder_title),
+                        color =
+                            if (isEnabled) {
+                                MaterialTheme.colorScheme.onSurface
+                            } else {
+                                MaterialTheme.extraColors.disabledText
+                            },
                         textAlign = TextAlign.Center,
                         style =
                             MaterialTheme.typography.titleLarge.copy(
@@ -135,8 +157,13 @@ fun PhotoPreviewPlaceholder(
                             ),
                     )
                     Text(
-                        text = stringResource(R.string.photo_field_placeholder_description),
-                        color = MaterialTheme.extraColors.secondaryText,
+                        text = description ?: stringResource(R.string.photo_field_placeholder_description),
+                        color =
+                            if (isEnabled) {
+                                MaterialTheme.extraColors.secondaryText
+                            } else {
+                                MaterialTheme.extraColors.disabledText
+                            },
                         textAlign = TextAlign.Center,
                         style = MaterialTheme.typography.bodyMedium,
                     )

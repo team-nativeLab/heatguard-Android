@@ -1,5 +1,6 @@
 package com.nativelap.heartguard.view.component.home
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -53,7 +54,6 @@ import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
-import com.nativelap.heartguard.view.component.heartGuardCardShadow
 
 private val HOME_TIMELINE_ITEM_MIN_WIDTH = 48.dp
 private const val HOME_TIMELINE_LABEL_SEPARATOR = "\u0000"
@@ -85,9 +85,11 @@ fun HomeCheckTimeline(
     Card(
         modifier =
             modifier
-                .fillMaxWidth()
+                .border(
+                    BorderStroke(HeartGuardBorderWidth.Divider, MaterialTheme.extraColors.cardBorder),
+                    RoundedCornerShape(HeartGuardRadius.Card),
+                ).fillMaxWidth()
                 .heightIn(min = HeartGuardComponentSize.HomeTimelineMinHeight)
-                .heartGuardCardShadow(shape = RoundedCornerShape(HeartGuardRadius.Card))
                 .clickable(
                     onClickLabel = accessibilityActionLabel,
                     role = Role.Button,
@@ -96,9 +98,16 @@ fun HomeCheckTimeline(
                     contentDescription = accessibilityDescription
                 },
         shape = RoundedCornerShape(HeartGuardRadius.Card),
+        elevation =
+            CardDefaults.cardElevation(
+                defaultElevation = 0.dp,
+                pressedElevation = 0.dp,
+                focusedElevation = 0.dp,
+                hoveredElevation = 0.dp,
+                draggedElevation = 0.dp,
+                disabledElevation = 0.dp,
+            ),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        // 그림자는 heartGuardCardShadow 토큰으로만 준다. filled Card 기본 elevation은 0dp지만, 기본값이 바뀌어도 이중 그림자가 생기지 않도록 명시한다.
-        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
         Column(
             modifier =

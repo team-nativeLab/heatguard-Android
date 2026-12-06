@@ -49,7 +49,6 @@ import com.nativelap.heartguard.ui.theme.extraColors
 import com.nativelap.heartguard.view.component.BottomActionBar
 import com.nativelap.heartguard.view.component.checklist.ChecklistCompleteButton
 import com.nativelap.heartguard.view.component.checklist.ChecklistItemRow
-import com.nativelap.heartguard.view.component.heartGuardCardShadow
 import com.nativelap.heartguard.view.component.heartGuardResponsivePage
 import com.nativelap.heartguard.viewmodel.checklist.ChecklistItemUiModel
 import com.nativelap.heartguard.viewmodel.checklist.ChecklistPeriodStatus
@@ -154,9 +153,13 @@ internal fun ChecklistScreen(
                     Surface(
                         modifier =
                             Modifier
-                                .fillMaxWidth()
-                                .heartGuardCardShadow(shape = RoundedCornerShape(CHECKLIST_DETAIL_CARD_RADIUS)),
+                                .fillMaxWidth(),
                         shape = RoundedCornerShape(CHECKLIST_DETAIL_CARD_RADIUS),
+                        border =
+                            BorderStroke(
+                                HeartGuardBorderWidth.Divider,
+                                MaterialTheme.extraColors.cardBorder,
+                            ),
                         color = MaterialTheme.colorScheme.surface,
                     ) {
                         ChecklistSummaryCard(
@@ -513,9 +516,13 @@ private fun ChecklistItemsCard(
     Surface(
         modifier =
             Modifier
-                .fillMaxWidth()
-                .heartGuardCardShadow(shape = RoundedCornerShape(CHECKLIST_DETAIL_CARD_RADIUS)),
+                .fillMaxWidth(),
         shape = RoundedCornerShape(CHECKLIST_DETAIL_CARD_RADIUS),
+        border =
+            BorderStroke(
+                HeartGuardBorderWidth.Divider,
+                MaterialTheme.extraColors.cardBorder,
+            ),
         color = MaterialTheme.colorScheme.surface,
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {

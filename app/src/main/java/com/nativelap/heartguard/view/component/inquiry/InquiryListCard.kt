@@ -1,6 +1,7 @@
 package com.nativelap.heartguard.view.component.inquiry
 
 import android.content.res.Configuration
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -27,7 +28,6 @@ import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
-import com.nativelap.heartguard.view.component.heartGuardCardShadow
 import com.nativelap.heartguard.view.component.valueOrEmptyText
 import java.time.OffsetDateTime
 import java.time.ZoneId
@@ -56,16 +56,14 @@ fun InquiryListCard(
             bottomStart = if (isLast) HeartGuardRadius.Card else 0.dp,
             bottomEnd = if (isLast) HeartGuardRadius.Card else 0.dp,
         )
-    // 가운데 행에 그림자를 주면 위아래 행 사이에 어두운 띠가 생기므로 그림자는 첫 행과 마지막 행에만 준다.
-    val rowModifier =
-        if (isFirst || isLast) {
-            modifier.heartGuardCardShadow(shape = groupShape)
-        } else {
-            modifier
-        }
     Surface(
-        modifier = rowModifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         shape = groupShape,
+        border =
+            BorderStroke(
+                HeartGuardBorderWidth.Divider,
+                MaterialTheme.extraColors.cardBorder,
+            ),
         color = MaterialTheme.colorScheme.surface,
     ) {
         Column {
