@@ -116,11 +116,11 @@ private val tertiaryColor = Color(0xFFFFA726)
 private val onTertiaryColor = Color(0xFF2A1700)
 private val tertiaryContainerColor = Color(0xFFFFE9C7)
 private val onTertiaryContainerColor = Color(0xFF4A2800)
-private val backgroundColor = Color.White
+private val surfaceVariantColor = Color(0xFFF8F8F8)
+private val backgroundColor = surfaceVariantColor
 private val onBackgroundColor = Color(0xFF000000)
 private val surfaceColor = Color(0xFFFFFFFF)
 private val onSurfaceColor = Color(0xFF000000)
-private val surfaceVariantColor = Color(0xFFF8F8F8)
 private val onSurfaceVariantColor = Color(0xFF666666)
 private val outlineColor = Color(0xFFE1E1E2)
 private val outlineVariantColor = Color(0xFFF0F0F0)
@@ -149,7 +149,7 @@ private val warningContainerColor = Color(0xFFFFE2D6)
 private val onWarningContainerColor = Color(0xFFFF6B00)
 private val coldWaveWarningContainerColor = Color(0xFFD3F3FF)
 private val onColdWaveWarningContainerColor = Color(0xFF199EF7)
-private val authBackgroundColor = Color(0xFFFFFFFF)
+private val authBackgroundColor = surfaceVariantColor
 private val authPrimaryColor = Color(0xFF467EE5)
 private val authOnSurfaceColor = Color(0xFF202632)
 
@@ -168,8 +168,8 @@ private val checklistCompleteColor = Color(0xFF1F9D55)
 private val checklistCompletedTextColor = Color(0xFF9CA3AF)
 private val checklistDividerColor = Color(0xFFE8EBF5)
 
-// 페이지·시트·상하단 바 배경은 순백(#FFFFFF)이다. 카드와 배경은 면 색상·구분선·여백으로 구분한다.
-private val pageBackgroundColor = Color(0xFFFFFFFF)
+// 페이지와 인증 화면은 옅은 회색 배경, 카드와 시트는 순백 표면을 사용한다.
+private val pageBackgroundColor = surfaceVariantColor
 private val siteSelectedContainerColor = Color(0xFFEAF2FF)
 private val siteSelectedBorderColor = Color(0xFF2E80ED)
 private val siteSelectedLabelColor = Color(0xFF1454A6)
@@ -185,10 +185,10 @@ private val onTemperatureDeltaNonPositiveContainerColor = Color(0xFF7E61FF)
 // 메뉴 드로어·회원탈퇴 화면에서 공통으로 쓰는 본문 강조/보조/3차 텍스트 색이다.
 private val strongTextColor = Color(0xFF1F2633)
 
-// 보조 글자 색이다. 흰 면과 페이지 배경(#FFFFFF)에서 5.34:1, #F1F1F1 칩 면에서 4.73:1이다(WCAG 4.5:1 이상).
+// 보조 글자 색이다. 페이지 배경(#F8F8F8)에서 5.03:1, #F1F1F1 칩 면에서 4.73:1이다(WCAG 4.5:1 이상).
 private val secondaryTextColor = Color(0xFF646B7B)
 
-// 입력 칸 비포커스 경계 색이다. 흰 면(페이지 배경 #FFFFFF 포함)에서 3.04:1로 WCAG 1.4.11(비텍스트 3:1 이상)의 최소선을 넘는다.
+// 입력 칸 비포커스 경계 색이다. 흰 입력 면에서 3.04:1로 WCAG 1.4.11(비텍스트 3:1 이상)의 최소선을 넘는다.
 // 이전 #788294(3.88:1)보다 연하게 바꿨다. 이보다 연해지면 3:1 미만이 되므로 더 내리지 않는다. 포커스(authPrimary 2dp)와 오류 색은 따로 쓴다.
 private val inputBorderColor = Color(0xFF929498)
 private val tertiaryTextColor = Color(0xFFAEB3C4)

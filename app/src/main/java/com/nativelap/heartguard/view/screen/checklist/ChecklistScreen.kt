@@ -155,11 +155,6 @@ internal fun ChecklistScreen(
                             Modifier
                                 .fillMaxWidth(),
                         shape = RoundedCornerShape(CHECKLIST_DETAIL_CARD_RADIUS),
-                        border =
-                            BorderStroke(
-                                HeartGuardBorderWidth.Divider,
-                                MaterialTheme.extraColors.cardBorder,
-                            ),
                         color = MaterialTheme.colorScheme.surface,
                     ) {
                         ChecklistSummaryCard(
@@ -518,11 +513,6 @@ private fun ChecklistItemsCard(
             Modifier
                 .fillMaxWidth(),
         shape = RoundedCornerShape(CHECKLIST_DETAIL_CARD_RADIUS),
-        border =
-            BorderStroke(
-                HeartGuardBorderWidth.Divider,
-                MaterialTheme.extraColors.cardBorder,
-            ),
         color = MaterialTheme.colorScheme.surface,
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {

@@ -29,6 +29,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import com.nativelap.heartguard.R
 import com.nativelap.heartguard.ui.theme.HeartGuardComponentSize
 import com.nativelap.heartguard.ui.theme.HeartGuardIconSize
@@ -45,6 +47,7 @@ fun PhotoPreviewPlaceholder(
     title: String? = null,
     description: String? = null,
     isEnabled: Boolean = true,
+    shadowElevation: Dp = 0.dp,
 ) {
     val clickModifier =
         if (onClick == null) {
@@ -64,6 +67,7 @@ fun PhotoPreviewPlaceholder(
                 .height(HeartGuardComponentSize.PhotoPreviewHeight)
                 .then(clickModifier),
         shape = RoundedCornerShape(HeartGuardRadius.LargeCard),
+        shadowElevation = shadowElevation,
         color =
             if (isEnabled) {
                 MaterialTheme.extraColors.photoContainer

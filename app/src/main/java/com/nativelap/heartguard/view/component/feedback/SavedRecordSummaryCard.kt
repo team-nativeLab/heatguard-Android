@@ -1,7 +1,5 @@
 package com.nativelap.heartguard.view.component.feedback
 
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -54,10 +52,7 @@ fun SavedRecordSummaryCard(
     Card(
         modifier =
             modifier
-                .border(
-                    BorderStroke(HeartGuardBorderWidth.Divider, MaterialTheme.extraColors.cardBorder),
-                    RoundedCornerShape(HeartGuardRadius.LargeCard),
-                ).fillMaxWidth(),
+                .fillMaxWidth(),
         shape = RoundedCornerShape(HeartGuardRadius.LargeCard),
         elevation =
             CardDefaults.cardElevation(

@@ -111,6 +111,7 @@ fun FieldPhotoScreen(
                             },
                         onClick = onCaptureClick,
                         modifier = Modifier.padding(horizontal = HeartGuardSpacing.RecordCardHorizontal),
+                        shadowElevation = 8.dp,
                     )
                 }
 

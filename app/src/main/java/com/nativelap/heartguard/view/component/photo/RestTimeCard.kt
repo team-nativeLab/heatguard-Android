@@ -1,6 +1,5 @@
 package com.nativelap.heartguard.view.component.photo
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -58,11 +57,6 @@ fun RestTimeCard(
                         },
                     ),
             shape = RoundedCornerShape(HeartGuardRadius.Card),
-            border =
-                BorderStroke(
-                    HeartGuardBorderWidth.Divider,
-                    MaterialTheme.extraColors.cardBorder,
-                ),
             color = MaterialTheme.colorScheme.surface,
         ) {
             Box(

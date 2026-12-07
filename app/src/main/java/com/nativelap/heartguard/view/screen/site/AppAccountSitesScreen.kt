@@ -1,6 +1,5 @@
 package com.nativelap.heartguard.view.screen.site
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -227,12 +226,6 @@ private fun SiteSelectionCard(
         } else {
             MaterialTheme.extraColors.siteUnselectedContainer
         }
-    val borderColor =
-        if (isSelected) {
-            MaterialTheme.extraColors.siteSelectedBorder
-        } else {
-            MaterialTheme.extraColors.siteUnselectedBorder
-        }
     val labelColor =
         if (isSelected) {
             MaterialTheme.extraColors.siteSelectedLabel
@@ -280,12 +273,6 @@ private fun SiteSelectionCard(
                 ),
         shape = RoundedCornerShape(SITE_SELECTION_CARD_RADIUS),
         color = cardColor,
-        border =
-            if (isSelected) {
-                BorderStroke(SITE_SELECTION_SELECTED_BORDER_WIDTH, borderColor)
-            } else {
-                null
-            },
     ) {
         Row(
             modifier = Modifier.fillMaxSize().padding(horizontal = SITE_SELECTION_CARD_HORIZONTAL_PADDING),
@@ -349,4 +336,3 @@ private val SITE_SELECTION_CARD_GAP = 10.dp
 private val SITE_SELECTION_CARD_HORIZONTAL_PADDING = 16.dp
 private val SITE_SELECTION_CARD_CONTENT_GAP = 12.dp
 private val SITE_SELECTION_SELECTED_ICON_SIZE = 32.dp
-private val SITE_SELECTION_SELECTED_BORDER_WIDTH = 1.5.dp

@@ -1,6 +1,5 @@
 package com.nativelap.heartguard.view.component.account
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -42,11 +41,6 @@ fun WithdrawNoticeCard(
             modifier
                 .fillMaxWidth(),
         shape = RoundedCornerShape(HeartGuardRadius.NoticeCard),
-        border =
-            BorderStroke(
-                HeartGuardBorderWidth.Divider,
-                MaterialTheme.extraColors.cardBorder,
-            ),
         color = MaterialTheme.colorScheme.surface,
     ) {
         Column(

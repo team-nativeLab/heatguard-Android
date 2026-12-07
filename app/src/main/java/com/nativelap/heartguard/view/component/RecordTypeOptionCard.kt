@@ -1,6 +1,5 @@
 package com.nativelap.heartguard.view.component
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -66,18 +65,6 @@ fun RecordTypeOptionCard(
                 MaterialTheme.colorScheme.primaryContainer
             } else {
                 MaterialTheme.colorScheme.surface
-            },
-        border =
-            if (isSelected) {
-                BorderStroke(
-                    width = HeartGuardBorderWidth.RecordTypeSelection,
-                    color = MaterialTheme.colorScheme.primary,
-                )
-            } else {
-                BorderStroke(
-                    width = HeartGuardBorderWidth.Divider,
-                    color = MaterialTheme.extraColors.cardBorder,
-                )
             },
     ) {
         Row(

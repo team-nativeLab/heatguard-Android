@@ -1,6 +1,5 @@
 package com.nativelap.heartguard.view.component.home
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -48,11 +47,6 @@ fun HomeAdditionalRecordCard(
                 .heightIn(min = HeartGuardComponentSize.HomeAdditionalRecordHeight)
                 .clickable(role = Role.Button, onClick = onClick),
         shape = RoundedCornerShape(HeartGuardRadius.HomeAction),
-        border =
-            BorderStroke(
-                HeartGuardBorderWidth.Divider,
-                MaterialTheme.extraColors.cardBorder,
-            ),
         color = MaterialTheme.colorScheme.surface,
     ) {
         Row(
