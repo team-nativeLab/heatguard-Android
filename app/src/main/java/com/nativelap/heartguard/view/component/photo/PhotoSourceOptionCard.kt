@@ -1,6 +1,5 @@
 package com.nativelap.heartguard.view.component.photo
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -56,11 +55,6 @@ internal fun PhotoSourceOptionCard(
                     onClick = onClick,
                 ),
         shape = RoundedCornerShape(HeartGuardRadius.LargeCard),
-        border =
-            BorderStroke(
-                HeartGuardBorderWidth.Divider,
-                MaterialTheme.extraColors.cardBorder,
-            ),
         color = MaterialTheme.colorScheme.surface,
     ) {
         Row(

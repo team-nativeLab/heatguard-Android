@@ -521,12 +521,6 @@ private fun OverviewPeriodCard(
                     ),
             shape = RoundedCornerShape(CHECKLIST_ROUND_CARD_RADIUS),
             color = MaterialTheme.colorScheme.surface,
-            border =
-                if (period.status == PeriodStatus.CURRENT) {
-                    androidx.compose.foundation.BorderStroke(CHECKLIST_CURRENT_BORDER_WIDTH, labelColor)
-                } else {
-                    null
-                },
         ) {
             Row(
                 modifier =
@@ -1062,7 +1056,6 @@ private val CHECKLIST_TIMELINE_LINE_WIDTH = 2.dp
 private val CHECKLIST_TIMELINE_CENTER_SIZE = 6.dp
 private val CHECKLIST_TIMELINE_ICON_SIZE = 14.dp
 private val CHECKLIST_TIMELINE_WARNING_SIZE = 12.sp
-private val CHECKLIST_CURRENT_BORDER_WIDTH = 1.dp
 private val CHECKLIST_PERIOD_VERTICAL_PADDING = 12.dp
 private val CHECKLIST_TIMELINE_MIN_ROW_HEIGHT = 58.dp
 private val CHECKLIST_TIMELINE_COLOR = Color(0xFFDFE5EE)

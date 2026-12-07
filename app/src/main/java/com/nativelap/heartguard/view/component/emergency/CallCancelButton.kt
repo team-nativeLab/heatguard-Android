@@ -1,5 +1,6 @@
 package com.nativelap.heartguard.view.component.emergency
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -14,6 +15,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import com.nativelap.heartguard.ui.theme.HeartGuardBorderWidth
 import com.nativelap.heartguard.ui.theme.HeartGuardComponentSize
 import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
@@ -27,6 +29,10 @@ fun CallCancelButton(
     enabled: Boolean = true,
     isLoading: Boolean = false,
 ) {
+    val enabledContentColor = MaterialTheme.colorScheme.onSurface
+    val disabledContentColor = enabledContentColor.copy(alpha = DISABLED_CONTENT_ALPHA)
+    val contentColor = if (enabled) enabledContentColor else disabledContentColor
+
     OutlinedButton(
         onClick = onClick,
         enabled = enabled,
@@ -35,22 +41,25 @@ fun CallCancelButton(
                 .fillMaxWidth()
                 .heightIn(min = HeartGuardComponentSize.PrimaryButtonHeight),
         shape = RoundedCornerShape(HeartGuardRadius.PrimaryAction),
-        border = null,
+        border = BorderStroke(HeartGuardBorderWidth.Divider, contentColor),
         colors =
             ButtonDefaults.outlinedButtonColors(
-                containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                containerColor = MaterialTheme.colorScheme.surface,
+                contentColor = enabledContentColor,
+                disabledContainerColor = MaterialTheme.colorScheme.surface,
+                disabledContentColor = disabledContentColor,
             ),
     ) {
         if (isLoading) {
             CircularProgressIndicator(
                 modifier = Modifier.size(HeartGuardComponentSize.ButtonLoadingIndicator),
-                color = MaterialTheme.colorScheme.onSurface,
+                color = contentColor,
             )
             Spacer(modifier = Modifier.width(HeartGuardSpacing.Tight))
         }
         Text(
             text = title,
-            color = MaterialTheme.colorScheme.onSurface,
+            color = contentColor,
             style =
                 MaterialTheme.typography.bodyLarge.copy(
                     fontWeight = FontWeight.SemiBold,
@@ -58,3 +67,5 @@ fun CallCancelButton(
         )
     }
 }
+
+private const val DISABLED_CONTENT_ALPHA = 0.38f

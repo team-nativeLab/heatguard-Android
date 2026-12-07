@@ -1,7 +1,5 @@
 package com.nativelap.heartguard.view.component.temperature
 
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -61,10 +59,7 @@ fun TemperatureRecordCard(
     Card(
         modifier =
             modifier
-                .border(
-                    BorderStroke(HeartGuardBorderWidth.Divider, MaterialTheme.extraColors.cardBorder),
-                    RoundedCornerShape(HeartGuardRadius.Card),
-                ).fillMaxWidth()
+                .fillMaxWidth()
                 .alpha(
                     if (isCardEnabled) {
                         ENABLED_ALPHA

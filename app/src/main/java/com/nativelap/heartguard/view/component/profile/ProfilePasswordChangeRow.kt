@@ -1,6 +1,5 @@
 package com.nativelap.heartguard.view.component.profile
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -36,11 +35,6 @@ fun ProfilePasswordChangeRow(
             modifier
                 .fillMaxWidth(),
         shape = RoundedCornerShape(HeartGuardRadius.Card),
-        border =
-            BorderStroke(
-                HeartGuardBorderWidth.Divider,
-                MaterialTheme.extraColors.cardBorder,
-            ),
         color = MaterialTheme.colorScheme.surface,
     ) {
         Row(

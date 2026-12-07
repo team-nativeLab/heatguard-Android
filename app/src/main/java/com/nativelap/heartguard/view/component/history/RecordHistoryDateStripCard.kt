@@ -1,6 +1,5 @@
 package com.nativelap.heartguard.view.component.history
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -65,11 +64,6 @@ fun RecordHistoryDateStripCard(
             modifier
                 .fillMaxWidth(),
         shape = RoundedCornerShape(HeartGuardRadius.Card),
-        border =
-            BorderStroke(
-                HeartGuardBorderWidth.Divider,
-                MaterialTheme.extraColors.cardBorder,
-            ),
         color = MaterialTheme.colorScheme.surface,
     ) {
         Column(

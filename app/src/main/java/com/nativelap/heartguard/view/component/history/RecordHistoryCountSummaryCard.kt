@@ -1,6 +1,5 @@
 package com.nativelap.heartguard.view.component.history
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -43,11 +42,6 @@ fun RecordHistoryCountSummaryCard(
             modifier
                 .fillMaxWidth(),
         shape = RoundedCornerShape(HeartGuardRadius.Card),
-        border =
-            BorderStroke(
-                HeartGuardBorderWidth.Divider,
-                MaterialTheme.extraColors.cardBorder,
-            ),
         color = MaterialTheme.colorScheme.surface,
     ) {
         // 좁은 화면·큰 글꼴에서는 네 칸을 한 줄에 두면 라벨과 건수가 쪼개지므로 두 줄(2×2)로 나눈다.

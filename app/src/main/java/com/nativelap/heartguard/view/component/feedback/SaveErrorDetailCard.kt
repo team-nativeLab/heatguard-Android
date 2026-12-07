@@ -1,6 +1,5 @@
 package com.nativelap.heartguard.view.component.feedback
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -36,11 +35,6 @@ fun SaveErrorDetailCard(
                 .fillMaxWidth()
                 .heightIn(min = HeartGuardComponentSize.ResultErrorDetailHeight),
         shape = RoundedCornerShape(HeartGuardRadius.LargeCard),
-        border =
-            BorderStroke(
-                HeartGuardBorderWidth.Divider,
-                MaterialTheme.extraColors.cardBorder,
-            ),
         color = MaterialTheme.colorScheme.surface,
     ) {
         // 서버 오류 문구가 길어도 잘리지 않도록 높이는 Figma 값을 최소로만 두고 내용에 맞춰 늘어난다.

@@ -1,6 +1,5 @@
 package com.nativelap.heartguard.view.component.history
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -45,11 +44,6 @@ fun RecordHistoryDayCard(
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = groupShape,
-        border =
-            BorderStroke(
-                HeartGuardBorderWidth.Divider,
-                MaterialTheme.extraColors.cardBorder,
-            ),
         color = MaterialTheme.colorScheme.surface,
     ) {
         Column {

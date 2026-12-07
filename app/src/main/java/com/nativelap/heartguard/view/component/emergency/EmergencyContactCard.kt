@@ -1,8 +1,6 @@
 package com.nativelap.heartguard.view.component.emergency
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -50,10 +48,7 @@ fun EmergencyContactCard(
         enabled = isCallEnabled,
         modifier =
             modifier
-                .border(
-                    BorderStroke(HeartGuardBorderWidth.Divider, MaterialTheme.extraColors.cardBorder),
-                    RoundedCornerShape(HeartGuardRadius.LargeCard),
-                ).fillMaxWidth()
+                .fillMaxWidth()
                 .heightIn(min = HeartGuardComponentSize.EmergencyContactHeight),
         shape = RoundedCornerShape(HeartGuardRadius.LargeCard),
         elevation =

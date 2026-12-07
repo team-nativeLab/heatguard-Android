@@ -1,6 +1,5 @@
 package com.nativelap.heartguard.view.component.photo
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -97,11 +96,6 @@ fun PhotoCaptureRow(
                         onClick = onClick,
                     ),
             shape = RoundedCornerShape(HeartGuardRadius.PrimaryAction),
-            border =
-                BorderStroke(
-                    HeartGuardBorderWidth.Divider,
-                    MaterialTheme.extraColors.cardBorder,
-                ),
             color = MaterialTheme.colorScheme.surface,
         ) {
             Row(
@@ -124,7 +118,7 @@ fun PhotoCaptureRow(
                                     if (isEnabled) {
                                         MaterialTheme.colorScheme.primaryContainer
                                     } else {
-                                        MaterialTheme.colorScheme.surfaceVariant
+                                        MaterialTheme.extraColors.disabledInputBackground
                                     },
                                 shape = CircleShape,
                             ),

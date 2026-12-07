@@ -38,7 +38,7 @@ fun HomeEmergencyPhoneCallDialog(
                 .fillMaxWidth()
                 .testTag(HOME_EMERGENCY_CALL_DIALOG_TEST_TAG),
         shape = RoundedCornerShape(HeartGuardRadius.Dialog),
-        color = MaterialTheme.colorScheme.background,
+        color = MaterialTheme.colorScheme.surface,
     ) {
         Column(
             modifier =
@@ -56,7 +56,7 @@ fun HomeEmergencyPhoneCallDialog(
                     Modifier
                         .fillMaxWidth()
                         .testTag(HOME_EMERGENCY_CALL_DIALOG_TEXT_TEST_TAG),
-                color = MaterialTheme.colorScheme.onBackground,
+                color = MaterialTheme.colorScheme.onSurface,
                 textAlign = TextAlign.Center,
                 style = MaterialTheme.typography.bodyLarge,
             )

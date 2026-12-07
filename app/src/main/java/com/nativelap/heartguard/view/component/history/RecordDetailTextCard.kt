@@ -1,6 +1,5 @@
 package com.nativelap.heartguard.view.component.history
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -31,11 +30,6 @@ fun RecordDetailTextCard(
             modifier
                 .fillMaxWidth(),
         shape = RoundedCornerShape(HeartGuardRadius.Card),
-        border =
-            BorderStroke(
-                HeartGuardBorderWidth.Divider,
-                MaterialTheme.extraColors.cardBorder,
-            ),
         color = MaterialTheme.colorScheme.surface,
     ) {
         Column(

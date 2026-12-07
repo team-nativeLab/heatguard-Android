@@ -1,6 +1,5 @@
 package com.nativelap.heartguard.view.component.home
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -85,10 +84,7 @@ fun HomeCheckTimeline(
     Card(
         modifier =
             modifier
-                .border(
-                    BorderStroke(HeartGuardBorderWidth.Divider, MaterialTheme.extraColors.cardBorder),
-                    RoundedCornerShape(HeartGuardRadius.Card),
-                ).fillMaxWidth()
+                .fillMaxWidth()
                 .heightIn(min = HeartGuardComponentSize.HomeTimelineMinHeight)
                 .clickable(
                     onClickLabel = accessibilityActionLabel,
