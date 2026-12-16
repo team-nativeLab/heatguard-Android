@@ -63,6 +63,7 @@ import com.nativelap.heartguard.view.component.auth.AuthTextField
 import com.nativelap.heartguard.view.component.auth.AuthTextFieldStyle
 import com.nativelap.heartguard.view.component.auth.AuthTitleBlock
 import com.nativelap.heartguard.view.component.brand.BrandMark
+import com.nativelap.heartguard.designsystem.R as DesignSystemR
 
 /** 이메일 로그인 화면을 기존 인증 Component 조합으로 구성한다. */
 @OptIn(ExperimentalLayoutApi::class)
@@ -176,7 +177,7 @@ fun AuthLoginScreen(
                     ) {
                         BrandMark(
                             brandPainter = painterResource(R.drawable.heart_guard_logo),
-                            contentDescription = stringResource(R.string.brand_name),
+                            contentDescription = stringResource(DesignSystemR.string.brand_name),
                         )
 
                         Spacer(modifier = Modifier.height(HeartGuardSpacing.AuthLogoTitle))
@@ -227,9 +228,9 @@ fun AuthLoginScreen(
                                         contentDescription =
                                             stringResource(
                                                 if (isPasswordVisible) {
-                                                    R.string.password_hide
+                                                    DesignSystemR.string.password_hide
                                                 } else {
-                                                    R.string.password_show
+                                                    DesignSystemR.string.password_show
                                                 },
                                             ),
                                         tint = MaterialTheme.extraColors.authOnSurfaceVariant,

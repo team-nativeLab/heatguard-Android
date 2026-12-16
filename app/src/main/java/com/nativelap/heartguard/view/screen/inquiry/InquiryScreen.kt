@@ -47,6 +47,7 @@ import com.nativelap.heartguard.viewmodel.inquiry.InquiryError
 import com.nativelap.heartguard.viewmodel.inquiry.InquiryListState
 import com.nativelap.heartguard.viewmodel.inquiry.InquiryScreenEvent
 import com.nativelap.heartguard.viewmodel.inquiry.InquiryUiState
+import com.nativelap.heartguard.designsystem.R as DesignSystemR
 
 @Composable
 fun InquiryScreen(
@@ -76,7 +77,7 @@ fun InquiryScreen(
         ) {
             WithdrawTopBar(
                 title = stringResource(R.string.inquiry_register_title),
-                backContentDescription = stringResource(R.string.common_back_description),
+                backContentDescription = stringResource(DesignSystemR.string.common_back_description),
                 onBackClick = { onEvent(InquiryScreenEvent.BackClicked) },
             )
             Column(

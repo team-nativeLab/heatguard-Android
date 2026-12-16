@@ -45,6 +45,7 @@ import com.nativelap.heartguard.domain.site.model.AppLinkedSite
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.extraColors
 import com.nativelap.heartguard.viewmodel.site.AppAccountSitesUiState
+import com.nativelap.heartguard.designsystem.R as DesignSystemR
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -75,7 +76,7 @@ internal fun AppAccountSitesScreen(
                     ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
-                            contentDescription = stringResource(R.string.common_back_description),
+                            contentDescription = stringResource(DesignSystemR.string.common_back_description),
                             tint = MaterialTheme.extraColors.strongText,
                         )
                     }
@@ -130,7 +131,7 @@ internal fun AppAccountSitesScreen(
                                 style = MaterialTheme.typography.bodySmall,
                             )
                             Button(onClick = { onEvent(AppAccountSitesScreenEvent.RetryClicked) }) {
-                                Text(text = stringResource(R.string.common_retry))
+                                Text(text = stringResource(DesignSystemR.string.common_retry))
                             }
                         }
                         if (uiState.hasSelectionFailure) {
@@ -204,7 +205,7 @@ private fun CenteredStatusMessage(
             )
             if (onRetryClick != null) {
                 Button(onClick = onRetryClick) {
-                    Text(text = stringResource(R.string.common_retry))
+                    Text(text = stringResource(DesignSystemR.string.common_retry))
                 }
             }
         }

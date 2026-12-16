@@ -1,15 +1,8 @@
 <resources>
     <string name="app_name">HeartGuard</string>
-    <string name="brand_name">현장가드</string>
-    <string name="common_menu">메뉴</string>
-    <string name="common_notifications">알림</string>
-    <string name="common_notifications_unread">알림, 읽지 않은 알림 있음</string>
-    <string name="common_back_description">뒤로 가기</string>
     <string name="common_confirm">확인</string>
     <string name="common_cancel">취소</string>
     <string name="common_optional_parenthesized">(선택)</string>
-    <string name="common_call">전화 걸기</string>
-    <string name="common_retry">재시도</string>
     <string name="save_retry">다시 시도하기</string>
     <string name="auth_email">이메일</string>
     <string name="auth_email_hint">example@email.com</string>
@@ -191,14 +184,11 @@
     <string name="notification_filtered_empty_description">다른 유형을 선택해 알림을 확인해 보세요.</string>
     <string name="notification_load_error_title">알림을 불러오지 못했어요</string>
     <string name="notification_load_error_description">네트워크 연결을 확인한 뒤 다시 시도해 주세요.</string>
-    <string name="list_load_more_retry">더 불러오지 못했어요. 다시 시도</string>
     <string name="list_partial_count_format">%1$d+건</string>
-    <string name="list_load_more_failed">목록을 끝까지 불러오지 못했어요. 잠시 후 다시 열어 주세요.</string>
     <string name="notification_read_error">읽음 처리에 실패했어요. 다시 시도해 주세요.</string>
     <string name="notification_read_all">모두 읽음</string>
     <string name="notification_read_all_error">모두 읽음 처리에 실패했어요. 다시 시도해 주세요.</string>
     <string name="home_weather_summary_format">%1$s %2$s · %3$s %4$s</string>
-    <string name="home_humidity_value_format">%1$s%%</string>
     <string name="home_temperature_rise_format">▲ %1$s</string>
     <string name="home_temperature_fall_format">▼ %1$s</string>
     <string name="home_temperature_empty" translatable="false">--.- °C</string>
@@ -296,16 +286,6 @@
     <string name="photo_camera_unavailable">카메라를 실행하지 못했어요. 다른 방법을 선택해 주세요.</string>
     <string name="photo_camera_file_unavailable">사진 파일을 준비하지 못했어요. 저장 공간을 확인해 주세요.</string>
     <string name="photo_camera_capture_failed">사진을 촬영하지 못했어요. 다시 시도해 주세요.</string>
-    <string name="photo_capture_recovery_checking">이전 촬영 결과를 확인하고 있어요</string>
-    <string name="photo_capture_recovery_title">이전 촬영 결과를 확인해 주세요</string>
-    <string name="photo_capture_recovery_available">촬영이 완료됐는지 확인할 수 없지만 임시 사진이 남아 있어요. 이 사진을 사용하거나 버릴 수 있어요.</string>
-    <string name="photo_capture_recovery_empty">이전 촬영 사진을 확인할 수 없어요. 확인을 누른 뒤 다시 촬영해 주세요.</string>
-    <string name="photo_capture_recovery_use">남은 사진 사용</string>
-    <string name="photo_capture_recovery_discard">임시 사진 버리기</string>
-    <string name="photo_capture_recovery_confirm">확인</string>
-    <string name="photo_gallery_saving">사진을 저장하고 있어요</string>
-    <string name="photo_gallery_saving_description">잠시만 기다려 주세요.</string>
-    <string name="photo_gallery_save_failed">사진을 갤러리에 저장하지 못했어요.</string>
     <string name="photo_camera_limit_reached">사진은 최대 2장까지 선택할 수 있어요.</string>
     <string name="photo_preview_unavailable">사진을 불러올 수 없어요</string>
     <string name="photo_selected_accessibility">선택한 사진 %1$d</string>
@@ -356,7 +336,6 @@
     <string name="withdraw_done_message">그동안 폭염가드를 이용해주셔서 감사해요</string>
     <!-- 서버 값 표시 -->
     <!-- 서버에서 값을 아직 받지 못했거나 해당 API가 없을 때 표시하는 빈 값이며 번역 대상이 아니다. -->
-    <string name="common_empty_value" translatable="false">--</string>
     <string name="profile_title">내 정보 수정</string>
     <string name="profile_worker_role">현장작업자</string>
     <string name="profile_company">회사명</string>
@@ -383,8 +362,6 @@
     <string name="password_change_invalid_current">현재 비밀번호가 올바르지 않아요</string>
     <string name="password_change_invalid_new">사용할 수 없는 비밀번호예요. 규칙을 확인해 주세요</string>
     <string name="password_change_failure">비밀번호를 변경하지 못했어요. 잠시 후 다시 시도해주세요.</string>
-    <string name="password_show">비밀번호 보기</string>
-    <string name="password_hide">비밀번호 숨기기</string>
     <string name="profile_name_placeholder">이름을 입력해주세요</string>
     <string name="profile_save">저장하기</string>
     <string name="profile_saved">저장 완료</string>
@@ -506,7 +483,6 @@
     <string name="history_detail_rest_range_format">%1$d분 (%2$s ~ %3$s)</string>
     <string name="history_detail_footnote">제출한 기록은 수정할 수 없어요. 수정이 필요하면 현장 관리자에게 문의해주세요.</string>
     <string name="history_detail_load_failure_title">기록 상세를 불러오지 못했어요</string>
-    <string name="common_temperature_value_format">%1$s°C</string>
     <string name="home_heat_level_unknown">관측값 없음</string>
     <string name="home_next_check_minutes_format">다음 체크까지 %1$d분 · %2$s 예정</string>
     <string name="home_next_check_hours_format">다음 체크까지 %1$d시간 %2$d분 · %3$s 예정</string>

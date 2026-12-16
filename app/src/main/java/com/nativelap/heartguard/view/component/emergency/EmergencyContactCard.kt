@@ -31,6 +31,7 @@ import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
+import com.nativelap.heartguard.designsystem.R as DesignSystemR
 
 /** 긴급 화면에서 연결할 관리자 이름과 전화번호를 Figma 03/04 연락 대상 카드로 보여준다.
  * 서버에서 전화번호를 아직 받지 못했으면 [isCallEnabled]를 false로 넘겨 카드 탭으로 전화를 걸 수 없게 하고, 번호·전화 아이콘을 흐리게 보여준다. */
@@ -123,7 +124,7 @@ fun EmergencyContactCard(
 
                 Image(
                     painter = painterResource(R.drawable.emergency_phone),
-                    contentDescription = stringResource(R.string.common_call),
+                    contentDescription = stringResource(DesignSystemR.string.common_call),
                     modifier = Modifier.size(HeartGuardIconSize.Navigation),
                 )
             }

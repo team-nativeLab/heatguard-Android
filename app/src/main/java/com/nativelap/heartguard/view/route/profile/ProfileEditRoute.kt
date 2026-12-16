@@ -26,13 +26,13 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.nativelap.heartguard.R
+import com.nativelap.heartguard.core.component.camera.PhotoCameraCaptureResult
+import com.nativelap.heartguard.core.component.camera.findActivity
+import com.nativelap.heartguard.core.component.camera.rememberPhotoCameraCapture
 import com.nativelap.heartguard.core.component.overlay.ApplyDialogWindowBackgroundBlur
 import com.nativelap.heartguard.core.util.deleteCaptureFile
 import com.nativelap.heartguard.ui.theme.HeartGuardOverlayBlur
 import com.nativelap.heartguard.view.component.profile.ProfilePhotoSheet
-import com.nativelap.heartguard.view.route.photo.PhotoCameraCaptureResult
-import com.nativelap.heartguard.view.route.photo.findActivity
-import com.nativelap.heartguard.view.route.photo.rememberPhotoCameraCapture
 import com.nativelap.heartguard.view.screen.profile.ProfileEditScreen
 import com.nativelap.heartguard.viewmodel.profile.ProfileDefaultPhotoAction
 import com.nativelap.heartguard.viewmodel.profile.ProfileEditEffect

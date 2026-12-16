@@ -40,6 +40,7 @@ import com.nativelap.heartguard.viewmodel.history.RecordDetailScreenEvent
 import com.nativelap.heartguard.viewmodel.history.RecordDetailUiState
 import java.time.OffsetDateTime
 import java.time.format.DateTimeFormatter
+import com.nativelap.heartguard.designsystem.R as DesignSystemR
 
 /** Figma 21_기록상세_온도계·22_기록상세_사진 화면이다. 온도계 기록은 측정값·사진·메모를, 사진 기록은 사진과 정보 카드를 보여준다.
  * 위치는 기록을 저장한 당시의 작업 위치·팀명이다. 제출한 기록은 수정할 수 없어 읽기 전용이다. */
@@ -61,7 +62,7 @@ fun RecordDetailScreen(
         ) {
             WithdrawTopBar(
                 title = stringResource(R.string.history_detail_title),
-                backContentDescription = stringResource(R.string.common_back_description),
+                backContentDescription = stringResource(DesignSystemR.string.common_back_description),
                 onBackClick = { onEvent(RecordDetailScreenEvent.BackClicked) },
             )
 

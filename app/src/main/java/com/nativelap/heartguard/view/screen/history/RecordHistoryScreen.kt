@@ -48,6 +48,7 @@ import com.nativelap.heartguard.viewmodel.history.RecordHistoryUiState
 import java.time.LocalDate
 import java.time.OffsetDateTime
 import java.time.YearMonth
+import com.nativelap.heartguard.designsystem.R as DesignSystemR
 
 /** Figma 20_기록내역_목록·23_기록내역_빈상태 화면이다. 날짜 카드·유형 필터·유형별 건수·선택한 날짜의 기록 목록을 보여준다.
  * 빈 결과일 때만 하단에 "기록하기" 버튼을 둔다. */
@@ -107,7 +108,7 @@ fun RecordHistoryScreen(
         ) {
             WithdrawTopBar(
                 title = stringResource(R.string.history_title),
-                backContentDescription = stringResource(R.string.common_back_description),
+                backContentDescription = stringResource(DesignSystemR.string.common_back_description),
                 onBackClick = { onEvent(RecordHistoryScreenEvent.BackClicked) },
             )
 

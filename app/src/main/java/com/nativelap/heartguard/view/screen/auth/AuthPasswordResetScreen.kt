@@ -58,6 +58,7 @@ import com.nativelap.heartguard.view.component.auth.AuthTextField
 import com.nativelap.heartguard.view.component.auth.AuthTitleBlock
 import com.nativelap.heartguard.view.component.auth.AuthVerificationCodeInput
 import com.nativelap.heartguard.view.component.password.PasswordInputField
+import com.nativelap.heartguard.designsystem.R as DesignSystemR
 
 @Composable
 fun AuthPasswordResetScreen(
@@ -125,7 +126,7 @@ fun AuthPasswordResetScreen(
             if (!isLoading) {
                 WithdrawTopBar(
                     title = stringResource(R.string.auth_password_reset_title),
-                    backContentDescription = stringResource(R.string.common_back_description),
+                    backContentDescription = stringResource(DesignSystemR.string.common_back_description),
                     onBackClick = onBackClick,
                 )
             }

@@ -28,6 +28,7 @@ import com.nativelap.heartguard.R
 import com.nativelap.heartguard.ui.theme.HeartGuardComponentSize
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.extraColors
+import com.nativelap.heartguard.designsystem.R as DesignSystemR
 
 /** 화면 위에 딤을 깔고 왼쪽에서 드로어 패널을 밀어 넣는 오버레이다.
  * 열림 상태는 호출한 Route가 소유하며, 딤을 누르면 [onDismissRequest]로 닫기를 요청한다.
@@ -40,7 +41,7 @@ fun MenuDrawerOverlay(
     content: @Composable () -> Unit,
 ) {
     val closeDescription = stringResource(R.string.menu_close_description)
-    val paneDescription = stringResource(R.string.common_menu)
+    val paneDescription = stringResource(DesignSystemR.string.common_menu)
 
     Box(modifier = modifier.fillMaxSize()) {
         AnimatedVisibility(

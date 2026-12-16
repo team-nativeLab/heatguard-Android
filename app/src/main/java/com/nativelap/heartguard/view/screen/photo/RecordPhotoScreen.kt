@@ -30,6 +30,7 @@ import com.nativelap.heartguard.view.component.photo.PhotoRetakeButton
 import com.nativelap.heartguard.view.component.photo.PhotoScreenIntro
 import com.nativelap.heartguard.view.component.photo.SelectedPhotoGrid
 import com.nativelap.heartguard.view.component.temperature.RecordSaveButton
+import com.nativelap.heartguard.designsystem.R as DesignSystemR
 
 @Composable
 internal fun RecordPhotoScreen(
@@ -82,8 +83,8 @@ internal fun RecordPhotoScreen(
                 verticalArrangement = Arrangement.spacedBy(HeartGuardSpacing.Section),
             ) {
                 HeartGuardBackHeader(
-                    title = stringResource(R.string.brand_name),
-                    notificationPainter = painterResource(R.drawable.notification_bell),
+                    title = stringResource(DesignSystemR.string.brand_name),
+                    notificationPainter = painterResource(DesignSystemR.drawable.notification_bell),
                     onBackClick = onBackClick,
                     onNotificationClick = onNotificationClick,
                 )

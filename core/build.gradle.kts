@@ -21,6 +21,9 @@ android {
 
 dependencies {
     implementation(libs.hilt.android)
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.play.services.location)
+    implementation(libs.coil.compose)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     ksp(libs.hilt.compiler)
     implementation(libs.kotlinx.serialization.json)

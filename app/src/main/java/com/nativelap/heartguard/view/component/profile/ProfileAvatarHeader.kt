@@ -35,6 +35,7 @@ import com.nativelap.heartguard.ui.theme.HeartGuardFontSize
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
+import com.nativelap.heartguard.designsystem.R as DesignSystemR
 
 /** 내 정보 수정 화면 상단의 이름 첫 글자 아바타와 역할 라벨이다. 이름이 없으면 "--"를 보여준다. */
 @Composable
@@ -144,7 +145,7 @@ fun ProfileAvatarHeader(
 @Composable
 private fun AvatarInitial(userName: String?) {
     Text(
-        text = userName?.firstOrNull()?.toString() ?: stringResource(R.string.common_empty_value),
+        text = userName?.firstOrNull()?.toString() ?: stringResource(DesignSystemR.string.common_empty_value),
         color = MaterialTheme.colorScheme.primary,
         style =
             MaterialTheme.typography.titleLarge.copy(
