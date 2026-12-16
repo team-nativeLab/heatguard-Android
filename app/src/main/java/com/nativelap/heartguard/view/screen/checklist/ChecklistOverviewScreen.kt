@@ -80,6 +80,7 @@ import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.sin
+import com.nativelap.heartguard.designsystem.R as DesignSystemR
 
 private enum class PeriodStatus {
     COMPLETED,
@@ -220,7 +221,7 @@ internal fun ChecklistOverviewScreen(
                             style = MaterialTheme.typography.bodySmall,
                         )
                         TextButton(onClick = onRetryClick) {
-                            Text(text = stringResource(R.string.common_retry))
+                            Text(text = stringResource(DesignSystemR.string.common_retry))
                         }
                     }
                 }
@@ -240,7 +241,7 @@ internal fun ChecklistOverviewScreen(
                                 style = MaterialTheme.typography.bodySmall,
                             )
                             Button(onClick = onRetryClick) {
-                                Text(text = stringResource(R.string.common_retry))
+                                Text(text = stringResource(DesignSystemR.string.common_retry))
                             }
                         }
                     }
@@ -282,7 +283,7 @@ internal fun ChecklistOverviewScreen(
                                 style = MaterialTheme.typography.bodySmall,
                             )
                             Button(onClick = onRetryClick) {
-                                Text(text = stringResource(R.string.common_retry))
+                                Text(text = stringResource(DesignSystemR.string.common_retry))
                             }
                         }
                     }
@@ -939,7 +940,7 @@ private fun ChecklistLoadErrorRetry(
                 contentPadding = PaddingValues(horizontal = HeartGuardSpacing.Tight),
                 colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onPrimary),
             ) {
-                Text(text = stringResource(R.string.common_retry))
+                Text(text = stringResource(DesignSystemR.string.common_retry))
             }
         }
     }

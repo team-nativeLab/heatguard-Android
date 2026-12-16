@@ -13,6 +13,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.nativelap.heartguard.R
+import com.nativelap.heartguard.core.component.camera.PhotoCameraCaptureResult
+import com.nativelap.heartguard.core.component.camera.rememberPhotoCameraCapture
 import com.nativelap.heartguard.core.util.deleteCaptureFile
 import com.nativelap.heartguard.core.util.releasePhoto
 import com.nativelap.heartguard.domain.record.model.MAX_RECORD_PHOTO_COUNT

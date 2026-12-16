@@ -63,6 +63,7 @@ import com.nativelap.heartguard.view.component.auth.AuthTextField
 import com.nativelap.heartguard.view.component.auth.AuthTitleBlock
 import com.nativelap.heartguard.view.component.auth.AuthVerificationCodeInput
 import com.nativelap.heartguard.view.component.password.PasswordInputField
+import com.nativelap.heartguard.designsystem.R as DesignSystemR
 
 /** 이메일 인증코드와 Team 계정 가입 정보를 입력받는다. */
 @Composable
@@ -155,7 +156,7 @@ internal fun AuthSignUpScreen(
                 if (!isSubmitting && !isSendingEmailCode) {
                     WithdrawTopBar(
                         title = stringResource(R.string.auth_signup_title),
-                        backContentDescription = stringResource(R.string.common_back_description),
+                        backContentDescription = stringResource(DesignSystemR.string.common_back_description),
                         onBackClick = {
                             if (step == SIGN_UP_EMAIL_STEP) {
                                 onEvent(AuthSignUpScreenEvent.LoginClicked)

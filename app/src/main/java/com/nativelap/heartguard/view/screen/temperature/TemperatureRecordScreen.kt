@@ -30,6 +30,7 @@ import com.nativelap.heartguard.view.component.temperature.RecordSaveButton
 import com.nativelap.heartguard.view.component.temperature.TemperatureRecordCard
 import com.nativelap.heartguard.view.component.temperature.TemperatureScreenIntro
 import com.nativelap.heartguard.view.component.temperature.TemperatureSummaryCard
+import com.nativelap.heartguard.designsystem.R as DesignSystemR
 
 /** Figma 06_온도계 기록 입력 / 13_온도계미설치_체크됨 화면이다.
  * 상단에 현장 현재 온도를, 아래에 "온도계 데이터 직접 입력" 카드와 현장 사진 진입 행을 두고, 저장 버튼은 하단에 고정한다.
@@ -85,8 +86,8 @@ fun TemperatureRecordScreen(
                 verticalArrangement = Arrangement.spacedBy(HeartGuardSpacing.Section),
             ) {
                 HeartGuardBackHeader(
-                    title = stringResource(R.string.brand_name),
-                    notificationPainter = painterResource(R.drawable.notification_bell),
+                    title = stringResource(DesignSystemR.string.brand_name),
+                    notificationPainter = painterResource(DesignSystemR.drawable.notification_bell),
                     onBackClick = onBackClick,
                     onNotificationClick = onNotificationClick,
                 )

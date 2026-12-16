@@ -15,12 +15,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
-import com.nativelap.heartguard.R
 import com.nativelap.heartguard.ui.theme.HeartGuardComponentSize
 import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
+import com.nativelap.heartguard.designsystem.R as DesignSystemR
 
 /** 내 정보 수정 화면에서 편집할 수 없는 값(회사명·이메일)을 입력칸 모양으로 보여준다.
  * [value]가 null이면 서버가 제공하지 않은 값이므로 "--"를 표시한다.
@@ -61,7 +61,7 @@ fun ProfileReadOnlyField(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = value ?: stringResource(R.string.common_empty_value),
+                    text = value ?: stringResource(DesignSystemR.string.common_empty_value),
                     modifier = Modifier.weight(1f),
                     color =
                         if (isDisabled) {

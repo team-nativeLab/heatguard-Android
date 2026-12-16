@@ -36,6 +36,7 @@ import com.nativelap.heartguard.viewmodel.profile.ProfileEditUiState
 import com.nativelap.heartguard.viewmodel.profile.ProfileLoadState
 import com.nativelap.heartguard.viewmodel.profile.ProfilePhotoSaveError
 import com.nativelap.heartguard.viewmodel.profile.ProfileSaveError
+import com.nativelap.heartguard.designsystem.R as DesignSystemR
 
 /** Figma 24_내정보수정 화면이다. 이름·이메일은 작업자 정보 조회(GET /auth/team/me) 값이고 이름만 수정할 수 있다.
  * 회사명은 서버가 제공하지 않아 "--"로 표시한다. "비밀번호 변경" 행은 비밀번호 변경 화면(Figma 26)으로 이동한다.
@@ -69,7 +70,7 @@ fun ProfileEditScreen(
         ) {
             WithdrawTopBar(
                 title = stringResource(R.string.profile_title),
-                backContentDescription = stringResource(R.string.common_back_description),
+                backContentDescription = stringResource(DesignSystemR.string.common_back_description),
                 onBackClick = { onEvent(ProfileEditScreenEvent.BackClicked) },
             )
 

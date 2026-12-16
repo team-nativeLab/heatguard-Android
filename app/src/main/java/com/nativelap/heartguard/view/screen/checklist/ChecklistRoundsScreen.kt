@@ -73,6 +73,7 @@ import com.nativelap.heartguard.viewmodel.checklist.ChecklistRoundsUiState
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import com.nativelap.heartguard.designsystem.R as DesignSystemR
 
 @Composable
 @OptIn(ExperimentalMaterial3Api::class)
@@ -153,7 +154,7 @@ internal fun ChecklistRoundDetailScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Text(stringResource(R.string.checklist_load_failure))
-                    Button(onClick = onRetryClick) { Text(stringResource(R.string.common_retry)) }
+                    Button(onClick = onRetryClick) { Text(stringResource(DesignSystemR.string.common_retry)) }
                 }
             }
 
@@ -219,7 +220,11 @@ internal fun ChecklistRoundDetailScreen(
                         }
                     }
                     if (uiState.hasDetailLoadError) {
-                        item { TextButton(onClick = onRetryClick) { Text(stringResource(R.string.common_retry)) } }
+                        item {
+                            TextButton(
+                                onClick = onRetryClick,
+                            ) { Text(stringResource(DesignSystemR.string.common_retry)) }
+                        }
                     }
                 }
             }
@@ -387,12 +392,14 @@ private fun ChecklistRoundDetailSummary(
                             stringResource(R.string.checklist_overview_load_failure),
                             color = MaterialTheme.extraColors.secondaryText,
                         )
-                        TextButton(onClick = onRetryRoundsClick) { Text(stringResource(R.string.common_retry)) }
+                        TextButton(
+                            onClick = onRetryRoundsClick,
+                        ) { Text(stringResource(DesignSystemR.string.common_retry)) }
                     }
                 }
 
                 else -> {
-                    TextButton(onClick = onRetryRoundsClick) { Text(stringResource(R.string.common_retry)) }
+                    TextButton(onClick = onRetryRoundsClick) { Text(stringResource(DesignSystemR.string.common_retry)) }
                 }
             }
         }

@@ -30,6 +30,7 @@ import com.nativelap.heartguard.view.component.temperature.RecordSaveButton
 import com.nativelap.heartguard.viewmodel.password.PasswordChangeError
 import com.nativelap.heartguard.viewmodel.password.PasswordChangeScreenEvent
 import com.nativelap.heartguard.viewmodel.password.PasswordChangeUiState
+import com.nativelap.heartguard.designsystem.R as DesignSystemR
 
 /** Figma 26_비밀번호변경(기본)·27(확인 불일치)·28(입력 완료) 화면이다. 입력 규칙과 확인 일치를 즉시 안내하고,
  * 모두 충족할 때만 "변경하기"를 활성화한다. 서버 오류(현재 비밀번호 불일치 등)는 해당 입력칸 아래에 표시한다. */
@@ -60,7 +61,7 @@ fun PasswordChangeScreen(
         ) {
             WithdrawTopBar(
                 title = stringResource(R.string.password_change_title),
-                backContentDescription = stringResource(R.string.common_back_description),
+                backContentDescription = stringResource(DesignSystemR.string.common_back_description),
                 onBackClick = { onEvent(PasswordChangeScreenEvent.BackClicked) },
             )
 

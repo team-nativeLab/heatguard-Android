@@ -46,6 +46,7 @@ import com.nativelap.heartguard.view.component.home.HomeCheckTimeline
 import com.nativelap.heartguard.view.component.home.HomeContactCard
 import com.nativelap.heartguard.view.component.home.WeatherStatusCard
 import com.nativelap.heartguard.view.component.temperature.RecordSaveButton
+import com.nativelap.heartguard.designsystem.R as DesignSystemR
 
 /** Figma 홈 리디자인의 날씨, 점검, 연락처, 추가 기록 영역을 하나의 화면으로 조립한다. */
 @Composable
@@ -131,9 +132,9 @@ fun HomeScreen(
                 ) {
                     item {
                         HeartGuardHeader(
-                            title = stringResource(R.string.brand_name),
+                            title = stringResource(DesignSystemR.string.brand_name),
                             menuPainter = painterResource(R.drawable.menu_hamburger),
-                            notificationPainter = painterResource(R.drawable.notification_bell),
+                            notificationPainter = painterResource(DesignSystemR.drawable.notification_bell),
                             hasUnreadNotifications = hasUnreadNotifications,
                             onMenuClick = onMenuClick,
                             onNotificationClick = onNotificationClick,

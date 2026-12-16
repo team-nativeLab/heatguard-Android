@@ -16,6 +16,7 @@ import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
+import com.nativelap.heartguard.designsystem.R as DesignSystemR
 
 /** 문의 처리 상태 배지다(Figma 25). 답변 완료는 초록, 답변 대기는 주황, 종료·알 수 없음은 회색이다. */
 @Composable
@@ -45,7 +46,7 @@ fun InquiryStatusBadge(
             InquiryStatus.OPEN -> stringResource(R.string.inquiry_status_open)
             InquiryStatus.ANSWERED -> stringResource(R.string.inquiry_status_answered)
             InquiryStatus.CLOSED -> stringResource(R.string.inquiry_status_closed)
-            InquiryStatus.UNKNOWN -> stringResource(R.string.common_empty_value)
+            InquiryStatus.UNKNOWN -> stringResource(DesignSystemR.string.common_empty_value)
         }
 
     Surface(

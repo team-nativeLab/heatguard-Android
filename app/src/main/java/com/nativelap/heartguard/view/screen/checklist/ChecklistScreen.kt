@@ -57,6 +57,7 @@ import com.nativelap.heartguard.viewmodel.checklist.ChecklistUiState
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import com.nativelap.heartguard.designsystem.R as DesignSystemR
 
 internal sealed interface ChecklistScreenEvent {
     data object BackClicked : ChecklistScreenEvent
@@ -199,7 +200,7 @@ internal fun ChecklistScreen(
                                     style = MaterialTheme.typography.bodySmall,
                                 )
                                 Button(onClick = { onEvent(ChecklistScreenEvent.RetryClicked) }) {
-                                    Text(text = stringResource(R.string.common_retry))
+                                    Text(text = stringResource(DesignSystemR.string.common_retry))
                                 }
                             }
                         }
@@ -218,7 +219,7 @@ internal fun ChecklistScreen(
                                             style = MaterialTheme.typography.bodySmall,
                                         )
                                         Button(onClick = { onEvent(ChecklistScreenEvent.RetryClicked) }) {
-                                            Text(text = stringResource(R.string.common_retry))
+                                            Text(text = stringResource(DesignSystemR.string.common_retry))
                                         }
                                     }
                                 }

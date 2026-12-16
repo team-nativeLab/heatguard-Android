@@ -8,6 +8,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.nativelap.heartguard.R
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
+import com.nativelap.heartguard.designsystem.R as DesignSystemR
 
 /** 좌우 액션 영역을 먼저 확보한 뒤 남은 폭에 제목을 배치하는 현장앱 헤더다. */
 @Composable
@@ -25,7 +26,7 @@ fun HeartGuardHeader(
         leadingAction = {
             HeartGuardHeaderActionButton(
                 iconPainter = menuPainter,
-                iconContentDescription = stringResource(R.string.common_menu),
+                iconContentDescription = stringResource(DesignSystemR.string.common_menu),
                 onClick = onMenuClick,
             )
         },
@@ -41,9 +42,9 @@ fun HeartGuardHeader(
 private fun HeartGuardHeaderPreview() {
     HeartGuardTheme {
         HeartGuardHeader(
-            title = stringResource(R.string.brand_name),
+            title = stringResource(DesignSystemR.string.brand_name),
             menuPainter = painterResource(R.drawable.menu_hamburger),
-            notificationPainter = painterResource(R.drawable.notification_bell),
+            notificationPainter = painterResource(DesignSystemR.drawable.notification_bell),
             onMenuClick = {},
             onNotificationClick = {},
         )

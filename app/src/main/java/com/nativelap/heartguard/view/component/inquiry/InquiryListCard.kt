@@ -32,6 +32,7 @@ import java.time.OffsetDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import com.nativelap.heartguard.designsystem.R as DesignSystemR
 
 /** 내 문의 목록 카드다(Figma 25). 문의마다 상태 배지·제목·등록일을 보여준다.
  * 문의 상세 화면은 이번 범위가 아니어서 항목은 눌리지 않고 화살표도 두지 않는다. 등록일은 한국 시간으로 표시한다. */
@@ -95,7 +96,7 @@ fun InquiryListCard(
                             inquirySummary.createdAt
                                 ?.atZoneSameInstant(KOREA_ZONE)
                                 ?.format(dateFormatter)
-                                ?: stringResource(R.string.common_empty_value),
+                                ?: stringResource(DesignSystemR.string.common_empty_value),
                         color = MaterialTheme.extraColors.secondaryText,
                         style = MaterialTheme.typography.bodySmall,
                     )

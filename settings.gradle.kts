@@ -23,4 +23,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "HeartGuard"
-include(":app", ":core", ":domain", ":data")
+include(":app", ":core", ":core:designsystem", ":domain", ":data")

@@ -137,16 +137,17 @@ PRD 문서는 저장소에 없습니다. 사용자 확인에 따라 기존 READM
 | 빌드 | Gradle (Kotlin DSL), Version Catalog, AGP 9.2.1 |
 | minSdk / targetSdk / compileSdk | 34 / 37 / 37 |
 
-Hilt와 Retrofit/OkHttp를 사용합니다. `core/di`, `core/network`, `core/session`에는 DI 모듈, Retrofit 서비스 생성 팩토리(`ApiRetrofitFactory`), 공통 API 결과 타입(`ApiResult`/`ApiError`), 세션 관리가 있습니다. `domain`과 `data`에는 로그인·로그아웃, 내 정보·비밀번호, 홈, 사진 업로드·기록 저장, 기록 내역, 긴급 호출, 문의, 회원탈퇴 기능의 UseCase·Repository·RemoteDataSource 흐름이 있습니다. 화면 상태는 `viewmodel`에 있습니다. 관계형 로컬 DB(Room)는 없으며, 위치 날씨 최신 1건은 DataStore Preferences에 위치·서버 시각과 함께 저장하고, 결과 불명 기록 제출 표식은 Android `AtomicFile`로 별도 영속화합니다.
+Hilt와 Retrofit/OkHttp를 사용합니다. `:core:designsystem`에는 공용 Compose 테마·UI가 있습니다. `:core`의 `core/di`, `core/network`, `core/session`에는 DI 모듈, Retrofit 서비스 생성 팩토리(`ApiRetrofitFactory`), 공통 API 결과 타입(`ApiResult`/`ApiError`), 세션 관리가 있습니다. `domain`과 `data`에는 로그인·로그아웃, 내 정보·비밀번호, 홈, 사진 업로드·기록 저장, 기록 내역, 긴급 호출, 문의, 회원탈퇴 기능의 UseCase·Repository·RemoteDataSource 흐름이 있습니다. 화면 상태는 `viewmodel`에 있습니다. 관계형 로컬 DB(Room)는 없으며, 위치 날씨 최신 1건은 DataStore Preferences에 위치·서버 시각과 함께 저장하고, 결과 불명 기록 제출 표식은 Android `AtomicFile`로 별도 영속화합니다.
 
 ## 아키텍처
-`AGENTS.md`가 안내하는 Presentation/Domain/Data/Core 책임을 `:app`, `:domain`, `:data`, `:core` Gradle 모듈로 나눕니다. 기존 Kotlin 패키지명과 화면·API 흐름은 유지합니다. Compose Route/Screen이 ViewModel의 상태와 이벤트를 연결하고, ViewModel은 UseCase를 호출합니다. Repository 구현은 RemoteDataSource를 통해 Retrofit API와 사진 파일 업로드를 처리하고, 기록 제출 표식은 LocalDataSource를 통해 처리합니다. `RecordDataModule`이 제출 Repository와 LocalDataSource 인터페이스를 Hilt로 연결하며, 로컬 파일 접근은 Application Context에서 얻은 경로·IO dispatcher·Singleton Mutex를 사용합니다.
+`AGENTS.md`가 안내하는 Presentation/Domain/Data/Core 책임을 `:app`, `:domain`, `:data`, `:core`, `:core:designsystem` Gradle 모듈로 나눕니다. 기존 Kotlin 패키지명과 화면·API 흐름은 유지합니다. Compose Route/Screen이 ViewModel의 상태와 이벤트를 연결하고, ViewModel은 UseCase를 호출합니다. Repository 구현은 RemoteDataSource를 통해 Retrofit API와 사진 파일 업로드를 처리하고, 기록 제출 표식은 LocalDataSource를 통해 처리합니다. `RecordDataModule`이 제출 Repository와 LocalDataSource 인터페이스를 Hilt로 연결하며, 로컬 파일 접근은 Application Context에서 얻은 경로·IO dispatcher·Singleton Mutex를 사용합니다.
 
 모듈 간 컴파일 의존성은 다음과 같습니다. `:app`은 Hilt 조립을 위해 `:data`도 포함하지만, ViewModel은 기존처럼 UseCase와 Domain 계약을 사용합니다. `:domain`은 기존 사진 모델의 Android `Uri` 계약을 유지하기 위해 Android Library로 구성합니다.
 
 ```text
 :app ──▶ :domain ──▶ :core
   ├────▶ :data ────▶ :domain, :core
+  ├────▶ :core:designsystem ──▶ :core
   └────▶ :core
 ```
 
@@ -160,9 +161,11 @@ view/
 └── component/   # 화면별 재사용 Composable (account, auth, emergency, feedback, history, home, inquiry, menu, photo, profile, temperature 등)
 viewmodel/       # account / auth / emergency / history / home / inquiry / menu / password / profile / record 상태와 이벤트
 navigation/      # HeartGuardDestination(Navigation3 목적지), HeartGuardNavHost, 커스텀 SceneStrategy
-core/component/  # 다이얼로그 배경 블러 등 공통 UI 유틸
-core/util/       # 사진 파일·촬영 URI·전화 앱 실행 유틸
+
+:core:designsystem
 ui/theme/        # Theme, Shapes, Type, Dimension
+view/component/  # 공용 Compose UI
+core/component/  # 다이얼로그 배경 블러·사진 촬영 UI
 
 :domain
 domain/          # 모델, Repository 계약, UseCase
@@ -174,6 +177,8 @@ data/            # DTO·Mapper·RemoteDataSource·Repository 구현, record/loca
 core/di/         # 공통 Hilt 모듈·dispatcher
 core/network/    # Retrofit·OkHttp, API 결과 및 인증 처리
 core/session/    # 세션 상태와 Keystore 기반 토큰 저장
+core/location/   # 현재 위치 제공자 및 Hilt 연결
+core/util/       # 사진 파일·촬영 URI·프로필 사진 캐시
 ```
 
 사진 Route에서 카메라 또는 앨범 출처를 선택합니다. 시스템 카메라 촬영 결과와 Photo Picker URI는 기록 종류별 목록을 보유한 공유 `RecordDraftViewModel`에 추가됩니다. 저장 버튼은 사진 1~2장을 업로드(URL 발급 → PUT)한 뒤 받은 `objectKey`로 `/api/v1/team/records`에 기록을 제출하며 `measuredAt`에는 첫 저장 버튼 시각을 사용하며, 같은 제출의 명확한 실패 후 재시도에서도 제출 ID와 해당 시각을 유지합니다.
@@ -182,19 +187,8 @@ core/session/    # 세션 상태와 Keystore 기반 토큰 저장
 ```text
 HeartGuard/
 ├── app/                      # Android Application: 진입점, UI, Navigation, ViewModel
-│   └── src/
-│       └── main/
-│           ├── java/com/nativelap/heartguard/
-│           │   ├── MainActivity.kt
-│           │   ├── navigation/
-│           │   ├── ui/theme/
-│           │   ├── core/      # component / util
-│           │   ├── viewmodel/
-│           │   └── view/      # route / screen / component
-│           ├── assets/licenses/pretendard/
-│           └── res/
-├── core/                     # Android Library: 공통 네트워크·세션·DI
-│   └── src/main/java/com/nativelap/heartguard/core/
+├── core/                     # Android Library: 네트워크·세션·DI·위치·파일 유틸
+│   └── designsystem/          # 공용 Compose 테마와 UI
 ├── domain/                   # Android Library: 모델·Repository 계약·UseCase
 │   └── src/main/java/com/nativelap/heartguard/domain/
 ├── data/                     # Android Library: API·Repository·로컬 저장 구현
@@ -202,7 +196,7 @@ HeartGuard/
 ├── .agents/skills/           # 이 저장소 계열 공통 개발 규칙
 ├── AGENTS.md                 # 저장소 공통 에이전트 계약
 ├── gradle/libs.versions.toml  # 의존성 버전 카탈로그
-└── settings.gradle.kts       # :app, :core, :domain, :data
+└── settings.gradle.kts       # :app, :core, :core:designsystem, :domain, :data
 ```
 
 ## 시작하기

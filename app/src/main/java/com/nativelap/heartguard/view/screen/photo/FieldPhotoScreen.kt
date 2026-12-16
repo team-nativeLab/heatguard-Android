@@ -32,6 +32,7 @@ import com.nativelap.heartguard.view.component.photo.SelectedPhotoGrid
 import com.nativelap.heartguard.view.component.temperature.RecordSaveButton
 import com.nativelap.heartguard.view.component.temperature.TemperatureInputSummaryCard
 import com.nativelap.heartguard.view.component.temperature.TemperatureRecordCard
+import com.nativelap.heartguard.designsystem.R as DesignSystemR
 
 /** Figma 14_현장사진_촬영전 / 15_저장전_확인알림 화면이다.
  * 14: 촬영 전에는 빈 사진 미리보기, 고른 뒤에는 사진 목록과 직접 입력한 온도계 값 요약을 보여준다.
@@ -83,8 +84,8 @@ fun FieldPhotoScreen(
                 verticalArrangement = Arrangement.spacedBy(HeartGuardSpacing.Section),
             ) {
                 HeartGuardBackHeader(
-                    title = stringResource(R.string.brand_name),
-                    notificationPainter = painterResource(R.drawable.notification_bell),
+                    title = stringResource(DesignSystemR.string.brand_name),
+                    notificationPainter = painterResource(DesignSystemR.drawable.notification_bell),
                     onBackClick = onBackClick,
                     onNotificationClick = onNotificationClick,
                 )

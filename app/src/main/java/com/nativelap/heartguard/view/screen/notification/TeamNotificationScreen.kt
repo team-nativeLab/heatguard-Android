@@ -76,6 +76,7 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import com.nativelap.heartguard.designsystem.R as DesignSystemR
 
 @Composable
 fun TeamNotificationScreen(
@@ -108,7 +109,7 @@ fun TeamNotificationScreen(
             Box(modifier = Modifier.fillMaxWidth()) {
                 WithdrawTopBar(
                     title = stringResource(R.string.notification_title),
-                    backContentDescription = stringResource(R.string.common_back_description),
+                    backContentDescription = stringResource(DesignSystemR.string.common_back_description),
                     onBackClick = { onEvent(TeamNotificationScreenEvent.BackClicked) },
                 )
 
@@ -150,7 +151,7 @@ fun TeamNotificationScreen(
                         style = MaterialTheme.typography.bodySmall,
                     )
                     TextButton(onClick = { onEvent(TeamNotificationScreenEvent.RetryRefresh) }) {
-                        Text(text = stringResource(R.string.common_retry))
+                        Text(text = stringResource(DesignSystemR.string.common_retry))
                     }
                 }
             }
@@ -442,7 +443,7 @@ private fun NotificationRow(
                 NotificationType.UNKNOWN,
                 -> {
                     Image(
-                        painter = painterResource(R.drawable.notification_bell),
+                        painter = painterResource(DesignSystemR.drawable.notification_bell),
                         contentDescription = null,
                         modifier = Modifier.size(HeartGuardIconSize.Navigation),
                     )
@@ -464,7 +465,7 @@ private fun NotificationRow(
                 notification.createdAt
                     ?.atZoneSameInstant(KOREA_ZONE)
                     ?.format(NOTIFICATION_TIME_FORMATTER)
-                    ?: stringResource(R.string.common_empty_value),
+                    ?: stringResource(DesignSystemR.string.common_empty_value),
             color = MaterialTheme.extraColors.notificationMeta,
             style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
         )
@@ -576,7 +577,7 @@ private fun NotificationLoadError(
             textAlign = TextAlign.Center,
         )
         TextButton(onClick = onRetryClick) {
-            Text(text = stringResource(R.string.common_retry))
+            Text(text = stringResource(DesignSystemR.string.common_retry))
         }
     }
 }

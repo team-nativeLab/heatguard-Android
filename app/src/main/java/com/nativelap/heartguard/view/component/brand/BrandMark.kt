@@ -12,6 +12,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.nativelap.heartguard.R
 import com.nativelap.heartguard.ui.theme.HeartGuardIconSize
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
+import com.nativelap.heartguard.designsystem.R as DesignSystemR
 
 /** 로그인·인트로 화면에서 브랜드 이미지를 Figma의 표시 크기로 노출한다. */
 @Composable
@@ -34,7 +35,7 @@ private fun BrandMarkPreview() {
     HeartGuardTheme {
         BrandMark(
             brandPainter = painterResource(R.drawable.heart_guard_logo),
-            contentDescription = stringResource(R.string.brand_name),
+            contentDescription = stringResource(DesignSystemR.string.brand_name),
         )
     }
 }
