@@ -53,6 +53,7 @@ import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
+import com.nativelap.heartguard.designsystem.R as DesignSystemR
 
 private val HOME_TIMELINE_ITEM_MIN_WIDTH = 48.dp
 private const val HOME_TIMELINE_LABEL_SEPARATOR = "\u0000"
@@ -135,7 +136,7 @@ fun HomeCheckTimeline(
                         style = MaterialTheme.typography.labelMedium,
                     )
                     Text(
-                        text = stringResource(R.string.common_chevron_right),
+                        text = stringResource(DesignSystemR.string.common_chevron_right),
                         color = MaterialTheme.colorScheme.primary,
                         style = MaterialTheme.typography.titleMedium,
                     )

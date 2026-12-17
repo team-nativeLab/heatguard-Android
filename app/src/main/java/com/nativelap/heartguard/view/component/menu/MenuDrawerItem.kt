@@ -25,6 +25,7 @@ import com.nativelap.heartguard.ui.theme.HeartGuardFontSize
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
+import com.nativelap.heartguard.designsystem.R as DesignSystemR
 
 /** 메뉴 드로어의 한 줄 항목이다. [showsChevron]이 true면 다른 화면으로 이동하는 항목임을 오른쪽 "›"로 표시한다. */
 @Composable
@@ -74,7 +75,7 @@ fun MenuDrawerItem(
 
         if (showsChevron) {
             Text(
-                text = stringResource(R.string.common_chevron_right),
+                text = stringResource(DesignSystemR.string.common_chevron_right),
                 modifier = Modifier.clearAndSetSemantics {},
                 color = MaterialTheme.extraColors.tertiaryText,
                 style = MaterialTheme.typography.titleMedium,

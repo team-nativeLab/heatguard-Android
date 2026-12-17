@@ -32,6 +32,7 @@ import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.view.component.HeartGuardTimeWheelPicker
 import java.time.LocalTime
 import java.time.ZoneId
+import com.nativelap.heartguard.designsystem.R as DesignSystemR
 
 @Composable
 fun RestTimePickerDialog(
@@ -90,14 +91,14 @@ fun RestTimePickerDialog(
                         horizontalArrangement = Arrangement.spacedBy(HeartGuardSpacing.Compact, Alignment.End),
                     ) {
                         TextButton(onClick = onDismiss) {
-                            Text(stringResource(R.string.common_cancel))
+                            Text(stringResource(DesignSystemR.string.common_cancel))
                         }
                         TextButton(
                             onClick = {
                                 onConfirm(LocalTime.of(selectedHour, selectedMinute))
                             },
                         ) {
-                            Text(stringResource(R.string.common_confirm))
+                            Text(stringResource(DesignSystemR.string.common_confirm))
                         }
                     }
                 }

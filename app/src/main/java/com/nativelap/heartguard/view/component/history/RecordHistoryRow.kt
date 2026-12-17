@@ -29,6 +29,7 @@ import com.nativelap.heartguard.view.component.valueOrEmptyText
 import com.nativelap.heartguard.viewmodel.toDisplayNumber
 import java.time.OffsetDateTime
 import java.time.format.DateTimeFormatter
+import com.nativelap.heartguard.designsystem.R as DesignSystemR
 
 /** 기록 내역 목록의 기록 한 줄이다(Figma 20). 부제는 기록 당시 작업 위치에 유형별 값을 붙인다.
  * 목록 응답에는 사진 URL이 없어 썸네일 없이 표시한다. */
@@ -75,7 +76,7 @@ fun RecordHistoryRow(
                 style = MaterialTheme.typography.bodySmall,
             )
             Text(
-                text = stringResource(R.string.common_chevron_right),
+                text = stringResource(DesignSystemR.string.common_chevron_right),
                 color = MaterialTheme.extraColors.tertiaryText,
                 style = MaterialTheme.typography.titleMedium,
             )

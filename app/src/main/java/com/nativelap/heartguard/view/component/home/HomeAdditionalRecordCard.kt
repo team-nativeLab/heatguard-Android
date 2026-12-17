@@ -30,6 +30,7 @@ import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
+import com.nativelap.heartguard.designsystem.R as DesignSystemR
 
 /** 현장 사진·기록 내역처럼 추가 기록으로 이동하는 한 줄 카드를 표현한다. */
 @Composable
@@ -81,7 +82,7 @@ fun HomeAdditionalRecordCard(
                 )
             }
             Text(
-                text = stringResource(R.string.common_chevron_right),
+                text = stringResource(DesignSystemR.string.common_chevron_right),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 style = MaterialTheme.typography.titleMedium,
             )

@@ -27,6 +27,7 @@ import com.nativelap.heartguard.ui.theme.extraColors
 import com.nativelap.heartguard.view.component.RecordType
 import java.time.OffsetDateTime
 import java.time.format.DateTimeFormatter
+import com.nativelap.heartguard.designsystem.R as DesignSystemR
 
 /** 현재 세션에서 임시 보관한 초안을 기록 목록에 표시한다. */
 @Composable
@@ -101,7 +102,7 @@ fun RecordHistoryTemporaryDraftRow(
                 style = MaterialTheme.typography.bodySmall,
             )
             Text(
-                text = stringResource(R.string.common_chevron_right),
+                text = stringResource(DesignSystemR.string.common_chevron_right),
                 color = MaterialTheme.extraColors.tertiaryText,
                 style = MaterialTheme.typography.titleMedium,
             )

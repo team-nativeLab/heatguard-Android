@@ -17,6 +17,7 @@ import com.nativelap.heartguard.ui.theme.HeartGuardComponentSize
 import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
+import com.nativelap.heartguard.designsystem.R as DesignSystemR
 
 /** 선택 상태에 따라 활성화 여부가 달라지는 기록 유형 확인 버튼이다. */
 @Composable
@@ -57,7 +58,7 @@ fun RecordTypeConfirmButton(
 private fun RecordTypeConfirmButtonPreview() {
     HeartGuardTheme {
         RecordTypeConfirmButton(
-            title = stringResource(R.string.common_confirm),
+            title = stringResource(DesignSystemR.string.common_confirm),
             isEnabled = true,
             onClick = {},
         )

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<string name="app_account_site_selected">선택됨</string>
+
+<string name="app_account_site_selected_action_description">%1$s, %2$s, 선택됨.</string>
+
+<string name="app_account_site_selecting">선택 중…</string>
+
+<string name="app_account_site_selection_error">현장을 선택하지 못했습니다.</string>
+
+<string name="app_account_site_unlink_cancel">취소</string>
+
+<string name="app_account_site_unlink_confirm">해제</string>
+
+<string name="app_account_site_unlink_dialog_message">해제하면 이 현장에 접근할 수 없습니다.</string>
+
+<string name="app_account_site_unlink_dialog_title">현장을 해제할까요?</string>
+
+<string name="app_account_site_unlink_error">연동 해제를 완료하지 못했습니다. 현장 목록을 확인하고 다시 시도해주세요.</string>
+
+<string name="app_account_site_unlinking">해제 중…</string>
+
+<string name="app_account_site_unlinking_action_description">%1$s, %2$s, 소속 해제 요청 중.</string>
+
+<string name="app_account_site_unselected_action_description">%1$s, %2$s, 선택되지 않은 팀. 누르면 선택됩니다.</string>
+
+<string name="app_account_sites_error">현장 목록을 불러오지 못했습니다.</string>
+
+
+
+
+<string name="team_site_selection_empty">연동한 현장이 없어요</string>
+
+<string name="team_site_selection_loading">현장 정보를 불러오는 중입니다.</string>
+
+<string name="team_site_selection_title">내 현장 목록</string>
+
+<string name="team_site_selection_unselected_badge">선택 안됨</string>
+
+</resources>

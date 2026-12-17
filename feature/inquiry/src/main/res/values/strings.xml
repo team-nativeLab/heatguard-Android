@@ -1,0 +1,75 @@
+<resources>
+
+
+    <string name="inquiry_access_denied">문의 기능을 이용할 수 있는 계정인지 확인해 주세요.</string>
+
+    <string name="inquiry_content">내용</string>
+
+    <string name="inquiry_content_limit">%1$d / 500</string>
+
+    <string name="inquiry_content_placeholder">궁금한 점이나 불편한 점을 자세히 적어주세요</string>
+
+    <string name="inquiry_date_format">yyyy.MM.dd</string>
+
+    <string name="inquiry_list_check_required">먼저 내 문의 목록을 불러온 뒤 등록해 주세요.</string>
+
+    <string name="inquiry_list_checking">내 문의 목록을 확인하고 있어요. 확인이 끝나면 등록할 수 있어요.</string>
+
+    <string name="inquiry_list_count_format">%1$d건</string>
+
+    <string name="inquiry_list_description">등록한 문의와 답변을 여기서 확인할 수 있어요</string>
+
+    <string name="inquiry_list_empty">아직 등록한 문의가 없어요</string>
+
+    <string name="inquiry_list_load_failure_title">문의 목록을 불러오지 못했어요</string>
+
+    <string name="inquiry_local_storage_error">문의 등록 상태를 안전하게 확인할 수 없어요. 내 문의 목록을 새로고침해 주세요.</string>
+
+    <string name="inquiry_login_required">문의 기능은 로그인 후 이용할 수 있어요. 로그인해 주세요.</string>
+
+    <string name="inquiry_my_list">내 문의 목록</string>
+
+    <string name="inquiry_network_error">네트워크 연결을 확인한 뒤 다시 시도해 주세요.</string>
+
+    <string name="inquiry_register">문의 등록하기</string>
+
+    <string name="inquiry_register_description">궁금한 점이나 불편한 점을 남겨주세요</string>
+
+    <string name="inquiry_register_title">문의 등록</string>
+
+    <string name="inquiry_reply_note">답변은 등록한 이메일과 문의 목록에서 확인할 수 있어요</string>
+
+    <string name="inquiry_request_rejected">문의 내용을 확인한 뒤 다시 시도해 주세요.</string>
+
+    <string name="inquiry_response_error">서버 응답을 확인하지 못했어요. 문의 목록을 확인해 주세요.</string>
+
+    <string name="inquiry_server_error">서버에서 처리하지 못했어요. 잠시 후 다시 시도해 주세요.</string>
+
+    <string name="inquiry_status_answered">답변 완료</string>
+
+    <string name="inquiry_status_closed">종료</string>
+
+    <string name="inquiry_status_open">답변 대기</string>
+
+    <string name="inquiry_subject">제목</string>
+
+    <string name="inquiry_subject_placeholder">제목을 입력해주세요</string>
+
+    <string name="inquiry_submission_check_action">내 문의 목록에서 등록 여부 확인</string>
+
+    <string name="inquiry_submission_check_required">등록 결과를 확인할 때까지 다시 제출할 수 없어요.</string>
+
+    <string name="inquiry_submission_found">문의가 등록된 것을 확인했어요.</string>
+
+    <string name="inquiry_submission_not_found">목록에서 등록된 문의를 찾지 못했어요. 다시 제출할 수 있어요.</string>
+
+    <string name="inquiry_submit">문의 등록</string>
+
+    <string name="inquiry_submitting">문의를 등록하고 있습니다.</string>
+
+    <string name="inquiry_title">문의하기</string>
+
+    <string name="inquiry_unknown_error">문의를 처리하지 못했어요. 다시 시도해 주세요.</string>
+
+
+</resources>

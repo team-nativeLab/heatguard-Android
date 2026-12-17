@@ -50,7 +50,7 @@ PRD 문서는 저장소에 없습니다. 사용자 확인에 따라 기존 READM
 ## 반응형 UI 진행 상태
 홈, 프로필 수정, 문의, 알림, 기록 내역, 긴급 호출·호출 중, 사진 종류 선택, 온도 기록, 저장 성공·실패, 탈퇴 안내·완료 화면에는 최대 600dp 중앙 콘텐츠 래퍼와 하단 동작 폭 제한을 적용했습니다. 로그인은 폼의 실제 높이에 따라 상단 여백을 줄이고 상태바·내비게이션 바·키보드 여백을 처리합니다. 키보드가 없을 때는 폼을 스크롤하고 하단 로그인 동작을 유지하며, 키보드가 열리면 폼과 하단 동작을 함께 스크롤해 짧은 높이에서도 입력칸을 확인할 수 있도록 합니다. 탈퇴 확인의 안내 문구는 별도 스크롤 영역을 제공합니다. 로그인 입력 영역, 알림 빈 상태, 탈퇴 완료 본문은 작은 화면에서 스크롤됩니다. 사진 촬영 안내는 앱 화면에서 제공하며 촬영은 시스템 카메라 앱으로 전환합니다. 2026-10-01 에뮬레이터에서 로그인 393×582dp 잘림 수정과 실제 IME 표시를 캡처로 확인했습니다. 확대 글꼴·탈퇴 화면의 넓은 폭·스크롤은 과거 계측 테스트로 검증했으나, 테스트 소스 제거 후 자동으로 재현할 수 없습니다. 저장 결과 제목·메시지·요약·버튼은 확대 글꼴에 맞춰 높이가 늘어나고, 메뉴는 짧은 화면에서 스크롤됩니다. 시트 본문도 최대 600dp로 제한하며 온도계 수동 입력 스위치에 접근성 이름을 연결했습니다. 저장 결과의 긴 요약·가로 오류 화면, 메뉴 스크롤, 태블릿 중앙 정렬과 스위치 semantics는 당시 계측 테스트로 확인했습니다. 이 결과는 역사적 기록이며 현재 자동 검증은 제공하지 않습니다. 모든 작업자 프레임의 인증된 화면과 기기 크기별 시각 비교는 아직 완료되지 않았습니다.
 
-로그인 브랜드 이미지는 사용자 제공 투명 PNG를 픽셀 동일성을 확인한 무손실 WebP로 변환해 `app/src/main/res/drawable-nodpi/heart_guard_logo.webp`로 사용합니다. `BrandMark`는 80dp 영역에서 `ContentScale.Fit`으로 원본 비율을 유지합니다. 설치한 앱의 로그인 화면에서 PNG 표시를 시각 확인했으며 [검증 보고서](docs/verification/2026-10-04-functional-regression.md)에 캡처를 보관했습니다. 호출 취소 버튼에는 1dp 테두리와 surface 배경을 적용했습니다.
+로그인 브랜드 이미지는 사용자 제공 투명 PNG를 픽셀 동일성을 확인한 무손실 WebP로 변환해 `feature/auth/src/main/res/drawable-nodpi/heart_guard_logo.webp`로 사용합니다. `BrandMark`는 80dp 영역에서 `ContentScale.Fit`으로 원본 비율을 유지합니다. 설치한 앱의 로그인 화면에서 PNG 표시를 시각 확인했으며 [검증 보고서](docs/verification/2026-10-04-functional-regression.md)에 캡처를 보관했습니다. 호출 취소 버튼에는 1dp 테두리와 surface 배경을 적용했습니다.
 
 ## 서버 API 계약 현황
 2026-10-27 기준 서버 API 명세 v0.1의 추가 요구사항 PR #32는 머지되어 테스트 서버에 배포됐습니다. 배포 후 서버 상태 확인은 200 UP이었지만, 이는 모든 API의 Android 연동이나 실환경 검증 완료를 뜻하지 않습니다. 특히 프로필 사진 API는 배포됐으나 S3 업로드가 `403 InvalidAccessKeyId`로 실패해 실제 업로드·확정·조회 검증이 남아 있습니다. 이메일 발송의 실환경 전달 여부도 별도 검증이 필요합니다.
@@ -137,15 +137,16 @@ PRD 문서는 저장소에 없습니다. 사용자 확인에 따라 기존 READM
 | 빌드 | Gradle (Kotlin DSL), Version Catalog, AGP 9.2.1 |
 | minSdk / targetSdk / compileSdk | 34 / 37 / 37 |
 
-Hilt와 Retrofit/OkHttp를 사용합니다. `:core:designsystem`에는 공용 Compose 테마·UI가 있습니다. `:core`의 `core/di`, `core/network`, `core/session`에는 DI 모듈, Retrofit 서비스 생성 팩토리(`ApiRetrofitFactory`), 공통 API 결과 타입(`ApiResult`/`ApiError`), 세션 관리가 있습니다. `domain`과 `data`에는 로그인·로그아웃, 내 정보·비밀번호, 홈, 사진 업로드·기록 저장, 기록 내역, 긴급 호출, 문의, 회원탈퇴 기능의 UseCase·Repository·RemoteDataSource 흐름이 있습니다. 화면 상태는 `viewmodel`에 있습니다. 관계형 로컬 DB(Room)는 없으며, 위치 날씨 최신 1건은 DataStore Preferences에 위치·서버 시각과 함께 저장하고, 결과 불명 기록 제출 표식은 Android `AtomicFile`로 별도 영속화합니다.
+Hilt와 Retrofit/OkHttp를 사용합니다. `:core:designsystem`에는 공용 Compose 테마·UI가 있습니다. `:core`의 `core/di`, `core/network`, `core/session`에는 DI 모듈, Retrofit 서비스 생성 팩토리(`ApiRetrofitFactory`), 공통 API 결과 타입(`ApiResult`/`ApiError`), 세션 관리가 있습니다. `domain`과 `data`에는 로그인·로그아웃, 내 정보·비밀번호, 홈, 사진 업로드·기록 저장, 기록 내역, 긴급 호출, 문의, 회원탈퇴 기능의 UseCase·Repository·RemoteDataSource 흐름이 있습니다. 화면 상태는 기능별 `viewmodel`에 있습니다. 관계형 로컬 DB(Room)는 없으며, 위치 날씨 최신 1건은 DataStore Preferences에 위치·서버 시각과 함께 저장하고, 결과 불명 기록 제출 표식은 Android `AtomicFile`로 별도 영속화합니다.
 
 ## 아키텍처
-`AGENTS.md`가 안내하는 Presentation/Domain/Data/Core 책임을 `:app`, `:domain`, `:data`, `:core`, `:core:designsystem` Gradle 모듈로 나눕니다. 기존 Kotlin 패키지명과 화면·API 흐름은 유지합니다. Compose Route/Screen이 ViewModel의 상태와 이벤트를 연결하고, ViewModel은 UseCase를 호출합니다. Repository 구현은 RemoteDataSource를 통해 Retrofit API와 사진 파일 업로드를 처리하고, 기록 제출 표식은 LocalDataSource를 통해 처리합니다. `RecordDataModule`이 제출 Repository와 LocalDataSource 인터페이스를 Hilt로 연결하며, 로컬 파일 접근은 Application Context에서 얻은 경로·IO dispatcher·Singleton Mutex를 사용합니다.
+`AGENTS.md`가 안내하는 Presentation/Domain/Data/Core 책임을 `:app`, `:feature:auth`, `:feature:site`, `:feature:profile`, `:feature:account`, `:feature:inquiry`, `:domain`, `:data`, `:core`, `:core:designsystem` Gradle 모듈로 나눕니다. 계정·지원 기능의 Route, Screen, ViewModel, 리소스와 테스트는 각 feature가 소유합니다. `:app`은 NavHost에서 기능 간 이동을 콜백으로 연결하고, feature끼리는 직접 의존하지 않습니다. 기존 Kotlin 패키지명과 화면·API 흐름은 유지합니다. Compose Route/Screen이 ViewModel의 상태와 이벤트를 연결하고, ViewModel은 UseCase를 호출합니다. Repository 구현은 RemoteDataSource를 통해 Retrofit API와 사진 파일 업로드를 처리하고, 기록 제출 표식은 LocalDataSource를 통해 처리합니다. `RecordDataModule`이 제출 Repository와 LocalDataSource 인터페이스를 Hilt로 연결하며, 로컬 파일 접근은 Application Context에서 얻은 경로·IO dispatcher·Singleton Mutex를 사용합니다.
 
 모듈 간 컴파일 의존성은 다음과 같습니다. `:app`은 Hilt 조립을 위해 `:data`도 포함하지만, ViewModel은 기존처럼 UseCase와 Domain 계약을 사용합니다. `:domain`은 기존 사진 모델의 Android `Uri` 계약을 유지하기 위해 Android Library로 구성합니다.
 
 ```text
-:app ──▶ :domain ──▶ :core
+:app ──▶ :feature:{auth,site,profile,account,inquiry} ──▶ :domain, :core, :core:designsystem
+  ├────▶ :domain ──▶ :core
   ├────▶ :data ────▶ :domain, :core
   ├────▶ :core:designsystem ──▶ :core
   └────▶ :core
@@ -159,8 +160,13 @@ view/
 ├── route/       # 화면별 진입점(Route) — 콜백을 받아 Screen을 조립
 ├── screen/      # 화면 단위 Composable(Scaffold 포함)
 └── component/   # 화면별 재사용 Composable (account, auth, emergency, feedback, history, home, inquiry, menu, photo, profile, temperature 등)
-viewmodel/       # account / auth / emergency / history / home / inquiry / menu / password / profile / record 상태와 이벤트
+viewmodel/       # emergency / history / home / menu / record 등 상태와 이벤트
 navigation/      # HeartGuardDestination(Navigation3 목적지), HeartGuardNavHost, 커스텀 SceneStrategy
+
+:feature:{auth,site,profile,account,inquiry}
+view/            # 기능별 Route, Screen, Component
+viewmodel/       # 기능별 상태와 이벤트
+res/             # 기능별 문자열과 이미지
 
 :core:designsystem
 ui/theme/        # Theme, Shapes, Type, Dimension
@@ -189,6 +195,7 @@ HeartGuard/
 ├── app/                      # Android Application: 진입점, UI, Navigation, ViewModel
 ├── core/                     # Android Library: 네트워크·세션·DI·위치·파일 유틸
 │   └── designsystem/          # 공용 Compose 테마와 UI
+├── feature/                  # 계정·지원 기능별 Android Library
 ├── domain/                   # Android Library: 모델·Repository 계약·UseCase
 │   └── src/main/java/com/nativelap/heartguard/domain/
 ├── data/                     # Android Library: API·Repository·로컬 저장 구현
@@ -196,7 +203,7 @@ HeartGuard/
 ├── .agents/skills/           # 이 저장소 계열 공통 개발 규칙
 ├── AGENTS.md                 # 저장소 공통 에이전트 계약
 ├── gradle/libs.versions.toml  # 의존성 버전 카탈로그
-└── settings.gradle.kts       # :app, :core, :core:designsystem, :domain, :data
+└── settings.gradle.kts       # 앱·공용·기능 모듈 등록
 ```
 
 ## 시작하기
@@ -221,10 +228,10 @@ HEARTGUARD_DEBUG_BASE_URL=https://YOUR_DEBUG_API_HOST/
 HEARTGUARD_RELEASE_BASE_URL=https://YOUR_RELEASE_API_HOST/
 ```
 
-Release 빌드도 `:data:validateReleaseServerConfiguration` 단계에서 기본 주소 또는 재정의 주소의 HTTPS URL 형식이 유효한지 검증합니다. 앱의 Release 빌드도 이 검증에 의존합니다. 2026-10-01 테스트 서버와 테스트 계정으로 로그인·자동 로그인 복원, 홈 조회, 사진 촬영·업로드, 기록 내역 이어 받기, 알림 모두 읽음, 문의 목록, 긴급호출 생성·취소, 로그아웃 후 재로그인 시 초안 정리, 온도계 기록 저장을 에뮬레이터에서 확인했습니다. 휴식·작업 기록 저장 성공은 위 서버 기상값 문제로 확인하지 못했습니다. 앱 계정 신규 API의 과거 명세 기반 테스트 소스는 현재 보존되어 있지 않습니다. 현재 테스트 범위는 아래 날씨 캐시 기능의 회귀 검증에 한정됩니다.
+Release 빌드도 `:data:validateReleaseServerConfiguration` 단계에서 기본 주소 또는 재정의 주소의 HTTPS URL 형식이 유효한지 검증합니다. 앱의 Release 빌드도 이 검증에 의존합니다. 2026-10-01 테스트 서버와 테스트 계정으로 로그인·자동 로그인 복원, 홈 조회, 사진 촬영·업로드, 기록 내역 이어 받기, 알림 모두 읽음, 문의 목록, 긴급호출 생성·취소, 로그아웃 후 재로그인 시 초안 정리, 온도계 기록 저장을 에뮬레이터에서 확인했습니다. 휴식·작업 기록 저장 성공은 위 서버 기상값 문제로 확인하지 못했습니다. 현재 자동 검증 범위는 아래 단위 테스트 설명을 참고하세요.
 
 ## 검증과 품질 검사
-기존 테스트 소스 제거 후, 날씨 캐시 기능 회귀 검증을 위해 네 모듈(`app`, `core`, `domain`, `data`)의 `src/test`에 단위 테스트 18개를 다시 추가했습니다. 검증 범위는 날씨 시각의 60분 경계, 화면 경과 분 갱신, 캐시 빈 값·불완전·손상·정상 데이터 판별과 정리, 세션 분리·저장/삭제 경합·I/O 오류 처리입니다. `src/androidTest`에는 현재 테스트가 없으며, 계측 테스트 명령 `connectedDebugAndroidTest`로 자동 확인할 수 있는 범위는 없습니다. 기존 인증·권한·기록 저장 테스트는 복구하지 않았습니다.
+현재 `src/test`에는 단위 테스트 소스 파일 20개가 있습니다. `:app` 8개는 시간 선택기, 저장 실패 안내, 홈·날씨 갱신, 기록 내역·사진 현장 검사를 다룹니다. `:core` 2개는 API 실행과 세션 정리를, `:domain` 3개는 비밀번호 재설정·기록 제출 정책·날씨 시각을 검증합니다. `:data` 5개는 비밀번호 API 계약, 기록 현장 범위, 날씨 캐시·응답을 다룹니다. `:feature:auth`와 `:feature:inquiry`는 각각 현장 연결 오류 매핑과 문의 오류 상태 테스트 파일 1개를 소유합니다. 현재 `src/androidTest` 계측 테스트 소스는 없습니다.
 
 | 목적 | 명령 |
 |---|---|
@@ -233,7 +240,7 @@ Release 빌드도 `:data:validateReleaseServerConfiguration` 단계에서 기본
 | Kotlin·Gradle 포맷 검사 | `./gradlew spotlessCheck` |
 
 ### 과거 검증 기록
-아래 결과는 과거 테스트 코드가 저장소에 있던 시점의 기록이며, 당시 실행을 현재 재현할 수는 없습니다. 2026-10-01 `testDebugUnitTest` 167개와 `connectedDebugAndroidTest` 20개가 통과했고, `lintDebug`는 오류 0개(경고 46개), `assembleDebug`는 성공했습니다. 2026-10-04 기록된 시점에는 단위 테스트 276개와 계측 테스트 32개가 통과했고, 마지막 응답 검증 변경 뒤 단위 테스트·`assembleDebug`·`lintDebug`가 성공했습니다(Lint 오류 0개·경고 52개). 당시 알림·REST·긴급호출·문의·기록·인증/세션 및 UI 테스트가 API 계약, 실패 경로, 계정 전환과 저장 안전성 등을 다뤘습니다. 이 과거 테스트 코드는 현재 없고, 현재 실행 가능한 18개 단위 테스트는 날씨 캐시 기능만 다룹니다.
+아래 결과는 과거 테스트 코드가 저장소에 있던 시점의 기록이며, 당시 실행을 현재 재현할 수는 없습니다. 2026-10-01 `testDebugUnitTest` 167개와 `connectedDebugAndroidTest` 20개가 통과했고, `lintDebug`는 오류 0개(경고 46개), `assembleDebug`는 성공했습니다. 2026-10-04 기록된 시점에는 단위 테스트 276개와 계측 테스트 32개가 통과했고, 마지막 응답 검증 변경 뒤 단위 테스트·`assembleDebug`·`lintDebug`가 성공했습니다(Lint 오류 0개·경고 52개). 당시 알림·REST·긴급호출·문의·기록·인증/세션 및 UI 테스트가 API 계약, 실패 경로, 계정 전환과 저장 안전성 등을 다뤘습니다. 과거 테스트 전체는 현재 보존되어 있지 않습니다. 현재 단위 테스트 범위는 위 설명을 참고하세요.
 
 로그인·탈퇴 IME의 과거 계측 재검증과 당시 남은 서버·관리자 연동 검증 조건은 [2026-10-04 회귀 검증 보고서](docs/verification/2026-10-04-functional-regression.md)에 기록되어 있습니다. 서버 실검증과 관리자 웹 연동은 당시에도 완료되지 않은 범위였습니다.
 

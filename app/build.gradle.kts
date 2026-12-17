@@ -49,6 +49,12 @@ tasks
     }
 
 dependencies {
+    implementation(project(":feature:auth"))
+    implementation(project(":feature:site"))
+    implementation(project(":feature:profile"))
+    implementation(project(":feature:account"))
+    implementation(project(":feature:inquiry"))
+
     implementation(project(":core"))
     implementation(project(":core:designsystem"))
     testImplementation(libs.junit)

@@ -54,6 +54,7 @@ import com.nativelap.heartguard.viewmodel.menu.MenuDrawerViewModel
 import com.nativelap.heartguard.viewmodel.notification.TeamNotificationUnreadViewModel
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
+import com.nativelap.heartguard.designsystem.R as DesignSystemR
 
 /** 홈에 팀 현장페이지 API 결과와 사용자 이벤트를 HomeScreen에 전달하는 Route이다.
  * 서버 응답을 아직 받지 못했거나 실패했으면 모든 서버 값을 "--"로 보여준다(고정 표시값을 쓰지 않는다).
@@ -376,7 +377,7 @@ internal fun HeartGuardHomeRoute(
 @StringRes
 internal fun homeLoadFailureMessageResource(error: ApiError): Int =
     when (error) {
-        ApiError.SiteNotSelected -> R.string.site_not_selected
+        ApiError.SiteNotSelected -> DesignSystemR.string.site_not_selected
         ApiError.Network -> R.string.home_network_failure
         else -> R.string.home_load_failure
     }
