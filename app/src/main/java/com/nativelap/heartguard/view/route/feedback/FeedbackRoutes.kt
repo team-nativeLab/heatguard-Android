@@ -134,7 +134,7 @@ private fun temperatureRecordSummaryItems(
     return listOf(
         temperatureSummary,
         SavedRecordSummaryItem(
-            label = stringResource(R.string.home_field_photo),
+            label = stringResource(DesignSystemR.string.home_field_photo),
             value = stringResource(R.string.save_photo_count_format, draftState.fieldPhotoUris.size),
             hasDetails = true,
         ),

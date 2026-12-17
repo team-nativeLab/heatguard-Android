@@ -29,6 +29,7 @@ import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
+import com.nativelap.heartguard.designsystem.R as SharedR
 
 /** 온도 기록 화면 상단의 현재 온도·습도·체감온도를 카드형 Hero로 보여준다. */
 @Composable
@@ -114,7 +115,7 @@ fun TemperatureSummaryCard(
                     Text(
                         text =
                             stringResource(
-                                R.string.home_weather_summary_format,
+                                SharedR.string.home_weather_summary_format,
                                 humidityLabel,
                                 humidity,
                                 feelsLikeLabel,

@@ -140,12 +140,12 @@ PRD 문서는 저장소에 없습니다. 사용자 확인에 따라 기존 READM
 Hilt와 Retrofit/OkHttp를 사용합니다. `:core:designsystem`에는 공용 Compose 테마·UI가 있습니다. `:core`의 `core/di`, `core/network`, `core/session`에는 DI 모듈, Retrofit 서비스 생성 팩토리(`ApiRetrofitFactory`), 공통 API 결과 타입(`ApiResult`/`ApiError`), 세션 관리가 있습니다. `domain`과 `data`에는 로그인·로그아웃, 내 정보·비밀번호, 홈, 사진 업로드·기록 저장, 기록 내역, 긴급 호출, 문의, 회원탈퇴 기능의 UseCase·Repository·RemoteDataSource 흐름이 있습니다. 화면 상태는 기능별 `viewmodel`에 있습니다. 관계형 로컬 DB(Room)는 없으며, 위치 날씨 최신 1건은 DataStore Preferences에 위치·서버 시각과 함께 저장하고, 결과 불명 기록 제출 표식은 Android `AtomicFile`로 별도 영속화합니다.
 
 ## 아키텍처
-`AGENTS.md`가 안내하는 Presentation/Domain/Data/Core 책임을 `:app`, `:feature:auth`, `:feature:site`, `:feature:profile`, `:feature:account`, `:feature:inquiry`, `:domain`, `:data`, `:core`, `:core:designsystem` Gradle 모듈로 나눕니다. 계정·지원 기능의 Route, Screen, ViewModel, 리소스와 테스트는 각 feature가 소유합니다. `:app`은 NavHost에서 기능 간 이동을 콜백으로 연결하고, feature끼리는 직접 의존하지 않습니다. 기존 Kotlin 패키지명과 화면·API 흐름은 유지합니다. Compose Route/Screen이 ViewModel의 상태와 이벤트를 연결하고, ViewModel은 UseCase를 호출합니다. Repository 구현은 RemoteDataSource를 통해 Retrofit API와 사진 파일 업로드를 처리하고, 기록 제출 표식은 LocalDataSource를 통해 처리합니다. `RecordDataModule`이 제출 Repository와 LocalDataSource 인터페이스를 Hilt로 연결하며, 로컬 파일 접근은 Application Context에서 얻은 경로·IO dispatcher·Singleton Mutex를 사용합니다.
+`AGENTS.md`가 안내하는 Presentation/Domain/Data/Core 책임을 `:app`, `:feature:auth`, `:feature:site`, `:feature:profile`, `:feature:account`, `:feature:inquiry`, `:feature:home`, `:feature:checklist`, `:feature:emergency`, `:feature:notification`, `:domain`, `:data`, `:core`, `:core:designsystem` Gradle 모듈로 나눕니다. 계정·지원·현장 운영 기능의 Route, Screen, ViewModel, 리소스와 테스트는 각 feature가 소유합니다. `:app`은 NavHost에서 기능 간 이동을 콜백으로 연결하고, feature끼리는 직접 의존하지 않습니다. 기존 Kotlin 패키지명과 화면·API 흐름은 유지합니다. 홈의 공유 현장 상태는 앱 NavHost가 유지하며 기록·사진·긴급 화면에 필요한 값을 전달합니다. 홈의 읽지 않은 알림 상태도 앱에서 연결합니다. Compose Route/Screen이 ViewModel의 상태와 이벤트를 연결하고, ViewModel은 UseCase를 호출합니다. Repository 구현은 RemoteDataSource를 통해 Retrofit API와 사진 파일 업로드를 처리하고, 기록 제출 표식은 LocalDataSource를 통해 처리합니다. `RecordDataModule`이 제출 Repository와 LocalDataSource 인터페이스를 Hilt로 연결하며, 로컬 파일 접근은 Application Context에서 얻은 경로·IO dispatcher·Singleton Mutex를 사용합니다.
 
 모듈 간 컴파일 의존성은 다음과 같습니다. `:app`은 Hilt 조립을 위해 `:data`도 포함하지만, ViewModel은 기존처럼 UseCase와 Domain 계약을 사용합니다. `:domain`은 기존 사진 모델의 Android `Uri` 계약을 유지하기 위해 Android Library로 구성합니다.
 
 ```text
-:app ──▶ :feature:{auth,site,profile,account,inquiry} ──▶ :domain, :core, :core:designsystem
+:app ──▶ :feature:{auth,site,profile,account,inquiry,home,checklist,emergency,notification} ──▶ :domain, :core, :core:designsystem
   ├────▶ :domain ──▶ :core
   ├────▶ :data ────▶ :domain, :core
   ├────▶ :core:designsystem ──▶ :core
@@ -160,10 +160,10 @@ view/
 ├── route/       # 화면별 진입점(Route) — 콜백을 받아 Screen을 조립
 ├── screen/      # 화면 단위 Composable(Scaffold 포함)
 └── component/   # 화면별 재사용 Composable (account, auth, emergency, feedback, history, home, inquiry, menu, photo, profile, temperature 등)
-viewmodel/       # emergency / history / home / menu / record 등 상태와 이벤트
+viewmodel/       # history / record 상태와 이벤트
 navigation/      # HeartGuardDestination(Navigation3 목적지), HeartGuardNavHost, 커스텀 SceneStrategy
 
-:feature:{auth,site,profile,account,inquiry}
+:feature:{auth,site,profile,account,inquiry,home,checklist,emergency,notification}
 view/            # 기능별 Route, Screen, Component
 viewmodel/       # 기능별 상태와 이벤트
 res/             # 기능별 문자열과 이미지
@@ -195,7 +195,7 @@ HeartGuard/
 ├── app/                      # Android Application: 진입점, UI, Navigation, ViewModel
 ├── core/                     # Android Library: 네트워크·세션·DI·위치·파일 유틸
 │   └── designsystem/          # 공용 Compose 테마와 UI
-├── feature/                  # 계정·지원 기능별 Android Library
+├── feature/                  # 계정·지원·현장 운영 기능별 Android Library
 ├── domain/                   # Android Library: 모델·Repository 계약·UseCase
 │   └── src/main/java/com/nativelap/heartguard/domain/
 ├── data/                     # Android Library: API·Repository·로컬 저장 구현
@@ -231,7 +231,7 @@ HEARTGUARD_RELEASE_BASE_URL=https://YOUR_RELEASE_API_HOST/
 Release 빌드도 `:data:validateReleaseServerConfiguration` 단계에서 기본 주소 또는 재정의 주소의 HTTPS URL 형식이 유효한지 검증합니다. 앱의 Release 빌드도 이 검증에 의존합니다. 2026-10-01 테스트 서버와 테스트 계정으로 로그인·자동 로그인 복원, 홈 조회, 사진 촬영·업로드, 기록 내역 이어 받기, 알림 모두 읽음, 문의 목록, 긴급호출 생성·취소, 로그아웃 후 재로그인 시 초안 정리, 온도계 기록 저장을 에뮬레이터에서 확인했습니다. 휴식·작업 기록 저장 성공은 위 서버 기상값 문제로 확인하지 못했습니다. 현재 자동 검증 범위는 아래 단위 테스트 설명을 참고하세요.
 
 ## 검증과 품질 검사
-현재 `src/test`에는 단위 테스트 소스 파일 20개가 있습니다. `:app` 8개는 시간 선택기, 저장 실패 안내, 홈·날씨 갱신, 기록 내역·사진 현장 검사를 다룹니다. `:core` 2개는 API 실행과 세션 정리를, `:domain` 3개는 비밀번호 재설정·기록 제출 정책·날씨 시각을 검증합니다. `:data` 5개는 비밀번호 API 계약, 기록 현장 범위, 날씨 캐시·응답을 다룹니다. `:feature:auth`와 `:feature:inquiry`는 각각 현장 연결 오류 매핑과 문의 오류 상태 테스트 파일 1개를 소유합니다. 현재 `src/androidTest` 계측 테스트 소스는 없습니다.
+현재 `src/test`에는 단위 테스트 소스 파일 20개가 있습니다. `:app` 5개는 시간 선택기, 저장 실패 안내, 기록 내역·사진 현장 검사를 다룹니다. `:feature:home` 3개는 홈·날씨 갱신을 검증합니다. `:core` 2개는 API 실행과 세션 정리를, `:domain` 3개는 비밀번호 재설정·기록 제출 정책·날씨 시각을 검증합니다. `:data` 5개는 비밀번호 API 계약, 기록 현장 범위, 날씨 캐시·응답을 다룹니다. `:feature:auth`와 `:feature:inquiry`는 각각 현장 연결 오류 매핑과 문의 오류 상태 테스트 파일 1개를 소유합니다. 현재 `src/androidTest` 계측 테스트 소스는 없습니다.
 
 | 목적 | 명령 |
 |---|---|

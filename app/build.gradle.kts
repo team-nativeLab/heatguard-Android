@@ -54,6 +54,10 @@ dependencies {
     implementation(project(":feature:profile"))
     implementation(project(":feature:account"))
     implementation(project(":feature:inquiry"))
+    implementation(project(":feature:home"))
+    implementation(project(":feature:checklist"))
+    implementation(project(":feature:emergency"))
+    implementation(project(":feature:notification"))
 
     implementation(project(":core"))
     implementation(project(":core:designsystem"))
