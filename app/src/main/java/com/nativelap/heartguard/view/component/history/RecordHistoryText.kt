@@ -7,8 +7,6 @@ import androidx.compose.ui.res.stringResource
 import com.nativelap.heartguard.R
 import com.nativelap.heartguard.domain.record.model.FieldRecordType
 import com.nativelap.heartguard.viewmodel.history.RecordHistoryFilter
-import java.time.format.DateTimeFormatter
-import java.util.Locale
 
 // 기록 내역·상세 화면이 공통으로 쓰는 기록 유형 표시 규칙이다. 앱이 모르는 유형(null)은 "기타 기록"으로 보여준다.
 
@@ -43,6 +41,3 @@ fun recordTypeIconRes(recordType: FieldRecordType?): Int =
         null,
         -> R.drawable.record_type_thermometer
     }
-
-/** 앱 문자열이 한국어 하나뿐이라, 요일 이름이 기기 언어(예: 영어 "Mon")로 섞이지 않도록 한국어 로캘로 날짜를 포맷한다. */
-fun koreanDateFormatter(pattern: String): DateTimeFormatter = DateTimeFormatter.ofPattern(pattern, Locale.KOREAN)

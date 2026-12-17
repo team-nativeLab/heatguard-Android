@@ -127,7 +127,7 @@ fun ProfileAvatarHeader(
                     ) {
                         R.string.profile_photo_select
                     } else {
-                        R.string.profile_worker_role
+                        DesignSystemR.string.profile_worker_role
                     },
                 ),
             modifier =

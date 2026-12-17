@@ -34,4 +34,8 @@ include(
     ":feature:profile",
     ":feature:account",
     ":feature:inquiry",
+    ":feature:home",
+    ":feature:checklist",
+    ":feature:emergency",
+    ":feature:notification",
 )

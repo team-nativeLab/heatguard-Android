@@ -1,0 +1,19 @@
+<resources>
+    <string name="notification_empty_description">폭염 경보나 기록 알림이 오면 여기에 모아서 보여드려요</string>
+    <string name="notification_empty_title">아직 받은 알림이 없어요</string>
+    <string name="notification_filter_all">전체</string>
+    <string name="notification_filter_emergency">긴급</string>
+    <string name="notification_filter_notice">공지</string>
+    <string name="notification_filter_record">기록</string>
+    <string name="notification_filtered_empty_description">다른 유형을 선택해 알림을 확인해 보세요.</string>
+    <string name="notification_filtered_empty_title">선택한 유형의 알림이 없어요</string>
+    <string name="notification_load_error_description">네트워크 연결을 확인한 뒤 다시 시도해 주세요.</string>
+    <string name="notification_load_error_title">알림을 불러오지 못했어요</string>
+    <string name="notification_read">읽음</string>
+    <string name="notification_read_all">모두 읽음</string>
+    <string name="notification_read_all_error">모두 읽음 처리에 실패했어요. 다시 시도해 주세요.</string>
+    <string name="notification_read_error">읽음 처리에 실패했어요. 다시 시도해 주세요.</string>
+    <string name="notification_refresh_error">목록을 새로 불러오지 못했어요. 다시 시도해 주세요.</string>
+    <string name="notification_title">알림</string>
+    <string name="notification_unread">읽지 않음</string>
+</resources>

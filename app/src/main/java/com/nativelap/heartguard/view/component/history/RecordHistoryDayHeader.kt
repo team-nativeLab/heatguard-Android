@@ -14,6 +14,7 @@ import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
 import java.time.LocalDate
+import com.nativelap.heartguard.designsystem.R as SharedR
 
 /** 날짜별 기록 묶음 제목이다. 오늘·어제는 접두어를 붙인다(예: "오늘 · 9월 27일 (일)"). [date]가 null이면 측정 시각 없음이다. */
 @Composable
@@ -24,12 +25,12 @@ fun RecordHistoryDayHeader(
 ) {
     val dayText =
         if (date == null) {
-            stringResource(R.string.history_day_unknown)
+            stringResource(SharedR.string.history_day_unknown)
         } else {
-            val formattedDate = date.format(koreanDateFormatter(stringResource(R.string.history_day_format)))
+            val formattedDate = date.format(koreanDateFormatter(stringResource(SharedR.string.history_day_format)))
             when (date) {
-                today -> stringResource(R.string.history_day_today_format, formattedDate)
-                today.minusDays(1) -> stringResource(R.string.history_day_yesterday_format, formattedDate)
+                today -> stringResource(SharedR.string.history_day_today_format, formattedDate)
+                today.minusDays(1) -> stringResource(SharedR.string.history_day_yesterday_format, formattedDate)
                 else -> formattedDate
             }
         }

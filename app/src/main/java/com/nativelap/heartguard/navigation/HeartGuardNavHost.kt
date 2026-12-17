@@ -70,6 +70,7 @@ import com.nativelap.heartguard.viewmodel.home.HomeUiState
 import com.nativelap.heartguard.viewmodel.home.HomeViewModel
 import com.nativelap.heartguard.viewmodel.inquiry.InquiryViewModel
 import com.nativelap.heartguard.viewmodel.notification.NotificationOpenTarget
+import com.nativelap.heartguard.viewmodel.notification.TeamNotificationUnreadViewModel
 import com.nativelap.heartguard.viewmodel.record.RecordDraftViewModel
 import com.nativelap.heartguard.viewmodel.record.RecordSubmissionState
 import com.nativelap.heartguard.viewmodel.site.AppAccountSitesViewModel
@@ -530,7 +531,11 @@ private fun HeartGuardMainNavDisplay(
         entryProvider =
             entryProvider {
                 entry<HeartGuardDestination.Home> {
+                    val unreadViewModel: TeamNotificationUnreadViewModel = hiltViewModel()
+                    val unreadUiState by unreadViewModel.uiState.collectAsStateWithLifecycle()
                     HeartGuardHomeRoute(
+                        hasUnreadNotifications = unreadUiState.hasUnread,
+                        onRefreshUnreadNotifications = unreadViewModel::refresh,
                         homeViewModel = homeViewModel,
                         // 관리자 전화는 본사 연락처 시트로, 긴급 전화는 본사 대상의 긴급호출 흐름으로 이동한다.
                         onManagerCallClick = {
@@ -841,7 +846,10 @@ private fun HeartGuardMainNavDisplay(
                 ) {
                     HeartGuardEmergencyRoute(
                         emergencyViewModel = emergencyViewModel,
-                        homeViewModel = homeViewModel,
+                        headquartersPhoneNumber =
+                            homeViewModel.siteStatus
+                                .collectAsStateWithLifecycle()
+                                .value.headquartersPhoneNumber,
                         // 호출이 등록되면 03을 04로 바꿔, 04에서 뒤로 가도 호출 전 화면(03)이 다시 보이지 않게 한다.
                         onCallStarted = {
                             backStack.removeLastOrNull()
@@ -861,7 +869,10 @@ private fun HeartGuardMainNavDisplay(
                 ) {
                     HeartGuardCallingRoute(
                         emergencyViewModel = emergencyViewModel,
-                        homeViewModel = homeViewModel,
+                        headquartersPhoneNumber =
+                            homeViewModel.siteStatus
+                                .collectAsStateWithLifecycle()
+                                .value.headquartersPhoneNumber,
                         onCallClosed = ::goHome,
                     )
                 }

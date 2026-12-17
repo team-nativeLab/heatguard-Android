@@ -103,7 +103,7 @@ fun TemperatureRecordScreen(
                     humidity = humidity,
                     feelsLikeTemperature = feelsLikeTemperature,
                     currentTemperatureLabel = stringResource(R.string.home_current_temperature),
-                    humidityLabel = stringResource(R.string.home_humidity),
+                    humidityLabel = stringResource(DesignSystemR.string.home_humidity),
                     feelsLikeLabel = stringResource(R.string.temperature_feels_like_short),
                     title = stringResource(R.string.temperature_current_measurement),
                     thermometerPainter = painterResource(R.drawable.record_thermometer_illustration),
@@ -141,7 +141,7 @@ fun TemperatureRecordScreen(
                 )
 
                 PhotoCaptureRow(
-                    label = stringResource(R.string.home_field_photo),
+                    label = stringResource(DesignSystemR.string.home_field_photo),
                     instructionText = stringResource(R.string.photo_field_instruction_two_line),
                     cameraPainter = painterResource(R.drawable.record_camera),
                     cameraContentDescription = stringResource(R.string.photo_capture),
