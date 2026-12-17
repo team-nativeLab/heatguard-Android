@@ -58,6 +58,8 @@ dependencies {
     implementation(project(":feature:checklist"))
     implementation(project(":feature:emergency"))
     implementation(project(":feature:notification"))
+    implementation(project(":feature:record"))
+    implementation(project(":feature:history"))
 
     implementation(project(":core"))
     implementation(project(":core:designsystem"))

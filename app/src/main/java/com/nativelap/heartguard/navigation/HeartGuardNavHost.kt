@@ -73,6 +73,7 @@ import com.nativelap.heartguard.viewmodel.notification.NotificationOpenTarget
 import com.nativelap.heartguard.viewmodel.notification.TeamNotificationUnreadViewModel
 import com.nativelap.heartguard.viewmodel.record.RecordDraftViewModel
 import com.nativelap.heartguard.viewmodel.record.RecordSubmissionState
+import com.nativelap.heartguard.viewmodel.record.RecordWeatherUiModel
 import com.nativelap.heartguard.viewmodel.site.AppAccountSitesViewModel
 
 /** 인증 상태에 따라 인증 흐름과 메인 흐름 중 하나를 구성하는 앱 진입점이다.
@@ -925,11 +926,12 @@ private fun HeartGuardMainNavDisplay(
                     )
                 }
                 entry<HeartGuardDestination.TemperatureRecord> {
+                    val recordWeather = homeViewModel.collectRecordWeather()
                     HeartGuardTemperatureRecordRoute(
                         onBackClick = ::goBack,
                         onNotificationClick = { backStack.add(HeartGuardDestination.TeamNotifications) },
                         recordDraftViewModel = recordDraftViewModel,
-                        homeViewModel = homeViewModel,
+                        siteStatus = recordWeather,
                         onFieldPhotoClick = {
                             backStack.add(HeartGuardDestination.FieldPhoto)
                         },
@@ -938,9 +940,10 @@ private fun HeartGuardMainNavDisplay(
                     )
                 }
                 entry<HeartGuardDestination.FieldPhoto> {
+                    val recordWeather = homeViewModel.collectRecordWeather()
                     HeartGuardFieldPhotoRoute(
                         onBackClick = ::goBack,
-                        homeViewModel = homeViewModel,
+                        siteStatus = recordWeather,
                         onNotificationClick = { backStack.add(HeartGuardDestination.TeamNotifications) },
                         recordDraftViewModel = recordDraftViewModel,
                         onSaveSuccess = ::goToSaveSuccess,
@@ -948,9 +951,10 @@ private fun HeartGuardMainNavDisplay(
                     )
                 }
                 entry<HeartGuardDestination.WorkPhoto> {
+                    val recordWeather = homeViewModel.collectRecordWeather()
                     HeartGuardWorkPhotoRoute(
                         onBackClick = ::goBack,
-                        homeViewModel = homeViewModel,
+                        siteStatus = recordWeather,
                         onNotificationClick = { backStack.add(HeartGuardDestination.TeamNotifications) },
                         recordDraftViewModel = recordDraftViewModel,
                         onSaveSuccess = ::goToSaveSuccess,
@@ -958,9 +962,10 @@ private fun HeartGuardMainNavDisplay(
                     )
                 }
                 entry<HeartGuardDestination.RestPhoto> {
+                    val recordWeather = homeViewModel.collectRecordWeather()
                     HeartGuardRestPhotoRoute(
                         onBackClick = ::goBack,
-                        homeViewModel = homeViewModel,
+                        siteStatus = recordWeather,
                         onNotificationClick = { backStack.add(HeartGuardDestination.TeamNotifications) },
                         recordDraftViewModel = recordDraftViewModel,
                         onSaveSuccess = ::goToSaveSuccess,
@@ -1052,5 +1057,17 @@ private fun HeartGuardMainNavDisplay(
                     )
                 }
             },
+    )
+}
+
+@Composable
+private fun HomeViewModel.collectRecordWeather(): RecordWeatherUiModel {
+    val siteStatus by siteStatus.collectAsStateWithLifecycle()
+    return RecordWeatherUiModel(
+        temperature = siteStatus.temperature,
+        humidity = siteStatus.humidity,
+        apparentTemperature = siteStatus.apparentTemperature,
+        recordTemperature = siteStatus.recordTemperature,
+        recordHumidity = siteStatus.recordHumidity,
     )
 }
