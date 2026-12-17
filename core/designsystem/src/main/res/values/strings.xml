@@ -59,4 +59,10 @@
 
     <string name="photo_gallery_saving_description">잠시만 기다려 주세요.</string>
 
+    <string name="common_confirm">확인</string>
+    <string name="common_cancel">취소</string>
+    <string name="common_chevron_right" translatable="false">›</string>
+    <string name="photo_camera_capture_failed">사진을 촬영하지 못했어요. 다시 시도해 주세요.</string>
+    <string name="site_not_selected">현장을 선택한 뒤 다시 시도해 주세요.</string>
+    <string name="auth_password_error">비밀번호가 올바르지 않아요</string>
 </resources>

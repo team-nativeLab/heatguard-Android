@@ -1,0 +1,86 @@
+<resources>
+
+
+
+
+    <string name="password_change_confirm_label">새 비밀번호 확인</string>
+
+    <string name="password_change_confirm_match">✓ 새 비밀번호가 일치해요</string>
+
+    <string name="password_change_confirm_mismatch">새 비밀번호가 일치하지 않아요</string>
+
+    <string name="password_change_confirm_placeholder">새 비밀번호 다시 입력</string>
+
+    <string name="password_change_current_label">현재 비밀번호</string>
+
+    <string name="password_change_current_placeholder">현재 비밀번호 입력</string>
+
+    <string name="password_change_done">변경 완료</string>
+
+    <string name="password_change_failure">비밀번호를 변경하지 못했어요. 잠시 후 다시 시도해주세요.</string>
+
+    <string name="password_change_invalid_current">현재 비밀번호가 올바르지 않아요</string>
+
+    <string name="password_change_invalid_new">사용할 수 없는 비밀번호예요. 규칙을 확인해 주세요</string>
+
+    <string name="password_change_new_label">새 비밀번호</string>
+
+    <string name="password_change_new_placeholder">새 비밀번호 입력</string>
+
+    <string name="password_change_rule">영문, 숫자를 포함해 8자 이상 입력해 주세요</string>
+
+    <string name="password_change_rule_satisfied">✓ 영문, 숫자를 포함해 8자 이상</string>
+
+    <string name="password_change_submit">변경하기</string>
+
+    <string name="password_change_title">비밀번호 변경</string>
+
+    <string name="withdraw_action">탈퇴하기</string>
+
+    <string name="withdraw_agree">유의사항을 모두 확인했으며, 탈퇴에 동의해요</string>
+
+    <string name="withdraw_back_description">뒤로 가기</string>
+
+    <string name="withdraw_confirm_message">소속 팀의 모든 작업자 계정과 세션이 비활성화돼요.\n기존 기록과 사진은 생성일부터 365일 뒤 삭제돼요.</string>
+
+    <string name="withdraw_confirm_title">정말 탈퇴하시겠어요?</string>
+
+    <string name="withdraw_done_message">그동안 폭염가드를 이용해주셔서 감사해요</string>
+
+
+
+    <string name="withdraw_done_title">탈퇴가 완료되었어요</string>
+
+    <string name="withdraw_failure_message">탈퇴하지 못했어요. 잠시 후 다시 시도해주세요.</string>
+
+    <string name="withdraw_notice_account_deleted">탈퇴하면 소속 팀의 모든 작업자 계정과 로그인 세션이 비활성화돼요</string>
+
+    <string name="withdraw_notice_card_title">유의사항</string>
+
+    <string name="withdraw_notice_headline">탈퇴하기 전에 꼭 확인해주세요</string>
+
+    <string name="withdraw_notice_records_not_linked">탈퇴가 완료되면 소속 팀의 작업자 계정은 로그인할 수 없어요</string>
+
+    <string name="withdraw_notice_records_retained">현장과 기존 기록·사진은 유지되며, 기록·사진은 생성일부터 365일 뒤 삭제돼요</string>
+
+    <string name="withdraw_notice_subtitle">탈퇴 후에는 아래 내용이 적용돼요</string>
+
+    <string name="withdraw_password_label">비밀번호 확인</string>
+
+    <string name="withdraw_password_placeholder">현재 비밀번호를 입력해주세요</string>
+
+    <string name="withdraw_reason_changed_company">다른 회사로 이직했어요</string>
+
+    <string name="withdraw_reason_field_work_ended">현장 작업이 종료되었어요</string>
+
+    <string name="withdraw_reason_inconvenient">앱 사용이 불편해요</string>
+
+    <string name="withdraw_reason_optional">(선택)</string>
+
+    <string name="withdraw_reason_other">기타</string>
+
+    <string name="withdraw_reason_title">탈퇴 사유</string>
+
+    <string name="withdraw_title">회원탈퇴</string>
+
+</resources>

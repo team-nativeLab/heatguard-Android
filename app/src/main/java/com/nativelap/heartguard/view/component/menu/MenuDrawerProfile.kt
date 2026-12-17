@@ -33,6 +33,7 @@ import com.nativelap.heartguard.ui.theme.extraColors
 import com.nativelap.heartguard.view.component.valueOrEmptyText
 import com.nativelap.heartguard.viewmodel.menu.MenuDrawerProfileUiModel
 import com.nativelap.heartguard.viewmodel.menu.isHttpsProfilePhotoUrl
+import com.nativelap.heartguard.feature.profile.R as ProfileR
 
 /** 메뉴 드로어 상단에 프로필 사진 또는 이름 첫 글자 아바타와 사용자 정보를 보여준다. */
 @Composable
@@ -95,7 +96,7 @@ fun MenuDrawerProfile(
                     stringResource(
                         R.string.menu_profile_affiliation_format,
                         valueOrEmptyText(profile.companyName),
-                        stringResource(R.string.profile_worker_role),
+                        stringResource(ProfileR.string.profile_worker_role),
                     ),
                 color = MaterialTheme.extraColors.secondaryText,
                 style =

@@ -32,6 +32,7 @@ import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
+import com.nativelap.heartguard.designsystem.R as DesignSystemR
 
 /** 관리자 전화와 긴급 전화를 Figma의 두 행 연락처 카드로 제공한다. */
 @Composable
@@ -119,7 +120,7 @@ private fun HomeContactRow(
             )
         }
         Text(
-            text = stringResource(R.string.common_chevron_right),
+            text = stringResource(DesignSystemR.string.common_chevron_right),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             style = MaterialTheme.typography.titleMedium,
         )

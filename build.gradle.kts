@@ -29,11 +29,26 @@ val ktlintEditorConfig =
 spotless {
     kotlin {
         // 명시한 모듈 소스만 검사해 로컬 worktree·빌드 산출물을 제외한다
-        target("app/src/**/*.kt", "core/src/**/*.kt", "domain/src/**/*.kt", "data/src/**/*.kt")
+        target(
+            "app/src/**/*.kt",
+            "core/src/**/*.kt",
+            "core/designsystem/src/**/RecordSaveButton.kt",
+            "feature/*/src/**/*.kt",
+            "domain/src/**/*.kt",
+            "data/src/**/*.kt",
+        )
         ktlint(libs.versions.ktlint.get()).editorConfigOverride(ktlintEditorConfig)
     }
     kotlinGradle {
-        target("*.gradle.kts", "app/*.gradle.kts", "core/*.gradle.kts", "domain/*.gradle.kts", "data/*.gradle.kts")
+        target(
+            "*.gradle.kts",
+            "app/*.gradle.kts",
+            "core/*.gradle.kts",
+            "core/designsystem/*.gradle.kts",
+            "feature/*/*.gradle.kts",
+            "domain/*.gradle.kts",
+            "data/*.gradle.kts",
+        )
         ktlint(libs.versions.ktlint.get()).editorConfigOverride(ktlintEditorConfig)
     }
 }

@@ -4,12 +4,13 @@ import com.nativelap.heartguard.R
 import com.nativelap.heartguard.core.network.ApiError
 import org.junit.Assert.assertEquals
 import org.junit.Test
+import com.nativelap.heartguard.designsystem.R as DesignSystemR
 
 class SaveFailureDescriptionMappingTest {
     @Test
     fun siteNotSelectedShowsSiteSelectionGuidanceAboveErrorDetails() {
         assertEquals(
-            R.string.site_not_selected,
+            DesignSystemR.string.site_not_selected,
             ApiError.SiteNotSelected.saveFailureDescriptionResource(),
         )
         assertEquals(

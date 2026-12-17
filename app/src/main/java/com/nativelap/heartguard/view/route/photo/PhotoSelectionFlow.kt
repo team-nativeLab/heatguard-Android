@@ -19,6 +19,7 @@ import com.nativelap.heartguard.core.util.deleteCaptureFile
 import com.nativelap.heartguard.core.util.releasePhoto
 import com.nativelap.heartguard.domain.record.model.MAX_RECORD_PHOTO_COUNT
 import com.nativelap.heartguard.view.component.photo.PhotoSourceBottomSheet
+import com.nativelap.heartguard.designsystem.R as DesignSystemR
 
 /** 사진 유형별 ViewModel 목록에 앨범 사진을 추가하고 카메라 화면 진입을 제공한다. */
 @Composable
@@ -62,7 +63,7 @@ internal fun PhotoSelectionFlow(
                     }
 
                     PhotoCameraCaptureResult.EmptyCapture -> {
-                        errorMessageResourceId = R.string.photo_camera_capture_failed
+                        errorMessageResourceId = DesignSystemR.string.photo_camera_capture_failed
                         isSourceSheetVisible = true
                     }
 

@@ -19,6 +19,7 @@ import com.nativelap.heartguard.viewmodel.home.HomeViewModel
 import com.nativelap.heartguard.viewmodel.record.RecordDraftViewModel
 import com.nativelap.heartguard.viewmodel.record.RecordSubmissionState
 import com.nativelap.heartguard.viewmodel.record.canAttemptSubmission
+import com.nativelap.heartguard.designsystem.R as DesignSystemR
 
 /** 기록 유형 선택 overlay의 선택 상태를 관리하고 선택 결과를 상위 Navigation에 전달한다.
  * 임시 저장 초안이 있으면 같은 유형을 선택했을 때 이어가고, 다른 유형을 선택하면 정리한다. */
@@ -42,7 +43,7 @@ internal fun HeartGuardRecordTypeSelectionRoute(
         options = recordTypeOptions(),
         selectedKey = selectedRecordType,
         onOptionSelected = { selectedRecordType = it },
-        confirmTitle = stringResource(R.string.common_confirm),
+        confirmTitle = stringResource(DesignSystemR.string.common_confirm),
         onConfirm = {
             selectedRecordType?.let { recordType ->
                 recordDraftViewModel.startRecord(recordType)

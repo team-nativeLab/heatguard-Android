@@ -7,12 +7,13 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import com.nativelap.heartguard.designsystem.R as DesignSystemR
 
 class HomeRouteWeatherFallbackTest {
     @Test
     fun siteNotSelectedUsesSiteSelectionMessage() {
         assertEquals(
-            R.string.site_not_selected,
+            DesignSystemR.string.site_not_selected,
             homeLoadFailureMessageResource(ApiError.SiteNotSelected),
         )
     }

@@ -20,6 +20,7 @@ import com.nativelap.heartguard.viewmodel.record.RecordSubmissionState
 import com.nativelap.heartguard.viewmodel.toDisplayNumber
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import com.nativelap.heartguard.designsystem.R as DesignSystemR
 
 private const val HTTP_FORBIDDEN = 403
 private const val FORBIDDEN_ERROR_CODE = "FORBIDDEN"
@@ -177,7 +178,7 @@ internal fun HeartGuardSaveFailureRoute(
 internal fun ApiError?.saveFailureDescriptionResource(): Int =
     when (this) {
         ApiError.SiteNotSelected -> {
-            R.string.site_not_selected
+            DesignSystemR.string.site_not_selected
         }
 
         ApiError.SiteSelectionChanged -> {
