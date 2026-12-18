@@ -38,4 +38,6 @@ include(
     ":feature:checklist",
     ":feature:emergency",
     ":feature:notification",
+    ":feature:record",
+    ":feature:history",
 )

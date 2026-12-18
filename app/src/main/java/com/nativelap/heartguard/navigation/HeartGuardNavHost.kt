@@ -27,6 +27,7 @@ import com.nativelap.heartguard.core.component.overlay.ApplyDialogWindowBackgrou
 import com.nativelap.heartguard.core.session.SessionRole
 import com.nativelap.heartguard.core.session.SessionState
 import com.nativelap.heartguard.domain.emergency.model.EmergencyCallUpdateStatus
+import com.nativelap.heartguard.domain.record.model.FieldRecordType
 import com.nativelap.heartguard.ui.theme.HeartGuardOverlayBlur
 import com.nativelap.heartguard.view.component.RecordType
 import com.nativelap.heartguard.view.route.account.HeartGuardWithdrawConfirmRoute
@@ -73,6 +74,7 @@ import com.nativelap.heartguard.viewmodel.notification.NotificationOpenTarget
 import com.nativelap.heartguard.viewmodel.notification.TeamNotificationUnreadViewModel
 import com.nativelap.heartguard.viewmodel.record.RecordDraftViewModel
 import com.nativelap.heartguard.viewmodel.record.RecordSubmissionState
+import com.nativelap.heartguard.viewmodel.record.RecordWeatherUiModel
 import com.nativelap.heartguard.viewmodel.site.AppAccountSitesViewModel
 
 /** 인증 상태에 따라 인증 흐름과 메인 흐름 중 하나를 구성하는 앱 진입점이다.
@@ -800,9 +802,21 @@ private fun HeartGuardMainNavDisplay(
                     )
                 }
                 entry<HeartGuardDestination.RecordHistory> {
+                    val draftState by recordDraftViewModel.uiState.collectAsStateWithLifecycle()
+                    val pendingSubmissions by recordDraftViewModel.pendingSubmissions.collectAsStateWithLifecycle()
+                    val hasPendingCleanup by recordDraftViewModel.hasPendingCleanup.collectAsStateWithLifecycle()
+                    val hasPendingLoadFailed by recordDraftViewModel.hasPendingLoadFailed.collectAsStateWithLifecycle()
                     HeartGuardRecordHistoryRoute(
                         onBackClick = ::goBack,
-                        recordDraftViewModel = recordDraftViewModel,
+                        temporaryDraftType =
+                            draftState.selectedRecordType?.toFieldRecordType().takeIf {
+                                draftState.isTemporarilySaved
+                            },
+                        temporaryDraftSavedAt = draftState.temporarilySavedAt,
+                        pendingSubmissions = pendingSubmissions,
+                        hasPendingCleanup = hasPendingCleanup,
+                        hasPendingLoadFailed = hasPendingLoadFailed,
+                        onRefreshPendingSubmissions = recordDraftViewModel::refreshPendingSubmissions,
                         onRecordClick = { recordId ->
                             backStack.add(HeartGuardDestination.RecordHistoryDetail(recordId))
                         },
@@ -810,15 +824,19 @@ private fun HeartGuardMainNavDisplay(
                         onCreateRecordClick = {
                             backStack.add(HeartGuardDestination.RecordTypeSelection)
                         },
-                        onResumeDraftClick = { recordType ->
-                            val destination =
-                                when (recordType) {
-                                    RecordType.TEMPERATURE -> HeartGuardDestination.TemperatureRecord
-                                    RecordType.WORK -> HeartGuardDestination.WorkPhoto
-                                    RecordType.REST -> HeartGuardDestination.RestPhoto
+                        onResumeDraftClick = {
+                            recordDraftViewModel.uiState.value.selectedRecordType?.let { recordType ->
+                                if (recordDraftViewModel.resumeTemporarilySavedDraft(recordType)) {
+                                    val destination =
+                                        when (recordType) {
+                                            RecordType.TEMPERATURE -> HeartGuardDestination.TemperatureRecord
+                                            RecordType.WORK -> HeartGuardDestination.WorkPhoto
+                                            RecordType.REST -> HeartGuardDestination.RestPhoto
+                                        }
+                                    backStack.removeLastOrNull()
+                                    backStack.add(destination)
                                 }
-                            backStack.removeLastOrNull()
-                            backStack.add(destination)
+                            }
                         },
                     )
                 }
@@ -925,11 +943,12 @@ private fun HeartGuardMainNavDisplay(
                     )
                 }
                 entry<HeartGuardDestination.TemperatureRecord> {
+                    val recordWeather = homeViewModel.collectRecordWeather()
                     HeartGuardTemperatureRecordRoute(
                         onBackClick = ::goBack,
                         onNotificationClick = { backStack.add(HeartGuardDestination.TeamNotifications) },
                         recordDraftViewModel = recordDraftViewModel,
-                        homeViewModel = homeViewModel,
+                        siteStatus = recordWeather,
                         onFieldPhotoClick = {
                             backStack.add(HeartGuardDestination.FieldPhoto)
                         },
@@ -938,9 +957,10 @@ private fun HeartGuardMainNavDisplay(
                     )
                 }
                 entry<HeartGuardDestination.FieldPhoto> {
+                    val recordWeather = homeViewModel.collectRecordWeather()
                     HeartGuardFieldPhotoRoute(
                         onBackClick = ::goBack,
-                        homeViewModel = homeViewModel,
+                        siteStatus = recordWeather,
                         onNotificationClick = { backStack.add(HeartGuardDestination.TeamNotifications) },
                         recordDraftViewModel = recordDraftViewModel,
                         onSaveSuccess = ::goToSaveSuccess,
@@ -948,9 +968,10 @@ private fun HeartGuardMainNavDisplay(
                     )
                 }
                 entry<HeartGuardDestination.WorkPhoto> {
+                    val recordWeather = homeViewModel.collectRecordWeather()
                     HeartGuardWorkPhotoRoute(
                         onBackClick = ::goBack,
-                        homeViewModel = homeViewModel,
+                        siteStatus = recordWeather,
                         onNotificationClick = { backStack.add(HeartGuardDestination.TeamNotifications) },
                         recordDraftViewModel = recordDraftViewModel,
                         onSaveSuccess = ::goToSaveSuccess,
@@ -958,9 +979,10 @@ private fun HeartGuardMainNavDisplay(
                     )
                 }
                 entry<HeartGuardDestination.RestPhoto> {
+                    val recordWeather = homeViewModel.collectRecordWeather()
                     HeartGuardRestPhotoRoute(
                         onBackClick = ::goBack,
-                        homeViewModel = homeViewModel,
+                        siteStatus = recordWeather,
                         onNotificationClick = { backStack.add(HeartGuardDestination.TeamNotifications) },
                         recordDraftViewModel = recordDraftViewModel,
                         onSaveSuccess = ::goToSaveSuccess,
@@ -1054,3 +1076,22 @@ private fun HeartGuardMainNavDisplay(
             },
     )
 }
+
+@Composable
+private fun HomeViewModel.collectRecordWeather(): RecordWeatherUiModel {
+    val siteStatus by siteStatus.collectAsStateWithLifecycle()
+    return RecordWeatherUiModel(
+        temperature = siteStatus.temperature,
+        humidity = siteStatus.humidity,
+        apparentTemperature = siteStatus.apparentTemperature,
+        recordTemperature = siteStatus.recordTemperature,
+        recordHumidity = siteStatus.recordHumidity,
+    )
+}
+
+private fun RecordType.toFieldRecordType(): FieldRecordType =
+    when (this) {
+        RecordType.TEMPERATURE -> FieldRecordType.THERMOMETER
+        RecordType.WORK -> FieldRecordType.WORK
+        RecordType.REST -> FieldRecordType.REST
+    }
