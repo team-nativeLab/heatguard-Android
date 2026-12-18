@@ -28,7 +28,6 @@ import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
 import com.nativelap.heartguard.view.component.BottomActionBar
 import com.nativelap.heartguard.view.component.LoadErrorCard
-import com.nativelap.heartguard.view.component.RecordType
 import com.nativelap.heartguard.view.component.ResponsivePageContent
 import com.nativelap.heartguard.view.component.account.WithdrawTopBar
 import com.nativelap.heartguard.view.component.history.PendingRecordSubmissionCard
@@ -49,7 +48,6 @@ import java.time.LocalDate
 import java.time.OffsetDateTime
 import java.time.YearMonth
 import com.nativelap.heartguard.designsystem.R as DesignSystemR
-import com.nativelap.heartguard.feature.record.R as RecordR
 
 /** Figma 20_기록내역_목록·23_기록내역_빈상태 화면이다. 날짜 카드·유형 필터·유형별 건수·선택한 날짜의 기록 목록을 보여준다.
  * 빈 결과일 때만 하단에 "기록하기" 버튼을 둔다. */
@@ -58,7 +56,7 @@ fun RecordHistoryScreen(
     uiState: RecordHistoryUiState,
     onEvent: (RecordHistoryScreenEvent) -> Unit,
     modifier: Modifier = Modifier,
-    temporaryDraftType: RecordType? = null,
+    temporaryDraftType: FieldRecordType? = null,
     temporaryDraftSavedAt: OffsetDateTime? = null,
     pendingSubmissions: List<PendingRecordSubmission> = emptyList(),
     hasPendingLoadFailed: Boolean = false,
@@ -152,8 +150,8 @@ fun RecordHistoryScreen(
                 if (hasPendingCleanup) {
                     spacedItem(key = "cleanup-warning") {
                         LoadErrorCard(
-                            title = stringResource(RecordR.string.save_cleanup_title),
-                            description = stringResource(RecordR.string.save_cleanup_description),
+                            title = stringResource(R.string.history_save_cleanup_title),
+                            description = stringResource(R.string.history_save_cleanup_description),
                             onRetryClick = { onEvent(RecordHistoryScreenEvent.PendingSubmissionsRetryClicked) },
                         )
                     }
@@ -161,7 +159,7 @@ fun RecordHistoryScreen(
                 if (hasPendingLoadFailed) {
                     spacedItem(key = "pending-error") {
                         LoadErrorCard(
-                            title = stringResource(RecordR.string.save_unknown_title),
+                            title = stringResource(R.string.history_save_unknown_title),
                             description = stringResource(R.string.pending_submissions_load_failure),
                             onRetryClick = { onEvent(RecordHistoryScreenEvent.PendingSubmissionsRetryClicked) },
                         )
@@ -302,12 +300,12 @@ private fun LazyListScope.spacedItem(
     }
 }
 
-private fun RecordType.matches(filter: RecordHistoryFilter): Boolean =
+private fun FieldRecordType.matches(filter: RecordHistoryFilter): Boolean =
     when (filter) {
         RecordHistoryFilter.ALL -> true
-        RecordHistoryFilter.THERMOMETER -> this == RecordType.TEMPERATURE
-        RecordHistoryFilter.WORK -> this == RecordType.WORK
-        RecordHistoryFilter.REST -> this == RecordType.REST
+        RecordHistoryFilter.THERMOMETER -> this == FieldRecordType.THERMOMETER
+        RecordHistoryFilter.WORK -> this == FieldRecordType.WORK
+        RecordHistoryFilter.REST -> this == FieldRecordType.REST
     }
 
 @Preview(showBackground = true, widthDp = 402, heightDp = 874)

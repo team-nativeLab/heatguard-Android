@@ -7,7 +7,6 @@ import androidx.compose.ui.res.stringResource
 import com.nativelap.heartguard.domain.record.model.FieldRecordType
 import com.nativelap.heartguard.feature.history.R
 import com.nativelap.heartguard.viewmodel.history.RecordHistoryFilter
-import com.nativelap.heartguard.feature.record.R as RecordR
 
 // 기록 내역·상세 화면이 공통으로 쓰는 기록 유형 표시 규칙이다. 앱이 모르는 유형(null)은 "기타 기록"으로 보여준다.
 
@@ -34,11 +33,11 @@ fun recordHistoryFilterText(filter: RecordHistoryFilter): String =
 @DrawableRes
 fun recordTypeIconRes(recordType: FieldRecordType?): Int =
     when (recordType) {
-        FieldRecordType.WORK -> RecordR.drawable.record_work_photo
+        FieldRecordType.WORK -> R.drawable.history_record_work_photo
 
-        FieldRecordType.REST -> RecordR.drawable.record_rest_photo
+        FieldRecordType.REST -> R.drawable.history_record_rest_photo
 
         FieldRecordType.THERMOMETER,
         null,
-        -> RecordR.drawable.record_type_thermometer
+        -> R.drawable.history_record_type_thermometer
     }

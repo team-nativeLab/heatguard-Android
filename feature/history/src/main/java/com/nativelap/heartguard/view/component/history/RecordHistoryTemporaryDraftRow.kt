@@ -24,7 +24,6 @@ import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardSpacing
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
-import com.nativelap.heartguard.view.component.RecordType
 import java.time.OffsetDateTime
 import java.time.format.DateTimeFormatter
 import com.nativelap.heartguard.designsystem.R as DesignSystemR
@@ -32,13 +31,11 @@ import com.nativelap.heartguard.designsystem.R as DesignSystemR
 /** 현재 세션에서 임시 보관한 초안을 기록 목록에 표시한다. */
 @Composable
 fun RecordHistoryTemporaryDraftRow(
-    recordType: RecordType,
+    recordType: FieldRecordType,
     savedAt: OffsetDateTime?,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val fieldRecordType = recordType.toFieldRecordType()
-
     Surface(
         onClick = onClick,
         modifier = modifier.fillMaxWidth(),
@@ -55,7 +52,7 @@ fun RecordHistoryTemporaryDraftRow(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(HeartGuardSpacing.Item),
         ) {
-            RecordTypeIconBox(recordType = fieldRecordType)
+            RecordTypeIconBox(recordType = recordType)
             Column(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(HeartGuardSpacing.Tight),
@@ -65,7 +62,7 @@ fun RecordHistoryTemporaryDraftRow(
                     horizontalArrangement = Arrangement.spacedBy(HeartGuardSpacing.Compact),
                 ) {
                     Text(
-                        text = recordTypeTitleText(fieldRecordType),
+                        text = recordTypeTitleText(recordType),
                         color = MaterialTheme.extraColors.strongText,
                         style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold),
                         maxLines = 1,
@@ -110,13 +107,6 @@ fun RecordHistoryTemporaryDraftRow(
     }
 }
 
-private fun RecordType.toFieldRecordType(): FieldRecordType =
-    when (this) {
-        RecordType.TEMPERATURE -> FieldRecordType.THERMOMETER
-        RecordType.WORK -> FieldRecordType.WORK
-        RecordType.REST -> FieldRecordType.REST
-    }
-
 private val savedAtFormatter: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm")
 
 @Preview(showBackground = true, widthDp = 402)
@@ -124,7 +114,7 @@ private val savedAtFormatter: DateTimeFormatter = DateTimeFormatter.ofPattern("H
 private fun RecordHistoryTemporaryDraftRowPreview() {
     HeartGuardTheme {
         RecordHistoryTemporaryDraftRow(
-            recordType = RecordType.TEMPERATURE,
+            recordType = FieldRecordType.THERMOMETER,
             savedAt = OffsetDateTime.parse("2026-09-27T16:00:00+09:00"),
             onClick = {},
         )

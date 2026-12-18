@@ -16,7 +16,6 @@ import com.nativelap.heartguard.ui.theme.HeartGuardBorderWidth
 import com.nativelap.heartguard.ui.theme.HeartGuardRadius
 import com.nativelap.heartguard.ui.theme.HeartGuardTheme
 import com.nativelap.heartguard.ui.theme.extraColors
-import com.nativelap.heartguard.view.component.RecordType
 import java.time.OffsetDateTime
 
 /**
@@ -28,7 +27,7 @@ fun RecordHistoryDayCard(
     recordEntries: List<RecordHistoryEntry>,
     onRecordClick: (String) -> Unit,
     modifier: Modifier = Modifier,
-    temporaryDraftType: RecordType? = null,
+    temporaryDraftType: FieldRecordType? = null,
     temporaryDraftSavedAt: OffsetDateTime? = null,
     onTemporaryDraftClick: () -> Unit = {},
     isFirst: Boolean = true,

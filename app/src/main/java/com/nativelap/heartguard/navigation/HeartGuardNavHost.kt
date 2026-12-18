@@ -27,6 +27,7 @@ import com.nativelap.heartguard.core.component.overlay.ApplyDialogWindowBackgrou
 import com.nativelap.heartguard.core.session.SessionRole
 import com.nativelap.heartguard.core.session.SessionState
 import com.nativelap.heartguard.domain.emergency.model.EmergencyCallUpdateStatus
+import com.nativelap.heartguard.domain.record.model.FieldRecordType
 import com.nativelap.heartguard.ui.theme.HeartGuardOverlayBlur
 import com.nativelap.heartguard.view.component.RecordType
 import com.nativelap.heartguard.view.route.account.HeartGuardWithdrawConfirmRoute
@@ -801,9 +802,21 @@ private fun HeartGuardMainNavDisplay(
                     )
                 }
                 entry<HeartGuardDestination.RecordHistory> {
+                    val draftState by recordDraftViewModel.uiState.collectAsStateWithLifecycle()
+                    val pendingSubmissions by recordDraftViewModel.pendingSubmissions.collectAsStateWithLifecycle()
+                    val hasPendingCleanup by recordDraftViewModel.hasPendingCleanup.collectAsStateWithLifecycle()
+                    val hasPendingLoadFailed by recordDraftViewModel.hasPendingLoadFailed.collectAsStateWithLifecycle()
                     HeartGuardRecordHistoryRoute(
                         onBackClick = ::goBack,
-                        recordDraftViewModel = recordDraftViewModel,
+                        temporaryDraftType =
+                            draftState.selectedRecordType?.toFieldRecordType().takeIf {
+                                draftState.isTemporarilySaved
+                            },
+                        temporaryDraftSavedAt = draftState.temporarilySavedAt,
+                        pendingSubmissions = pendingSubmissions,
+                        hasPendingCleanup = hasPendingCleanup,
+                        hasPendingLoadFailed = hasPendingLoadFailed,
+                        onRefreshPendingSubmissions = recordDraftViewModel::refreshPendingSubmissions,
                         onRecordClick = { recordId ->
                             backStack.add(HeartGuardDestination.RecordHistoryDetail(recordId))
                         },
@@ -811,15 +824,19 @@ private fun HeartGuardMainNavDisplay(
                         onCreateRecordClick = {
                             backStack.add(HeartGuardDestination.RecordTypeSelection)
                         },
-                        onResumeDraftClick = { recordType ->
-                            val destination =
-                                when (recordType) {
-                                    RecordType.TEMPERATURE -> HeartGuardDestination.TemperatureRecord
-                                    RecordType.WORK -> HeartGuardDestination.WorkPhoto
-                                    RecordType.REST -> HeartGuardDestination.RestPhoto
+                        onResumeDraftClick = {
+                            recordDraftViewModel.uiState.value.selectedRecordType?.let { recordType ->
+                                if (recordDraftViewModel.resumeTemporarilySavedDraft(recordType)) {
+                                    val destination =
+                                        when (recordType) {
+                                            RecordType.TEMPERATURE -> HeartGuardDestination.TemperatureRecord
+                                            RecordType.WORK -> HeartGuardDestination.WorkPhoto
+                                            RecordType.REST -> HeartGuardDestination.RestPhoto
+                                        }
+                                    backStack.removeLastOrNull()
+                                    backStack.add(destination)
                                 }
-                            backStack.removeLastOrNull()
-                            backStack.add(destination)
+                            }
                         },
                     )
                 }
@@ -1071,3 +1088,10 @@ private fun HomeViewModel.collectRecordWeather(): RecordWeatherUiModel {
         recordHumidity = siteStatus.recordHumidity,
     )
 }
+
+private fun RecordType.toFieldRecordType(): FieldRecordType =
+    when (this) {
+        RecordType.TEMPERATURE -> FieldRecordType.THERMOMETER
+        RecordType.WORK -> FieldRecordType.WORK
+        RecordType.REST -> FieldRecordType.REST
+    }

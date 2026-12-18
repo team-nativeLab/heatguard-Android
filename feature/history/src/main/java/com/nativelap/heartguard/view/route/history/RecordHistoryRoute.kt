@@ -8,12 +8,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.nativelap.heartguard.view.component.RecordType
+import com.nativelap.heartguard.domain.record.model.FieldRecordType
+import com.nativelap.heartguard.domain.record.model.PendingRecordSubmission
 import com.nativelap.heartguard.view.component.history.RecordHistoryDatePickerSheet
 import com.nativelap.heartguard.view.screen.history.RecordHistoryScreen
 import com.nativelap.heartguard.viewmodel.history.RecordHistoryScreenEvent
 import com.nativelap.heartguard.viewmodel.history.RecordHistoryViewModel
-import com.nativelap.heartguard.viewmodel.record.RecordDraftViewModel
+import java.time.OffsetDateTime
 
 /** 기록 내역 화면 Route다. 이 진입에서 처음 열 때만 선택한 날짜(기본 오늘)의 기록을 조회한다.
  * 날짜·날짜 선택 시트 상태는 ViewModel에 두어 회전 후에도 유지하고, 회전이나 상세 화면에서 돌아온 복귀에서는 다시 열지 않는다. */
@@ -22,15 +23,16 @@ fun HeartGuardRecordHistoryRoute(
     onBackClick: () -> Unit,
     onRecordClick: (String) -> Unit,
     onCreateRecordClick: () -> Unit,
-    onResumeDraftClick: (RecordType) -> Unit,
-    recordDraftViewModel: RecordDraftViewModel,
+    onResumeDraftClick: () -> Unit,
+    temporaryDraftType: FieldRecordType?,
+    temporaryDraftSavedAt: OffsetDateTime?,
+    pendingSubmissions: List<PendingRecordSubmission>,
+    hasPendingCleanup: Boolean,
+    hasPendingLoadFailed: Boolean,
+    onRefreshPendingSubmissions: () -> Unit,
     viewModel: RecordHistoryViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    val draftState by recordDraftViewModel.uiState.collectAsStateWithLifecycle()
-    val pendingSubmissions by recordDraftViewModel.pendingSubmissions.collectAsStateWithLifecycle()
-    val hasPendingCleanup by recordDraftViewModel.hasPendingCleanup.collectAsStateWithLifecycle()
-    val hasPendingLoadFailed by recordDraftViewModel.hasPendingLoadFailed.collectAsStateWithLifecycle()
     // 이 진입에서 이미 열었는지 저장해, 회전 후 LaunchedEffect가 다시 돌아도 날짜와 시트 상태를 초기화하지 않는다.
     var hasOpenedHistory by rememberSaveable { mutableStateOf(false) }
 
@@ -40,7 +42,7 @@ fun HeartGuardRecordHistoryRoute(
             hasOpenedHistory = true
             viewModel.openHistory()
         }
-        recordDraftViewModel.refreshPendingSubmissions()
+        onRefreshPendingSubmissions()
     }
 
     val onEvent: (RecordHistoryScreenEvent) -> Unit = { event ->
@@ -78,15 +80,11 @@ fun HeartGuardRecordHistoryRoute(
             }
 
             RecordHistoryScreenEvent.TemporaryDraftClicked -> {
-                draftState.selectedRecordType?.let { recordType ->
-                    if (recordDraftViewModel.resumeTemporarilySavedDraft(recordType)) {
-                        onResumeDraftClick(recordType)
-                    }
-                }
+                onResumeDraftClick()
             }
 
             RecordHistoryScreenEvent.PendingSubmissionsRetryClicked -> {
-                recordDraftViewModel.refreshPendingSubmissions()
+                onRefreshPendingSubmissions()
             }
 
             RecordHistoryScreenEvent.RetryClicked -> {
@@ -108,8 +106,8 @@ fun HeartGuardRecordHistoryRoute(
         pendingSubmissions = pendingSubmissions,
         hasPendingLoadFailed = hasPendingLoadFailed,
         hasPendingCleanup = hasPendingCleanup,
-        temporaryDraftType = draftState.selectedRecordType.takeIf { draftState.isTemporarilySaved },
-        temporaryDraftSavedAt = draftState.temporarilySavedAt,
+        temporaryDraftType = temporaryDraftType,
+        temporaryDraftSavedAt = temporaryDraftSavedAt,
         onEvent = onEvent,
     )
 

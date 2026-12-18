@@ -8,7 +8,6 @@ import com.nativelap.heartguard.feature.history.R
 import com.nativelap.heartguard.view.component.feedback.SaveErrorDetailCard
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
-import com.nativelap.heartguard.feature.record.R as RecordR
 
 @Composable
 fun PendingRecordSubmissionCard(submission: PendingRecordSubmission) {
@@ -21,7 +20,7 @@ fun PendingRecordSubmissionCard(submission: PendingRecordSubmission) {
             },
         )
     SaveErrorDetailCard(
-        title = stringResource(RecordR.string.save_unknown_title),
+        title = stringResource(R.string.history_save_unknown_title),
         details =
             listOf(
                 stringResource(
@@ -29,7 +28,7 @@ fun PendingRecordSubmissionCard(submission: PendingRecordSubmission) {
                     recordTypeTitle,
                     submission.measuredAt.atZoneSameInstant(KOREA_ZONE).format(SUBMISSION_TIME_FORMAT),
                 ),
-                stringResource(RecordR.string.save_unknown_detail),
+                stringResource(R.string.history_save_unknown_detail),
             ),
     )
 }
